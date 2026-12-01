@@ -233,10 +233,18 @@ export default function WhirlpoolOvenIgniterRepairPage() {
             <div>
               <h2 id="quick-answer">A glowing igniter can still be the failed part.</h2>
               <p>
-                The original igniter became orange but did not reliably open the oven
-                safety valve. The replacement igniter lit the existing burner promptly,
-                and every post-repair test passed. No gas valve, temperature sensor, or
-                control board was replaced.
+                On my Whirlpool WFG505M0MS0, the igniter glowed orange, but the burner
+                did not light reliably and the oven stalled near 155°F. An igniter can
+                glow without drawing enough current to open the gas safety valve.
+                Replacing it with OEM part W11590294 restored normal ignition on
+                this range.
+              </p>
+              <p>
+                Before buying, <a href="#part">check the full model number and the OEM parts listing</a>.
+                Compare the replacement connector with the original. The genuine part
+                in this repair arrived with a different connector, so do not assume it
+                will plug into every range. If you smell gas, stop and follow the
+                manufacturer&apos;s gas safety instructions.
               </p>
             </div>
           </section>

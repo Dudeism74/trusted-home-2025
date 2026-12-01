@@ -199,6 +199,9 @@ export default function HomeMaintenanceChecklistPage() {
                 problems. Clean the dryer lint filter before every load. Then use
                 the month-by-month plan below for seasonal work.
               </p>
+              <p>
+                When the weather turns cold, <Link href="/stop-drafts-from-windows-without-replacement">check for window drafts before choosing a fix</Link>.
+              </p>
             </div>
           </section>
 

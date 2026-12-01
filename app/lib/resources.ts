@@ -7,6 +7,7 @@ export type ResourceSource = {
 };
 
 export type DiagnosticStep = {
+  id?: string;
   title: string;
   detail: string;
   affiliateRecommendation?: AffiliateRecommendation;
@@ -36,6 +37,11 @@ export type TroubleshootingResource = {
   eyebrow: string;
   dek: string;
   quickAnswer: string;
+  quickGuide?: {
+    title: string;
+    items: Array<{ label: string; detail: string; href?: string }>;
+    next?: { label: string; href: string };
+  };
   principle: string;
   accent: "coral" | "cobalt" | "sage" | "aqua" | "lime";
   steps: DiagnosticStep[];
@@ -61,6 +67,14 @@ export const resources: TroubleshootingResource[] = [
     principle:
       "Treat a draft like a leak in a machine enclosure: locate the path before choosing the sealing material.",
     accent: "cobalt",
+    quickGuide: {
+      title: "Where is the draft coming from?",
+      items: [
+        { label: "Moving sash", detail: "Check that it latches evenly. Replace worn weatherstripping on the moving seal." },
+        { label: "Fixed frame or trim", detail: "Use caulk on small stationary gaps. Leave drainage openings clear." },
+        { label: "Cold glass, no clear leak", detail: "Hold a tissue near the sash and trim on a windy day. Repeatable movement at a seam points to a leak. If it feels cold mainly beside the pane and you cannot find a leak at a seam, more caulk is unlikely to help." },
+      ],
+    },
     steps: [
       {
         title: "Confirm that air is actually moving",
@@ -161,6 +175,16 @@ export const resources: TroubleshootingResource[] = [
     principle:
       "Do not replace a motor to fix a duct restriction, and do not redesign the duct to fix a worn bearing. Identify the failure mode first.",
     accent: "sage",
+    quickGuide: {
+      title: "Find your bathroom fan noise",
+      items: [
+        { label: "Rattle or vibration", detail: "A loose grille, dust buildup, or an unbalanced blower wheel can make the fan rattle.", href: "#check-grille-and-blower" },
+        { label: "Squeal or grinding", detail: "Rule out debris and rubbing first; persistent noise can point to worn bearings.", href: "#match-the-sound" },
+        { label: "Hum without spinning", detail: "Switch it off. A jammed blower or a failing motor may be preventing it from starting.", href: "#match-the-sound" },
+        { label: "Roar or whistle", detail: "Check the damper and duct for restricted airflow.", href: "#inspect-the-air-path" },
+      ],
+      next: { label: "Repair the motor or replace the whole fan?", href: "/bathroom-exhaust-fan-repair-or-replace" },
+    },
     steps: [
       {
         title: "De energize the fan before opening it",
@@ -168,16 +192,19 @@ export const resources: TroubleshootingResource[] = [
           "Turn the fan circuit off at the breaker before removing the grille or touching the motor, blower wheel, wiring, or internal connectors. Confirm the fan cannot start before continuing.",
       },
       {
+        id: "check-grille-and-blower",
         title: "Clean before condemning parts",
         detail:
           "Vacuum dust from the grille, housing, and blower wheel. Dust can restrict airflow and create imbalance. Spin the blower by hand with power off and look for rubbing, wobble, or debris.",
       },
       {
+        id: "match-the-sound",
         title: "Match the sound to the likely system",
         detail:
           "Rattling and vibration suggest looseness or imbalance. Grinding or squealing suggest bearing or motor wear. Humming with little or no rotation suggests a stalled mechanical load or motor problem. Airflow roar or whistle points more toward restriction, duct shape, or a damper problem.",
       },
       {
+        id: "inspect-the-air-path",
         title: "Inspect the air path",
         detail:
           "Check that the fan damper and exterior wall or roof cap open freely. Long duct runs, sharp turns, crushed flex duct, undersized duct, and blocked exterior caps can reduce airflow and increase noise.",

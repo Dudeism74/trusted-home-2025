@@ -214,6 +214,22 @@ export function ResourcePage({ resource }: { resource: TroubleshootingResource }
             <p className="answer-label">The quick answer</p>
             <h2 id="quick-answer-title">What should you do first?</h2>
             <p>{linkContextually(resource.quickAnswer)}</p>
+            {resource.quickGuide ? (
+              <>
+                <h3>{resource.quickGuide.title}</h3>
+                <ul>
+                  {resource.quickGuide.items.map((item) => (
+                    <li key={item.label}>
+                      {item.href ? <a href={item.href}>{item.label}</a> : <strong>{item.label}</strong>}
+                      {": "}{item.detail}
+                    </li>
+                  ))}
+                </ul>
+                {resource.quickGuide.next ? (
+                  <p><Link href={resource.quickGuide.next.href}>{resource.quickGuide.next.label}</Link></p>
+                ) : null}
+              </>
+            ) : null}
           </section>
 
           <section className="guide-section">
@@ -222,7 +238,7 @@ export function ResourcePage({ resource }: { resource: TroubleshootingResource }
               <h2>Start with these checks</h2>
               <ol className="editorial-list">
                 {resource.steps.map((step, index) => (
-                  <li key={step.title}>
+                  <li key={step.title} id={step.id} style={step.id ? { scrollMarginTop: "6rem" } : undefined}>
                     <span>{String(index + 1).padStart(2, "0")}</span>
                     <div>
                       <h3>{step.title}</h3>
