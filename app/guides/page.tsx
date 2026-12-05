@@ -61,6 +61,7 @@ export default function GuidesIndex() {
           name: "Outdoor security cameras without a subscription",
           url: SITE_URL + "/guides/outdoor-security-cameras-without-subscription",
         },
+        { name: "Still hear snoring through sleep earbuds?", url: SITE_URL + "/guides/sleep-earbuds-snoring" },
         ...publicProducts.map((product) => ({
           name: product.name,
           url: SITE_URL + "/guides/" + product.slug,
@@ -131,6 +132,13 @@ export default function GuidesIndex() {
         </header>
 
         <div className="guide-directory-list">
+          <article className="guide-directory-card" style={{ gridTemplateColumns: "1fr" }}>
+            <div className="guide-directory-content">
+              <p className="product-category">Bedroom comfort</p>
+              <h2><Link href="/guides/sleep-earbuds-snoring">Still hear snoring through sleep earbuds?</Link></h2>
+              <p className="product-answer">Check the seal and sound settings before swapping earbuds. See what the Sleep A20, original A30, and A30 Special actually do differently.</p>
+            </div>
+          </article>
           <article className="guide-directory-card" style={{ gridTemplateColumns: "1fr" }}>
             <div className="guide-directory-content">
               <p className="product-category">Outdoor home security</p>

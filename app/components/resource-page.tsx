@@ -46,7 +46,7 @@ function ContextualRecommendation({
   );
 }
 
-export function ResourcePage({ resource }: { resource: TroubleshootingResource }) {
+export function ResourcePage({ resource, publishedDate = RESOURCE_REVIEWED_DATE }: { resource: TroubleshootingResource; publishedDate?: string }) {
   const articleUrl = `${SITE_URL}/${resource.slug}`;
   const reviewedDate = resource.reviewedDate ?? RESOURCE_REVIEWED_DATE;
   const reviewedDateLabel =
@@ -131,7 +131,7 @@ export function ResourcePage({ resource }: { resource: TroubleshootingResource }
     headline: resource.title,
     description: resource.metaDescription,
     articleSection: resource.eyebrow,
-    datePublished: RESOURCE_REVIEWED_DATE,
+    datePublished: publishedDate,
     dateModified: reviewedDate,
     mainEntityOfPage: articleUrl,
     isAccessibleForFree: true,

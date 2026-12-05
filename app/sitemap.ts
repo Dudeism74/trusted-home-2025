@@ -33,6 +33,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const resourceLastModified = new Date(`${RESOURCE_REVIEWED_DATE}T12:00:00Z`);
   const staticPages = [
     {
+      path: "/guides/sleep-earbuds-snoring",
+      priority: 0.7,
+      changeFrequency: "monthly" as const,
+      lastModified: new Date("2026-12-05T12:00:00Z"),
+    },
+    {
       path: "/guides/outdoor-security-cameras-without-subscription",
       priority: 0.85,
       changeFrequency: "monthly" as const,
