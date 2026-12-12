@@ -268,6 +268,9 @@ export default function Home() {
         <FeaturedProductGrid products={[pm20]} />
 
         <div className="hero-actions">
+          <Link className="button button-primary" href="/guides/hard-floor-mops">
+            Compare four hard floor mops
+          </Link>
           <Link className="text-link" href="/guides">
             See the complete buying guide archive
           </Link>

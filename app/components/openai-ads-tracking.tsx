@@ -73,6 +73,8 @@ export function OpenAIAdsTracking() {
       pathname === OVEN_IGNITER_PATH ||
       pathname === CORDLESS_TOOLS_PATH;
     if (!isProductContentPage) return;
+    // A comparison page view cannot be attributed to its first product.
+    if (document.querySelector("[data-product-comparison]")) return;
 
     const productLink = document.querySelector<HTMLAnchorElement>(
       "a[data-amazon-asin]",

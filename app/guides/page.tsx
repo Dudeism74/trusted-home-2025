@@ -56,6 +56,7 @@ export default function GuidesIndex() {
     mainEntity: {
       "@type": "ItemList",
       itemListElement: [
+        { name: "Which mop fits your hard floors?", url: SITE_URL + "/guides/hard-floor-mops" },
         { name: categoryGuide.name, url: SITE_URL + categoryGuide.url },
         {
           name: "Outdoor security cameras without a subscription",
@@ -132,6 +133,17 @@ export default function GuidesIndex() {
         </header>
 
         <div className="guide-directory-list">
+          <article className="guide-directory-card" style={{ gridTemplateColumns: "1fr" }}>
+            <div className="guide-directory-content">
+              <p className="product-category">Floor care</p>
+              <h2><Link href="/guides/hard-floor-mops">Which mop fits your hard floors?</Link></h2>
+              <p className="product-answer">
+                Compare Bona, MEXERRIS, BISSELL SpinWave and Swiffer PowerMop for dust,
+                sticky spots and quick spills. Estimate how many pads you would use
+                each year or see when a cleaner refill is enough.
+              </p>
+            </div>
+          </article>
           <article className="guide-directory-card" style={{ gridTemplateColumns: "1fr" }}>
             <div className="guide-directory-content">
               <p className="product-category">Bedroom comfort</p>
