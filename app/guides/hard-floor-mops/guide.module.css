@@ -34,15 +34,27 @@
 }
 
 .hero h1 {
-  font-size: clamp(3rem, 6.4vw, 6rem);
+  font-size: clamp(2.7rem, 5.9vw, 5.6rem);
   line-height: .98;
-  max-width: 13ch;
+  max-width: 15ch;
 }
 
 .lede {
   margin-top: 26px;
   font: clamp(1.19rem, 1.65vw, 1.52rem)/1.48 Georgia, serif;
   max-width: 46ch;
+}
+
+.lede a {
+  font-weight: bold;
+  text-decoration-thickness: 1px;
+}
+
+.howLink {
+  display: inline-block;
+  margin-top: 18px;
+  color: var(--cobalt);
+  font-weight: 680;
 }
 
 .menu {
@@ -141,8 +153,75 @@
   margin-bottom: 14px;
 }
 
-.copy a, .footer a {
+.copy a, .footer a, .routine a {
   font-size: .9rem;
+  color: var(--cobalt);
+  font-weight: 650;
+}
+
+.routine {
+  padding: clamp(22px, 3.4vw, 48px);
+  background: #e0efed;
+  border-top: 4px solid var(--aqua);
+  margin-bottom: clamp(34px, 4vw, 56px);
+}
+
+.routine h2 {
+  max-width: 32ch;
+}
+
+.routine ol {
+  display: grid;
+  gap: clamp(20px, 3vw, 40px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 0;
+  margin: 28px 0 20px;
+  list-style: decimal inside;
+}
+
+.routine li::marker {
+  color: var(--cobalt);
+  font-weight: 800;
+}
+
+.routine h3 {
+  display: inline;
+  font-size: 1.1rem;
+  font-weight: 740;
+  letter-spacing: -.025em;
+}
+
+.routine li p, .questions p {
+  margin-top: 8px;
+  line-height: 1.6;
+}
+
+.questions {
+  border-top: 1px solid var(--ink);
+  padding: clamp(34px, 4vw, 56px) 0;
+}
+
+.questions h2 {
+  margin-bottom: 24px;
+}
+
+.questions details {
+  border-top: 1px solid var(--line);
+}
+
+.questions summary {
+  cursor: pointer;
+  padding: 16px 0;
+  font-size: 1.12rem;
+  font-weight: 650;
+}
+
+.questions p {
+  max-width: 75ch;
+  margin: 0 0 20px;
+}
+
+.questions a {
   color: var(--cobalt);
 }
 
@@ -225,7 +304,7 @@
 }
 
 @media (max-width: 760px) {
-  .hero, .product, .estimator {
+  .hero, .product, .estimator, .routine ol {
     grid-template-columns: 1fr;
   }
   .product > a {

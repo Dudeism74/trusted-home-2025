@@ -10,9 +10,9 @@ import styles from "./guide.module.css";
 
 const tag = "thefloorguide-20";
 const path = "/guides/hard-floor-mops";
-const title = "Which mop fits your hard floors?";
+const title = "What’s the best mop for laminate floors?";
 const description =
-  "Compare Bona and MEXERRIS flat mops, BISSELL SpinWave and Swiffer PowerMop. Estimate pad use and decide when a cleaner refill is enough.";
+  "Our pick for everyday dust and footprints is the Bona Premium Microfiber Floor Mop. See how to use it without a bucket and when a spray or spin mop makes sense.";
 
 export const metadata: Metadata = {
   title,
@@ -28,10 +28,10 @@ const mops = [
     asin: "B00DVHIF06",
     name: "Bona Premium Microfiber Floor Mop",
     brand: "Bona",
-    job: "Dust and pet hair",
+    job: "Everyday dust and footprints",
     type: "Manual · Washable pads",
-    why: "If hair gathers along the baseboards, start with the dry dusting pad. Switch to the cleaning pad for footprints. Both pads can go through the wash.",
-    tradeoff: "You apply cleaner separately. If you want a trigger on the handle, look at the PowerMop.",
+    why: "For a hallway with pet hair along the edges and a few muddy prints by the door, you can dust the whole floor and damp-clean just the marks. Both pads are washable.",
+    tradeoff: "This is the manual Bona. Keep a separate spray bottle handy. If you prefer a trigger on the handle, compare the Swiffer PowerMop below.",
     source: "https://www.bona.com/en-us/homeowner/microfiber-mop",
   },
   {
@@ -52,8 +52,8 @@ const mops = [
     brand: "BISSELL",
     job: "Sticky kitchen spots",
     type: "Corded · Rotating pads",
-    why: "If you keep going over the same patch under the table, the SpinWave turns the pads for you. Guide the mop across a compatible sealed floor and use the spray control where needed.",
-    tradeoff: "You need a nearby outlet and a place to store the machine. Plan to empty the tank and wash the pads after cleaning.",
+    why: "If a clean pad takes several passes to lift the same sticky spot under the table, the SpinWave can do the scrubbing for you. Its pads rotate as you steer. Check that your sealed floor allows this kind of cleaning.",
+    tradeoff: "The dirt ends up on the pads. If you want a machine that sucks dirty water into a separate tank, look for a vacuum mop with a recovery tank.",
     source: "https://www.bissell.com/product/spinwave-hard-floor-spin-mop-2039A.html",
   },
   {
@@ -61,10 +61,10 @@ const mops = [
     asin: "B0C1DWC251",
     name: "Swiffer PowerMop Multi-Surface Kit",
     brand: "Swiffer",
-    job: "Quick spill cleanup",
+    job: "Quick cleanup with a spray handle",
     type: "Battery spray · Disposable pads",
-    why: "For a small spill, attach a pad, spray and wipe. The batteries power the spray. You move the pad across the floor and throw it away when you finish.",
-    tradeoff: "Budget for pads and solution. Swiffer excludes unfinished, oiled or waxed wood and unsealed tile from the recommended surfaces.",
+    why: "Choose the PowerMop if you’d rather toss a used pad than wash it. The batteries power the spray. You still do the wiping.",
+    tradeoff: "At two cleanings a week with one fresh pad each time, you’d use 104 pads a year. Factor in the cleaning solution, too. Use the calculator below to try your own routine.",
     source: "https://www.swiffer.com/en-us/shop-products/mopping/swiffer-powermop-multi-surface-kit",
   },
 ];
@@ -119,6 +119,7 @@ export default function HardFloorMops() {
         mainEntityOfPage: SITE_URL + path,
         author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
         datePublished: "2026-12-11",
+        dateModified: "2026-12-11",
       }} />
       <article className={styles.guide} data-product-comparison="">
         <header className={styles.hero} id="start">
@@ -126,13 +127,14 @@ export default function HardFloorMops() {
             <p className={styles.label}><Link href="/guides">Buying guides</Link> &nbsp; / &nbsp; Floor care</p>
             <h1>{title}</h1>
             <p className={styles.lede}>
-              A dry pad can pick up pet hair. A spinning pad can help with sticky spots.
-              A spray button saves you a trip back to the bottle. Which of those jobs
-              do you do most often?
+              If you want one mop for everyday dust, pet hair and footprints, we’d pick
+              the <a href="#bona">Bona Premium Microfiber Floor Mop</a>. You can switch
+              from a dry dusting pad to a washable cleaning pad on the same handle.
             </p>
+            <a className={styles.howLink} href="#no-bucket">How to use it without a bucket ↓</a>
           </div>
           <nav className={styles.menu} aria-label="Jump to a cleaning task">
-            <p>What needs cleaning?</p>
+            <p>What matters most to you?</p>
             {[...mops, cleaner].map((item, i) => (
               <a href={"#" + item.id} key={item.id}>
                 <span>0{i + 1}</span>{item.job}<span aria-hidden="true">↘</span>
@@ -146,14 +148,57 @@ export default function HardFloorMops() {
           <a href="#pad-use">Estimate annual pad use ↓</a>
         </div>
         <p className={styles.check}>
-          <strong>Check your floor finish first.</strong> Find the care instructions for your
-          flooring before using liquid. If the finish is unknown, stick with dry dusting
-          until you know how much moisture it can take.
+          <strong>Unsure whether your floor is laminate?</strong> Start with dry dusting.
+          Before using a damp pad or cleaner, check the care instructions for your flooring.
         </p>
 
-        {mops.map((item, i) => <Product key={item.id} item={item} index={i + 1} />)}
+        <Product item={mops[0]} index={1} />
+        <section className={styles.routine} id="no-bucket" aria-labelledby="routine-title">
+          <p className={styles.label}>Using the manual Bona</p>
+          <h2 id="routine-title">How do you wet and wring the pad without a bucket?</h2>
+          <ol>
+            <li>
+              <h3>Pick up loose dirt first.</h3>
+              <p>Run the dry dusting pad along the edges and across the room.
+                If that takes care of the mess, you’re done.</p>
+            </li>
+            <li>
+              <h3>Mist the cleaning pad.</h3>
+              <p>Switch pads. If your flooring allows damp cleaning, use a spray bottle
+                to lightly mist the cleaning pad with a compatible cleaner.
+                Wipe the footprints without soaking the seams.</p>
+            </li>
+            <li>
+              <h3>Rinse and squeeze by hand.</h3>
+              <p>When the pad gets dirty, peel it off, rinse it in the sink and squeeze
+                out excess water. Reattach it while it’s just damp. There’s no pedal
+                or built-in wringer on this model.</p>
+            </li>
+          </ol>
+          <a href={mops[0].source}>Bona’s instructions for the microfiber mop</a>
+        </section>
+        {mops.slice(1).map((item, i) => <Product key={item.id} item={item} index={i + 2} />)}
         <PadEstimator />
         <Product item={cleaner} index={5} />
+
+        <section className={styles.questions} aria-labelledby="questions-title">
+          <h2 id="questions-title">Before replacing your mop</h2>
+          <details>
+            <summary>My O-Cedar broke. Do I need a whole new mop?</summary>
+            <p>Check which part failed and look up the exact model. If the handle and
+              head still work, a replacement pad or refill may be enough. If the bucket
+              or wringer is the part you’re tired of dealing with, a <a href="#bona">flat
+              mop with washable pads</a> lets you leave it behind.</p>
+          </details>
+          <details>
+            <summary>Why does my mop seem to push dirt around?</summary>
+            <p>Try a small patch with a fresh pad after removing loose grit. If it
+              comes clean, swap pads more often as you move between rooms. If a sticky
+              mark still needs repeated scrubbing, compare the <a href="#spinwave">SpinWave</a>.
+              For a film that returns as the floor dries, check how much cleaner the label
+              calls for before adding more.</p>
+          </details>
+        </section>
 
         <footer className={styles.footer}>
           <p>

@@ -56,7 +56,7 @@ export default function GuidesIndex() {
     mainEntity: {
       "@type": "ItemList",
       itemListElement: [
-        { name: "Which mop fits your hard floors?", url: SITE_URL + "/guides/hard-floor-mops" },
+        { name: "What’s the best mop for laminate floors?", url: SITE_URL + "/guides/hard-floor-mops" },
         { name: categoryGuide.name, url: SITE_URL + categoryGuide.url },
         {
           name: "Outdoor security cameras without a subscription",
@@ -136,11 +136,11 @@ export default function GuidesIndex() {
           <article className="guide-directory-card" style={{ gridTemplateColumns: "1fr" }}>
             <div className="guide-directory-content">
               <p className="product-category">Floor care</p>
-              <h2><Link href="/guides/hard-floor-mops">Which mop fits your hard floors?</Link></h2>
+              <h2><Link href="/guides/hard-floor-mops">What’s the best mop for laminate floors?</Link></h2>
               <p className="product-answer">
-                Compare Bona, MEXERRIS, BISSELL SpinWave and Swiffer PowerMop for dust,
-                sticky spots and quick spills. Estimate how many pads you would use
-                each year or see when a cleaner refill is enough.
+                See why we’d choose a Bona flat mop for everyday dust and footprints,
+                how to use it without a bucket and when a spray or spin mop makes sense.
+                Estimate how many disposable pads you’d use in a year.
               </p>
             </div>
           </article>

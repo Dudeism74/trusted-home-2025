@@ -269,7 +269,7 @@ export default function Home() {
 
         <div className="hero-actions">
           <Link className="button button-primary" href="/guides/hard-floor-mops">
-            Compare four hard floor mops
+            Compare mops for laminate floors
           </Link>
           <Link className="text-link" href="/guides">
             See the complete buying guide archive

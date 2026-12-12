@@ -80,9 +80,9 @@ ${resourceLines}
 
 ## Product buying guides
 
-### Which mop fits your hard floors?
+### What’s the best mop for laminate floors?
 ${SITE_URL}/guides/hard-floor-mops
-Compare Bona, MEXERRIS, BISSELL SpinWave and Swiffer PowerMop by cleaning task. Estimate annual disposable pad use and see when a Black Diamond cleaner refill may be enough.
+Learn how to use the Bona Premium Microfiber Floor Mop without a bucket. Compare MEXERRIS, BISSELL SpinWave and Swiffer PowerMop, estimate disposable pad use and see when a Black Diamond cleaner refill may be enough.
 
 ### Outdoor security cameras without a subscription
 ${SITE_URL}/guides/outdoor-security-cameras-without-subscription
