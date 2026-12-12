@@ -4,7 +4,7 @@ import { RESOURCE_REVIEWED_DATE, resources } from "./lib/resources";
 import { homeSystemsInspectionResource } from "./lib/home-systems-inspection-resource";
 import { ovenIgniterResource } from "./lib/oven-igniter-resource";
 import {
-  CORDLESS_TOOLS_PUBLISHED_DATE,
+  CORDLESS_TOOLS_UPDATED_DATE,
   CORDLESS_TOOLS_SLUG,
 } from "./lib/cordless-tools-guide";
 import {
@@ -14,8 +14,8 @@ import {
 
 const OVEN_IGNITER_SLUG = "whirlpool-oven-igniter-glows-but-wont-heat";
 const OVEN_IGNITER_PUBLISHED_DATE = new Date("2026-08-29T12:00:00Z");
-const CORDLESS_TOOLS_PUBLISHED_AT = new Date(
-  CORDLESS_TOOLS_PUBLISHED_DATE + "T12:00:00Z",
+const CORDLESS_TOOLS_UPDATED_AT = new Date(
+  CORDLESS_TOOLS_UPDATED_DATE + "T12:00:00Z",
 );
 const HOME_MAINTENANCE_PUBLISHED_AT = new Date(
   HOME_MAINTENANCE_PUBLISHED_DATE + "T12:00:00Z",
@@ -42,7 +42,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       path: "/guides/outdoor-security-cameras-without-subscription",
       priority: 0.85,
       changeFrequency: "monthly" as const,
-      lastModified: new Date("2026-10-25T12:00:00Z"),
+      lastModified: new Date("2026-12-11T12:00:00Z"),
     },
     {
       path: "",
@@ -66,7 +66,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       path: "/" + CORDLESS_TOOLS_SLUG,
       priority: 0.95,
       changeFrequency: "monthly" as const,
-      lastModified: CORDLESS_TOOLS_PUBLISHED_AT,
+      lastModified: CORDLESS_TOOLS_UPDATED_AT,
     },
     {
       path: "/" + HOME_MAINTENANCE_SLUG,

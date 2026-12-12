@@ -1,6 +1,8 @@
 export const CORDLESS_TOOLS_SLUG = "essential-cordless-power-tools-diyers";
 export const CORDLESS_TOOLS_PUBLISHED_DATE = "2026-08-30";
 export const CORDLESS_TOOLS_PUBLISHED_DATE_LABEL = "August 30, 2026";
+export const CORDLESS_TOOLS_UPDATED_DATE = "2026-12-11";
+export const CORDLESS_TOOLS_UPDATED_LABEL = "December 11, 2026";
 
 export type CordlessToolCategory = {
   id: string;
@@ -16,12 +18,12 @@ export type CordlessToolCategory = {
 
 export const cordlessToolsGuide = {
   title: "The First 5 Cordless Power Tools for Home DIY",
-  metaTitle: "5 Essential Cordless Power Tools for Home DIY",
+  metaTitle: "Cordless Power Tools for Home Use | What to Buy First",
   metaDescription:
-    "Start with a drill/driver, then choose the next cordless tool by the job. Compare uses, limits, battery platforms, safety, and the right buying order.",
+    "See which cordless tools you need for shelves, repairs and larger DIY projects. Compare a kit with a bare tool using your own battery and charger prices.",
   eyebrow: "Project-first power tool guide",
   dek:
-    "A drill/driver belongs first. The next four tools earn their place only when your projects need their specific kind of fastening or cutting.",
+    "Start with the next job on your list. A single shelf might call for a drill and a few bits. A whole wall of built-ins changes the shopping list.",
   quickAnswer:
     "For most homeowners, the cordless drill/driver is the first power tool to buy. Add an impact driver when you regularly drive long or resistant fasteners, a circular saw for straight cuts, a jigsaw for curves and cutouts, and an oscillating multi-tool for flush cuts, plunge cuts, scraping, and tight repair work. You do not need all five immediately. Choose one supported battery platform, then add the next tool only when a real project justifies it.",
   durabilityAnswer:
@@ -38,7 +40,7 @@ export const cordlessToolsGuide = {
     amazonUrl:
       "https://www.amazon.com/dp/B00IJ0ALYS/ref=cm_sw_r_as_gl_api_gl_i_9F44BNXGSBXPKJTRV3SQ?linkCode=ml1&tag=pinterest1-2025-20&linkId=a1412bcb6c417073a66110ccc7adddde",
     manufacturerUrl:
-      "https://www.dewalt.com/en-us/product/dck240c2/20v-max-lithium-ion-drill-driverimpact-driver-combo-kit13-ah",
+      "https://www.dewalt.com/en-us/product/dck240c2/20v-max-13-ah-drill-driverimpact-driver-combo-kit",
   },
 } as const;
 
@@ -157,7 +159,12 @@ export const projectToolMap = [
     addWhenNeeded: "Impact driver only for repeated or resistant fastening",
   },
   {
-    project: "Shelves, framing, fencing, and decking",
+    project: "One shelf cut to length",
+    startWith: "Drill/driver and suitable bits if the brackets need pilot holes in wood",
+    addWhenNeeded: "Consider a circular saw if you regularly cut your own boards to length",
+  },
+  {
+    project: "Framing, fencing, and decking",
     startWith: "Drill/driver and circular saw",
     addWhenNeeded: "Impact driver for repeated structural fastening",
   },

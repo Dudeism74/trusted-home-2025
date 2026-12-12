@@ -10,6 +10,8 @@ import { SiteHeader } from "../components/site-header";
 import {
   CORDLESS_TOOLS_PUBLISHED_DATE,
   CORDLESS_TOOLS_PUBLISHED_DATE_LABEL,
+  CORDLESS_TOOLS_UPDATED_DATE,
+  CORDLESS_TOOLS_UPDATED_LABEL,
   CORDLESS_TOOLS_SLUG,
   cordlessToolCategories,
   cordlessToolsFaq,
@@ -19,6 +21,7 @@ import {
 } from "../lib/cordless-tools-guide";
 import { SITE_NAME, SITE_URL } from "../lib/products";
 import styles from "./page.module.css";
+import { KitComparison } from "./kit-comparison";
 
 const ARTICLE_URL = SITE_URL + "/" + CORDLESS_TOOLS_SLUG;
 const IMAGE_URL = SITE_URL + cordlessToolsGuide.image;
@@ -33,7 +36,7 @@ export const metadata: Metadata = {
     title: cordlessToolsGuide.metaTitle,
     description: cordlessToolsGuide.metaDescription,
     publishedTime: CORDLESS_TOOLS_PUBLISHED_DATE,
-    modifiedTime: CORDLESS_TOOLS_PUBLISHED_DATE,
+    modifiedTime: CORDLESS_TOOLS_UPDATED_DATE,
     images: [
       {
         url: IMAGE_URL,
@@ -59,7 +62,7 @@ export default function EssentialCordlessPowerToolsPage() {
     description: cordlessToolsGuide.metaDescription,
     image: IMAGE_URL,
     datePublished: CORDLESS_TOOLS_PUBLISHED_DATE,
-    dateModified: CORDLESS_TOOLS_PUBLISHED_DATE,
+    dateModified: CORDLESS_TOOLS_UPDATED_DATE,
     mainEntityOfPage: ARTICLE_URL,
     articleSection: "Power tool buying guidance",
     isAccessibleForFree: true,
@@ -144,8 +147,12 @@ export default function EssentialCordlessPowerToolsPage() {
                 <span>
                   Republished and reviewed {CORDLESS_TOOLS_PUBLISHED_DATE_LABEL}
                 </span>
-                <span>Source-backed category assessment</span>
+                <span>Updated {CORDLESS_TOOLS_UPDATED_LABEL}</span>
               </div>
+              <nav className={styles.shortcuts} aria-label="Shopping decisions">
+                <a href="#compare-cost">Compare kit and bare tool costs</a>
+                <a href="#projects">Find tools by project</a>
+              </nav>
             </div>
 
             <figure className={styles.heroFigure}>
@@ -170,10 +177,18 @@ export default function EssentialCordlessPowerToolsPage() {
           <section className={styles.quickAnswer} aria-labelledby="quick-answer">
             <p className={styles.quickLabel}>The quick answer</p>
             <div>
-              <h2 id="quick-answer">Buy the job, not the five-tool checklist.</h2>
+              <h2 id="quick-answer">Which cordless tool should you buy first?</h2>
               <p>{cordlessToolsGuide.quickAnswer}</p>
+              <p>
+                Take a single shelf. If the board already fits and the brackets
+                need pilot holes in wood, a drill/driver and suitable bits may
+                cover the job. For one straight cut, ask whether the supplier
+                can cut the board to length before you price a saw.
+              </p>
             </div>
           </section>
+
+          <KitComparison />
 
           <section className={styles.truthCard} aria-labelledby="forever-answer">
             <p className={styles.eyebrow}>About the durability promise</p>
@@ -265,7 +280,7 @@ export default function EssentialCordlessPowerToolsPage() {
 
                 <div className={styles.starterKitCard}>
                   <div>
-                    <p className={styles.cardLabel}>The original Pin&apos;s linked kit</p>
+                    <p className={styles.cardLabel}>A two-tool kit to compare</p>
                     <h3>{cordlessToolsGuide.starterKit.shortName}</h3>
                     <p>
                       DEWALT identifies the DCK240C2 in its{" "}
@@ -339,7 +354,7 @@ export default function EssentialCordlessPowerToolsPage() {
 
               <section className={styles.section} id="projects">
                 <p className={styles.eyebrow}>Project matching</p>
-                <h2>Choose the tool combination by the work</h2>
+                <h2>Which tools do you need for your home project?</h2>
                 <p>
                   A five-tool bundle can look economical while still including tools
                   you rarely use, small batteries, or older models. Map the next six
@@ -461,9 +476,9 @@ export default function EssentialCordlessPowerToolsPage() {
             <h2 id="related-title">Start with the repair, not another shopping list</h2>
             <div className={styles.relatedGrid}>
               <article>
-                <h3>Home troubleshooting library</h3>
-                <p>Find the failure mode before buying parts or equipment.</p>
-                <Link href="/troubleshooting">Browse troubleshooting guides</Link>
+                <h3>When a photo was enough</h3>
+                <p>Jim spotted a gap in the insulation on his AC line and photographed it for the scheduled service visit.</p>
+                <Link href="/pre-service-home-hvac-water-heater-inspection#ac">See the photo and inspection notes</Link>
               </article>
               <article>
                 <h3>Whirlpool oven igniter repair</h3>
