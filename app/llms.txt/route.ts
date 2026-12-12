@@ -80,6 +80,10 @@ ${resourceLines}
 
 ## Product buying guides
 
+### What’s the best vacuum for long human hair?
+${SITE_URL}/guides/best-vacuum-for-long-hair
+Compare the Shark Vertex HZ2002 for mixed floors, Kenmore Intuition BU4050 for carpet and BISSELL Zing 2156A for hard floors. Choose by floor type, hair wrap and brush roll access.
+
 ### What’s the best mop for laminate floors?
 ${SITE_URL}/guides/hard-floor-mops
 Learn how to use the Bona Premium Microfiber Floor Mop without a bucket. Compare MEXERRIS, BISSELL SpinWave and Swiffer PowerMop, estimate disposable pad use and see when a Black Diamond cleaner refill may be enough.

@@ -119,7 +119,7 @@ export default function HardFloorMops() {
         mainEntityOfPage: SITE_URL + path,
         author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
         datePublished: "2026-12-11",
-        dateModified: "2026-12-11",
+        dateModified: "2026-12-12",
       }} />
       <article className={styles.guide} data-product-comparison="">
         <header className={styles.hero} id="start">
@@ -150,6 +150,8 @@ export default function HardFloorMops() {
         <p className={styles.check}>
           <strong>Unsure whether your floor is laminate?</strong> Start with dry dusting.
           Before using a damp pad or cleaner, check the care instructions for your flooring.
+          If your mop keeps dragging long strands across the room,{" "}
+          <Link href="/guides/best-vacuum-for-long-hair">vacuum up loose hair</Link> while the floor is dry.
         </p>
 
         <Product item={mops[0]} index={1} />

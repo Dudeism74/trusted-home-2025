@@ -56,6 +56,7 @@ export default function GuidesIndex() {
     mainEntity: {
       "@type": "ItemList",
       itemListElement: [
+        { name: "What’s the best vacuum for long human hair?", url: SITE_URL + "/guides/best-vacuum-for-long-hair" },
         { name: "What’s the best mop for laminate floors?", url: SITE_URL + "/guides/hard-floor-mops" },
         { name: categoryGuide.name, url: SITE_URL + categoryGuide.url },
         {
@@ -133,6 +134,17 @@ export default function GuidesIndex() {
         </header>
 
         <div className="guide-directory-list">
+          <article className="guide-directory-card" style={{ gridTemplateColumns: "1fr" }}>
+            <div className="guide-directory-content">
+              <p className="product-category">Floor care</p>
+              <h2><Link href="/guides/best-vacuum-for-long-hair">What’s the best vacuum for long human hair?</Link></h2>
+              <p className="product-answer">
+                Choose a vacuum for carpet, hard floors or a mix. See which Shark roller
+                comes out for cleaning and when a canister under $200 can save you
+                the trouble of untangling a brush.
+              </p>
+            </div>
+          </article>
           <article className="guide-directory-card" style={{ gridTemplateColumns: "1fr" }}>
             <div className="guide-directory-content">
               <p className="product-category">Floor care</p>

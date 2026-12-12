@@ -21,7 +21,7 @@ const HOME_MAINTENANCE_PUBLISHED_AT = new Date(
   HOME_MAINTENANCE_PUBLISHED_DATE + "T12:00:00Z",
 );
 const DIAGNOSTIC_METHOD_PUBLISHED_AT = new Date("2026-09-18T12:00:00Z");
-const FLOOR_GUIDE_PUBLISHED_AT = new Date("2026-12-11T12:00:00Z");
+const FLOOR_GUIDES_UPDATED_AT = new Date("2026-12-12T12:00:00Z");
 const curatedResources = [
   ...resources,
   homeSystemsInspectionResource,
@@ -34,10 +34,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const resourceLastModified = new Date(`${RESOURCE_REVIEWED_DATE}T12:00:00Z`);
   const staticPages = [
     {
+      path: "/guides/best-vacuum-for-long-hair",
+      priority: 0.8,
+      changeFrequency: "monthly" as const,
+      lastModified: FLOOR_GUIDES_UPDATED_AT,
+    },
+    {
       path: "/guides/hard-floor-mops",
       priority: 0.8,
       changeFrequency: "monthly" as const,
-      lastModified: FLOOR_GUIDE_PUBLISHED_AT,
+      lastModified: FLOOR_GUIDES_UPDATED_AT,
     },
     {
       path: "/guides/sleep-earbuds-snoring",
@@ -55,7 +61,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       path: "",
       priority: 1,
       changeFrequency: "weekly" as const,
-      lastModified: FLOOR_GUIDE_PUBLISHED_AT,
+      lastModified: FLOOR_GUIDES_UPDATED_AT,
     },
     {
       path: "/troubleshooting",
@@ -67,7 +73,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       path: "/guides",
       priority: 0.75,
       changeFrequency: "weekly" as const,
-      lastModified: FLOOR_GUIDE_PUBLISHED_AT,
+      lastModified: FLOOR_GUIDES_UPDATED_AT,
     },
     {
       path: "/" + CORDLESS_TOOLS_SLUG,
