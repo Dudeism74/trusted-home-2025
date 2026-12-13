@@ -4,6 +4,7 @@ import { homeSystemsInspectionResource } from "../lib/home-systems-inspection-re
 import { ovenIgniterResource } from "../lib/oven-igniter-resource";
 import {
   CORDLESS_TOOLS_PUBLISHED_DATE_LABEL,
+  CORDLESS_TOOLS_UPDATED_LABEL,
   CORDLESS_TOOLS_SLUG,
   cordlessToolsGuide,
 } from "../lib/cordless-tools-guide";
@@ -88,6 +89,10 @@ Compare the Shark Vertex HZ2002 for mixed floors, Kenmore Intuition BU4050 for c
 ${SITE_URL}/guides/hard-floor-mops
 Learn how to use the Bona Premium Microfiber Floor Mop without a bucket. Compare MEXERRIS, BISSELL SpinWave and Swiffer PowerMop, estimate disposable pad use and see when a Black Diamond cleaner refill may be enough.
 
+### Still hear snoring through sleep earbuds?
+${SITE_URL}/guides/sleep-earbuds-snoring
+Check fit and sound settings first, then compare Soundcore Sleep A20, A30 and A30 Special.
+
 ### Outdoor security cameras without a subscription
 ${SITE_URL}/guides/outdoor-security-cameras-without-subscription
 Compare aosu 3K 5MP solar event recording, Tapo C325WB plug-in local recording and Reolink RLC-810A wired PoE. Includes storage, shade, Wi-Fi, hardware revision and continuous-recording limitations. Specifications checked October 25, 2026; no hands-on testing claimed.
@@ -99,6 +104,7 @@ ${guideLines}
 Troubleshooting resources last reviewed: ${RESOURCE_REVIEWED_DATE_LABEL}
 Product guide review cycle: ${REVIEWED_DATE_LABEL}
 Cordless power tool guide reviewed: ${CORDLESS_TOOLS_PUBLISHED_DATE_LABEL}
+Cordless power tool guide updated: ${CORDLESS_TOOLS_UPDATED_LABEL}
 Home maintenance checklist published: ${HOME_MAINTENANCE_PUBLISHED_DATE_LABEL}
 Original home systems field inspection published: September 19, 2026
 `;

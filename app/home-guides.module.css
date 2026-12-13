@@ -1,0 +1,56 @@
+.intro:global(.hero) {
+  grid-template-columns: minmax(0, 1.28fr) minmax(328px, 1fr);
+  align-items: center;
+  gap: clamp(38px, 6vw, 92px);
+  padding-block: clamp(38px, 5vw, 82px);
+}
+
+.intro h1 {
+  font-size: clamp(3rem, 6.3vw, 6.3rem);
+  line-height: .97;
+  max-width: 14ch;
+}
+
+.finder {
+  background: var(--ink);
+  color: white;
+  padding: clamp(20px, 2.6vw, 42px);
+  box-shadow: 7px 7px 0 var(--aqua);
+}
+
+.finder h2 {
+  font-size: clamp(1.48rem, 2.2vw, 2rem);
+  letter-spacing: -.04em;
+  margin: 0 0 20px;
+  line-height: 1.08;
+}
+
+.finder a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid #55606a;
+  min-height: 46px;
+  padding: 12px 0;
+  font-size: clamp(.96rem, 1.15vw, 1.1rem);
+  font-weight: 570;
+  line-height: 1.36;
+}
+
+.finder a::after {
+  content: "→";
+  color: var(--lime);
+}
+
+.finder a:hover, .finder a:focus-visible {
+  color: var(--lime);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 860px) {
+  .intro:global(.hero) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

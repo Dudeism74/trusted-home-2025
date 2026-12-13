@@ -46,7 +46,15 @@ function ContextualRecommendation({
   );
 }
 
-export function ResourcePage({ resource, publishedDate = RESOURCE_REVIEWED_DATE }: { resource: TroubleshootingResource; publishedDate?: string }) {
+export function ResourcePage({
+  resource,
+  publishedDate = RESOURCE_REVIEWED_DATE,
+  children,
+}: {
+  resource: TroubleshootingResource;
+  publishedDate?: string;
+  children?: ReactNode;
+}) {
   const articleUrl = `${SITE_URL}/${resource.slug}`;
   const reviewedDate = resource.reviewedDate ?? RESOURCE_REVIEWED_DATE;
   const reviewedDateLabel =
@@ -226,11 +234,13 @@ export function ResourcePage({ resource, publishedDate = RESOURCE_REVIEWED_DATE 
                   ))}
                 </ul>
                 {resource.quickGuide.next ? (
-                  <p><Link href={resource.quickGuide.next.href}>{resource.quickGuide.next.label}</Link></p>
+                  <p><Link style={{color: "var(--lime)", textDecoration: "underline", textUnderlineOffset: 4}} href={resource.quickGuide.next.href}>{resource.quickGuide.next.label}</Link></p>
                 ) : null}
               </>
             ) : null}
           </section>
+
+          {children}
 
           <section className="guide-section">
             <div className="section-kicker">Diagnostic sequence</div>

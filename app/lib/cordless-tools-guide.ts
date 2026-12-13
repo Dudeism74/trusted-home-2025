@@ -1,8 +1,8 @@
 export const CORDLESS_TOOLS_SLUG = "essential-cordless-power-tools-diyers";
 export const CORDLESS_TOOLS_PUBLISHED_DATE = "2026-08-30";
 export const CORDLESS_TOOLS_PUBLISHED_DATE_LABEL = "August 30, 2026";
-export const CORDLESS_TOOLS_UPDATED_DATE = "2026-12-11";
-export const CORDLESS_TOOLS_UPDATED_LABEL = "December 11, 2026";
+export const CORDLESS_TOOLS_UPDATED_DATE = "2026-12-12";
+export const CORDLESS_TOOLS_UPDATED_LABEL = "December 12, 2026";
 
 export type CordlessToolCategory = {
   id: string;
@@ -18,9 +18,9 @@ export type CordlessToolCategory = {
 
 export const cordlessToolsGuide = {
   title: "The First 5 Cordless Power Tools for Home DIY",
-  metaTitle: "Cordless Power Tools for Home Use | What to Buy First",
+  metaTitle: "5 Cordless Power Tools for Home DIY | What to Buy First",
   metaDescription:
-    "See which cordless tools you need for shelves, repairs and larger DIY projects. Compare a kit with a bare tool using your own battery and charger prices.",
+    "Start with a drill or buy a combo kit? Match five cordless tools to home projects, compare battery capacity and calculate the full cost of a kit vs. bare tools.",
   eyebrow: "Project-first power tool guide",
   dek:
     "Start with the next job on your list. A single shelf might call for a drill and a few bits. A whole wall of built-ins changes the shopping list.",
@@ -40,7 +40,7 @@ export const cordlessToolsGuide = {
     amazonUrl:
       "https://www.amazon.com/dp/B00IJ0ALYS/ref=cm_sw_r_as_gl_api_gl_i_9F44BNXGSBXPKJTRV3SQ?linkCode=ml1&tag=pinterest1-2025-20&linkId=a1412bcb6c417073a66110ccc7adddde",
     manufacturerUrl:
-      "https://www.dewalt.com/en-us/product/dck240c2/20v-max-13-ah-drill-driverimpact-driver-combo-kit",
+      "https://www.dewalt.com/en-us/product/dck240c2/20v-max-lithium-ion-drill-driverimpact-driver-combo-kit13-ah",
   },
 } as const;
 
@@ -271,8 +271,8 @@ export const cordlessToolsSources = [
     url: "https://www.cpsc.gov/Recalls",
   },
   {
-    label: "DEWALT: Cordless battery platforms",
-    url: "https://www.dewalt.com/en-us/products/systems/cordless-platforms",
+    label: "DEWALT 20V MAX 4 Ah battery specifications",
+    url: "https://www.dewalt.com/en-us/product/dcb204-2/20v-max-4ah-battery-2-pk",
   },
   {
     label: "DEWALT: DCK240C2 drill/driver and impact driver kit",

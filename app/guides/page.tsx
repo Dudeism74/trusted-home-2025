@@ -58,12 +58,12 @@ export default function GuidesIndex() {
       itemListElement: [
         { name: "What’s the best vacuum for long human hair?", url: SITE_URL + "/guides/best-vacuum-for-long-hair" },
         { name: "What’s the best mop for laminate floors?", url: SITE_URL + "/guides/hard-floor-mops" },
-        { name: categoryGuide.name, url: SITE_URL + categoryGuide.url },
+        { name: "Still hear snoring through sleep earbuds?", url: SITE_URL + "/guides/sleep-earbuds-snoring" },
         {
           name: "Outdoor security cameras without a subscription",
           url: SITE_URL + "/guides/outdoor-security-cameras-without-subscription",
         },
-        { name: "Still hear snoring through sleep earbuds?", url: SITE_URL + "/guides/sleep-earbuds-snoring" },
+        { name: categoryGuide.name, url: SITE_URL + categoryGuide.url },
         ...publicProducts.map((product) => ({
           name: product.name,
           url: SITE_URL + "/guides/" + product.slug,
@@ -85,12 +85,11 @@ export default function GuidesIndex() {
       <section className="guide-index-hero">
         <div>
           <p className="eyebrow">Buying guide library</p>
-          <h1>Start with fit. Then compare the features.</h1>
+          <h1>Home buying guides by task</h1>
           <p className="guide-index-lede">
-            This library is intentionally selective. A guide stays public when it
-            adds a useful decision framework, original calculation, or other analysis
-            beyond repeating a product listing. If you are here because something in
-            the house stopped working, start with the{" "}
+            Choose a vacuum for long hair, find a camera without a monthly fee or
+            compare the cost of a cordless tool kit. If something in the house
+            stopped working, start with the{" "}
             <Link
               href="/troubleshooting"
               style={{ textDecoration: "underline", textUnderlineOffset: "3px" }}
@@ -127,9 +126,10 @@ export default function GuidesIndex() {
             <h2 id="all-guides">Find the product that matches the job.</h2>
           </div>
           <p>
-            Current pages either solve a category decision or add analysis that can
-            be reproduced from the cited specifications. Specification-only drafts
-            are held back until they clear that quality bar.
+            Comparing two listings? Try the{" "}
+            <Link href="/essential-cordless-power-tools-diyers#compare-cost" style={{textDecoration: "underline"}}>tool kit cost calculator</Link>
+            {" "}or check a purifier with the{" "}
+            <Link href="/air-purifier-cadr-room-size-guide#room-calculator" style={{textDecoration: "underline"}}>room size calculator</Link>.
           </p>
         </header>
 
@@ -167,6 +167,7 @@ export default function GuidesIndex() {
             <div className="guide-directory-content">
               <p className="product-category">Outdoor home security</p>
               <h2>
+                {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- This route serves a standalone HTML document. */}
                 <a href="/guides/outdoor-security-cameras-without-subscription">
                   Outdoor security cameras without a subscription
                 </a>
@@ -186,6 +187,7 @@ export default function GuidesIndex() {
                   <dd>You need hands-on image-quality tests or a professionally monitored alarm service.</dd>
                 </div>
               </dl>
+              {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- This route serves a standalone HTML document. */}
               <a className="button button-primary" href="/guides/outdoor-security-cameras-without-subscription">
                 Compare subscription-free cameras
               </a>

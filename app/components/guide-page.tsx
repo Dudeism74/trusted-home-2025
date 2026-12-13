@@ -148,6 +148,13 @@ export function GuidePage({ product }: { product: ProductGuide }) {
             <p className="answer-label">The quick answer</p>
             <h2 id="quick-answer-title">Is the {product.name} worth considering?</h2>
             <p>{product.quickAnswer}</p>
+            {isPm20 && (
+              <p>
+                <Link className="text-link" href="/air-purifier-cadr-room-size-guide#room-calculator">
+                  Check the PM20’s clean air delivery rate against your room dimensions
+                </Link>
+              </p>
+            )}
             <div className="fit-split">
               <div>
                 <span>Best fit</span>

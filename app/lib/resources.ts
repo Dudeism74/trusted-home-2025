@@ -54,32 +54,33 @@ export type TroubleshootingResource = {
 export const resources: TroubleshootingResource[] = [
   {
     slug: "stop-drafts-from-windows-without-replacement",
-    reviewedDate: "2026-09-14",
-    reviewedDateLabel: "September 14, 2026",
-    title: "How to Stop Drafts From Windows Without Replacing Them",
-    metaTitle: "Stop Drafts From Windows Without Replacement",
+    reviewedDate: "2026-12-12",
+    reviewedDateLabel: "December 12, 2026",
+    title: "How to fix drafty windows without replacing them",
+    metaTitle: "How to Fix Drafty Windows Without Replacing Them",
     metaDescription:
-      "Diagnose where a window draft is actually entering, then choose weatherstripping, caulk, backer rod, low expansion foam, or a window covering without replacing a sound window.",
+      "Find the leak with a tissue or paper strip. Choose weatherstripping, caulk or window film and estimate how many feet of seal you need for a double-hung window.",
     eyebrow: "Window air leak troubleshooting",
-    dek: "Find the leak path first. A draft at a moving sash needs a different repair than a gap behind stationary trim.",
+    dek: "Cold by the glass? Check the seams first. Pick the spot where air gets in and work out how much weatherstripping to buy.",
     quickAnswer:
-      "Do not start by shopping for replacement windows. First determine whether air is entering at a moving sash, a fixed frame joint, the rough opening behind the trim, or not entering at all. Weatherstripping belongs on moving joints. Caulk belongs on small stationary gaps. Larger hidden frame gaps may need backer rod or low expansion window and door foam. If you feel cold near the glass but cannot detect airflow, the issue may be surface temperature rather than an air leak.",
+      "Close and latch the window. On a windy day, hold a strip of tissue beside each seam. If it moves repeatedly at one edge, check the seal there. Try the same spot again after the repair.",
     principle:
-      "Treat a draft like a leak in a machine enclosure: locate the path before choosing the sealing material.",
+      "The glass can feel cold even when every seam is tight.",
     accent: "cobalt",
     quickGuide: {
       title: "Where is the draft coming from?",
       items: [
         { label: "Moving sash", detail: "Check that it latches evenly. Replace worn weatherstripping on the moving seal." },
         { label: "Fixed frame or trim", detail: "Use caulk on small stationary gaps. Leave drainage openings clear." },
-        { label: "Cold glass, no clear leak", detail: "Hold a tissue near the sash and trim on a windy day. Repeatable movement at a seam points to a leak. If it feels cold mainly beside the pane and you cannot find a leak at a seam, more caulk is unlikely to help." },
+        { label: "Cold glass", detail: "If the tissue stays still at the seams, an insulating shade or seasonal film may help." },
       ],
+      next: { label: "Find the right seal and estimate the length ↓", href: "#draft-selector" },
     },
     steps: [
       {
-        title: "Confirm that air is actually moving",
+        title: "Try a paper test at a closing edge",
         detail:
-          "On a cool or windy day, move a thin tissue strip or a smoke pencil slowly around the sash edges, meeting rail, trim, sill, and frame. A repeatable deflection points to an air leak. Avoid using an open flame.",
+          "Close the sash gently on a narrow strip of paper where it presses against the sill. Compare the grip at the left, middle and right. If the paper slides out easily at one end, look for a folded seal or an uneven latch. Never force the lock.",
       },
       {
         title: "Separate moving joints from fixed joints",
@@ -89,7 +90,7 @@ export const resources: TroubleshootingResource[] = [
       {
         title: "Check behind the interior trim when the edge still leaks",
         detail:
-          "A window can have an intact sash seal and still leak through the gap between the window jamb and the rough framing. Where trim can be removed without damage, inspect that cavity and seal it with an appropriate backer rod, caulk, or low expansion window and door foam.",
+          "Air behind intact trim may come through a wider gap between the frame and the wall. A window professional can check whether closed-cell backer rod with sealant or low-expansion window and door foam fits that gap. Stop if you see water staining or rot. In pre-1978 homes, check EPA lead-safe guidance before disturbing painted trim.",
       },
       {
         title: "Retest before adding another layer",
@@ -110,7 +111,7 @@ export const resources: TroubleshootingResource[] = [
         kicker: "Do not confuse conduction with leakage",
         title: "Cold glass can feel drafty even when the window is sealed",
         paragraphs: [
-          "Air next to cold glass cools and falls, which can feel like a draft even if outdoor air is not entering. If the tissue or smoke test shows no consistent leakage, insulating shades, curtains, storm panels, or seasonal window film may improve comfort more than adding caulk to an already sealed joint.",
+          "Air cools and falls beside a cold pane. If the seams pass the tissue test, an insulating shade or interior film kit may help. Shrink film stretches across the frame to create a pocket of air next to the glass. Keep windows needed for ventilation or emergency escape fully usable.",
           "Condensation between panes, rotten framing, failed hardware, recurring water intrusion, or a sash that cannot close squarely are different problems. Those conditions can justify repair by a window specialist or eventual replacement even when simple air sealing is not the answer.",
         ],
       },
@@ -119,14 +120,6 @@ export const resources: TroubleshootingResource[] = [
         title: "Local sealing is not the same as whole house air sealing",
         paragraphs: [
           "Sealing an obvious window gap is a targeted repair. A major whole house air sealing project can change how the building exchanges air and how fuel burning equipment receives combustion air. If you are tightening an older home extensively, especially one with atmospherically vented combustion appliances, include ventilation and combustion safety in the plan.",
-        ],
-      },
-      {
-        kicker: "Match the finding to the repair",
-        title: "Use the joint that moves as the dividing line",
-        paragraphs: [
-          "If the tissue or smoke test moves at the operable sash, check the latch, alignment, and weatherstripping because that joint must keep moving. If air enters at a stationary trim or frame seam, caulk may fit the repair. If the leak remains behind removable trim, the rough opening may need backer rod, caulk, or low expansion window and door foam instead.",
-          "When the same test finds no moving air, do not keep adding sealant. Cold glass can create a downward current on the room side. In that case, an insulating shade, storm panel, or seasonal film can address comfort without covering drainage paths or sealing a joint that must operate.",
         ],
       },
     ],
@@ -148,6 +141,11 @@ export const resources: TroubleshootingResource[] = [
       },
     ],
     sources: [
+      { label: "ENERGY STAR window tests and film kits", url: "https://www.energystar.gov/saveathome/seal_insulate/plastic-over-windows" },
+      { label: "Maryland Energy Administration guide to weatherstripping types", url: "https://energy.maryland.gov/residential/pages/technicalassistance/weatherstripping.aspx" },
+      { label: "Pacific Northwest National Laboratory guide to sealing rough openings", url: "https://basc.pnnl.gov/diy-guides/air-seal-and-insulate-window-rough-openings" },
+      { label: "EPA lead-safe renovation guidance", url: "https://www.epa.gov/lead/lead-safe-renovations-diyers" },
+      { label: "U.S. Fire Administration home escape planning", url: "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/home-fire-escape-plans/" },
       {
         label: "U.S. Department of Energy: Insulation and air sealing essentials",
         url: "https://www.energy.gov/cmei/buildings/articles/energy-efficient-home-improvement-credit-insulation-and-air-sealing",
@@ -164,16 +162,18 @@ export const resources: TroubleshootingResource[] = [
   },
   {
     slug: "fix-noisy-bathroom-exhaust-fan",
-    title: "How to Fix a Noisy Bathroom Exhaust Fan",
-    metaTitle: "Fix a Noisy Bathroom Exhaust Fan: Diagnose the Sound",
+    reviewedDate: "2026-12-12",
+    reviewedDateLabel: "December 12, 2026",
+    title: "Why is my bathroom exhaust fan so loud?",
+    metaTitle: "How to Fix a Noisy Bathroom Fan | Rattling or Squealing",
     metaDescription:
-      "Diagnose bathroom fan rattling, squealing, grinding, humming, vibration, and airflow noise before replacing the whole fan.",
+      "Match a rattle, squeal, hum or whistle to the likely cause. See when cleaning can help and when to check the motor, duct or damper before buying parts.",
     eyebrow: "Bathroom fan troubleshooting",
-    dek: "The sound is a symptom. Dust, loose hardware, a damaged blower wheel, worn bearings, a stuck damper, and restrictive ductwork do not make the same noise.",
+    dek: "A new rattle, a high squeal and a rush of air point to different parts. First, note whether the sound stops when you switch off the fan.",
     quickAnswer:
-      "Start with the breaker off. Remove the grille, clean the housing and blower wheel, and check for anything loose or rubbing. Rattling usually points toward loose parts or imbalance. Grinding or squealing often points toward motor bearings. A louder rushing or whistling sound can come from a restricted duct or damper. If the housing and ductwork are sound, a compatible motor assembly can sometimes restore the fan without replacing the entire ceiling housing.",
+      "If the fan hums without turning, switch it off and leave it off for service. For a fan that runs but has become noisy, start with the sound below. Before cleaning, turn off power at the breaker and follow your model’s manual. If you can’t verify the power is off or reach the fan safely, call a professional.",
     principle:
-      "Do not replace a motor to fix a duct restriction, and do not redesign the duct to fix a worn bearing. Identify the failure mode first.",
+      "If you still hear tapping after the blades stop, check the air path before pricing a motor.",
     accent: "sage",
     quickGuide: {
       title: "Find your bathroom fan noise",
@@ -187,13 +187,13 @@ export const resources: TroubleshootingResource[] = [
     },
     steps: [
       {
-        title: "De energize the fan before opening it",
+        title: "Turn off power before opening the fan",
         detail:
           "Turn the fan circuit off at the breaker before removing the grille or touching the motor, blower wheel, wiring, or internal connectors. Confirm the fan cannot start before continuing.",
       },
       {
         id: "check-grille-and-blower",
-        title: "Clean before condemning parts",
+        title: "Start with the grille and blower wheel",
         detail:
           "Vacuum dust from the grille, housing, and blower wheel. Dust can restrict airflow and create imbalance. Spin the blower by hand with power off and look for rubbing, wobble, or debris.",
       },
@@ -210,18 +210,18 @@ export const resources: TroubleshootingResource[] = [
           "Check that the fan damper and exterior wall or roof cap open freely. Long duct runs, sharp turns, crushed flex duct, undersized duct, and blocked exterior caps can reduce airflow and increase noise.",
       },
       {
-        title: "Decide whether the service boundary is the motor or the whole fan",
+        title: "Check whether a replacement motor will fit",
         detail:
           "If the housing is solid, the duct is adequate, and a compatible replacement motor is available, motor replacement can be the least disruptive repair. If the fan is undersized, badly corroded, poorly ducted, or inherently loud, a complete replacement may solve more than one problem.",
       },
     ],
     sections: [
       {
-        kicker: "Sound is diagnostic information",
-        title: "Rattle, squeal, hum, and airflow noise point in different directions",
+        kicker: "Timing the noise",
+        title: "Why does the bathroom fan rattle when it’s off?",
         paragraphs: [
-          "Broan NuTone identifies dust buildup, loose components, worn motor bearings, an aging motor, and a damaged blower wheel as common causes of increasing bathroom fan noise. Its installation guidance also calls out stuck backdraft dampers and obstructed exterior dampers as possible noise sources.",
-          "That is why a fan that suddenly becomes louder should not automatically be treated as a failed motor. A loose grille spring or debris in the blower can produce a large change in sound with a much smaller repair.",
+          "If the tapping continues after the wheel stops and comes and goes with wind gusts, ask an installer to check the backdraft damper and the outside vent cap. Air moving through the duct can move the flap even with the fan off. Leave the flap free to move.",
+          "If the rattle slows as the fan coasts to a stop, look for a loose grille, dirt on the wheel or a worn assembly. Persistent squealing or grinding after cleaning can mean worn motor bearings. Record the sound from the floor and note when it starts for the technician.",
         ],
       },
       {
@@ -250,6 +250,7 @@ export const resources: TroubleshootingResource[] = [
       },
     ],
     sources: [
+      { label: "Broan-NuTone on damper movement when the fan is off", url: "https://help.broan-nutone.com/en/bath-fans/Why-does-my-damper-stay-open-on-my-unit-4791" },
       {
         label: "Broan NuTone: Bathroom exhaust fan making noise",
         url: "https://broan-nutone.com/en-us/home/learn/my-bath-fan-sounds-like-a-lawnmower",
@@ -472,12 +473,14 @@ export const resources: TroubleshootingResource[] = [
   },
   {
     slug: "bathroom-exhaust-fan-repair-or-replace",
+    reviewedDate: "2026-12-12",
+    reviewedDateLabel: "December 12, 2026",
     title: "Bathroom Exhaust Fan: Repair the Motor or Replace the Whole Fan?",
-    metaTitle: "Bathroom Fan Repair or Replace Decision Guide",
+    metaTitle: "Replace the Bathroom Fan Motor or the Whole Fan?",
     metaDescription:
-      "Decide whether to clean, replace a bathroom fan motor assembly, use an upgrade kit, fix the duct, or replace the entire exhaust fan.",
+      "Check your fan model, housing size, duct and noise rating before buying a motor kit. See a Broan-NuTone example and when to replace the entire fan.",
     eyebrow: "Repair versus replacement",
-    dek: "The least invasive repair is not always the cheapest long term choice. Base the decision on the housing, motor, airflow requirement, duct, and available parts.",
+    dek: "A motor kit can save you a ceiling repair. Check the model suffix and the metal housing dimensions before you order.",
     quickAnswer:
       "Repair or replace the motor assembly when the housing is solid, the duct system is adequate, the fan is properly sized, and a compatible replacement assembly is available. Replace the whole fan when the housing is damaged or corroded, the original fan is undersized or inherently too loud, the duct connection needs redesign, or replacement parts are unavailable. If airflow is poor because the duct or exterior damper is restricted, fix that first because a new motor may not solve the system problem.",
     principle:
@@ -487,12 +490,12 @@ export const resources: TroubleshootingResource[] = [
       {
         title: "Clean and inspect before pricing parts",
         detail:
-          "With power off, clean the grille, housing, and blower. Check for loose mounting, damaged blower parts, rubbing, and a freely moving damper.",
+          "Turn off the circuit at the breaker and verify power is off before cleaning. Follow the manufacturer’s maintenance instructions. If you can’t safely reach or isolate the unit, have a professional inspect it.",
       },
       {
         title: "Identify the fan model and housing",
         detail:
-          "Look for a model label inside the housing. Manufacturer specific motor assemblies and upgrade kits can sometimes fit the existing housing and avoid ceiling repair.",
+          "Start with your paperwork or a photo of the label. Include every letter after the number. Compare the specified metal housing width, length and depth with the manufacturer’s fit list. Measuring the decorative grille alone won’t tell you which motor plate fits.",
       },
       {
         title: "Verify the fan is large enough for the room",
@@ -512,11 +515,18 @@ export const resources: TroubleshootingResource[] = [
     ],
     sections: [
       {
-        kicker: "When motor replacement makes sense",
-        title: "A good housing can be worth keeping",
+        kicker: "A real fit check",
+        title: "Will a Broan-NuTone motor kit fit my housing?",
         paragraphs: [
-          "Broan NuTone notes that compatible motor and cover upgrade kits can refresh some existing fans without removing the entire housing. This is most attractive when the ceiling opening, housing, and duct are already in good condition.",
-          "The model number matters. Do not assume a motor that physically fits is electrically or mechanically compatible. Use the manufacturer compatibility information for the specific housing.",
+          "For example, Broan-NuTone lists fan models 678-G and 679-E for its S97015162 upgrade. It specifies an 8 × 8¼ × 5¾ inch housing. Both the model and the housing must match. The kit does not include a cover.",
+          "If all you know is that the old fan says 678, pause before ordering. Check the suffix with the manufacturer. If the label or housing is inaccessible, have the installer confirm the match before you pay for parts.",
+        ],
+      },
+      {
+        kicker: "Comparing noise ratings",
+        title: "How much quieter is 1 sone than 2 sones?",
+        paragraphs: [
+          "The Home Ventilating Institute compares one sone to a quiet refrigerator. Two sones sounds about twice as loud. Compare models at the airflow you actually need. A low sound rating on a fan’s slowest setting tells you little about how it will sound at shower time if you need the higher setting.",
         ],
       },
       {
@@ -550,9 +560,11 @@ export const resources: TroubleshootingResource[] = [
         url: "https://broan-nutone.com/en-us/home/learn/my-bath-fan-sounds-like-a-lawnmower",
       },
       {
-        label: "Broan NuTone: Fan upgrade kits",
-        url: "https://broan-nutone.com/en-us/freshen-up-landing/fan-upgrade-kit",
+        label: "Broan-NuTone model and suffix identification",
+        url: "https://broan-nutone.com/en-us/home/customer-service/locate-model-numbers",
       },
+      { label: "Broan-NuTone S97015162 housing and compatibility list", url: "https://broan-nutone.com/en-us/accessory/s97015162" },
+      { label: "Home Ventilating Institute guide to sones", url: "https://www.hvi.org/resources/publications/low-sone-fans/" },
       {
         label: "Home Ventilating Institute: Bathroom exhaust fans",
         url: "https://www.hvi.org/resources/publications/bathroom-exhaust-fans/",
@@ -565,14 +577,24 @@ export const resources: TroubleshootingResource[] = [
   },
   {
     slug: "air-purifier-cadr-room-size-guide",
-    title: "Air Purifier CADR and Room Size: Use the Airflow Math",
-    metaTitle: "Air Purifier CADR and Room Size Guide",
+    reviewedDate: "2026-12-12",
+    reviewedDateLabel: "December 12, 2026",
+    title: "What size air purifier do I need for my room?",
+    metaTitle: "Air Purifier Room Size Calculator | CADR to Air Changes",
     metaDescription:
-      "Use CADR, room volume, ceiling height, and equivalent air changes per hour to compare portable air purifier coverage claims with actual airflow capacity.",
+      "Enter room dimensions and a purifier’s CADR in CFM or m³/h. Estimate equivalent air changes per hour and compare coverage claims for your ceiling height.",
     eyebrow: "Air purifier sizing",
-    dek: "Square foot claims are easy to market. CADR lets you compare how much clean air the machine can actually deliver.",
+    dek: "A purifier that suits a bedroom may struggle in an open living area. Enter your room dimensions and the model’s clean air delivery rate (CADR) to compare.",
     quickAnswer:
-      "For particle filtration, compare the purifier's CADR with the size and volume of the room. EPA's current sizing table uses about 65 CFM of CADR for each 100 square feet with an 8 foot ceiling. Another useful calculation is equivalent air changes per hour: multiply CADR in CFM by 60 and divide by room volume in cubic feet. Higher ceilings increase room volume and reduce the air change rate from the same purifier.",
+      "For a 300-square-foot room with an 8-foot ceiling, EPA’s table lists a minimum particle CADR of 195 CFM. Higher ceilings mean more air to filter. For an open floor plan, count the entire connected area you want the unit to serve.",
+    quickGuide: {
+      title: "Find the right number on the box",
+      items: [
+        { label: "Room size", detail: "Measure length, width and ceiling height in feet." },
+        { label: "Particle CADR", detail: "Check the units. A rating of 400 m³/h is about 235 CFM." },
+      ],
+      next: { label: "Try the room size calculator ↓", href: "#room-calculator" },
+    },
     principle:
       "A coverage claim is an outcome under chosen assumptions. CADR is the airflow input that lets you check those assumptions.",
     accent: "sage",

@@ -11,6 +11,7 @@ import { products, SITE_NAME, SITE_URL } from "./lib/products";
 import { featuredResources } from "./lib/resources";
 import { homeSystemsInspectionResource } from "./lib/home-systems-inspection-resource";
 import { ovenIgniterResource } from "./lib/oven-igniter-resource";
+import styles from "./home-guides.module.css";
 
 const homepageFeaturedResources = [
   homeSystemsInspectionResource,
@@ -22,7 +23,7 @@ const homepageFeaturedResources = [
 
 export const metadata: Metadata = {
   description:
-    "Practical home troubleshooting and maintenance guidance that helps diagnose the problem before replacement, plus source-backed buying analysis when new equipment is the right answer.",
+    "Find a window draft, diagnose a noisy fan or size an air purifier. Compare cordless tools, vacuums and outdoor cameras with practical buying guides.",
   alternates: { canonical: "/" },
 };
 
@@ -67,40 +68,38 @@ export default function Home() {
       <JsonLd data={siteSchema} />
       <SiteHeader />
 
-      <section className="hero" id="top">
+      <section className={`hero ${styles.intro}`} id="top">
         <div className="hero-copy">
           <p className="eyebrow">Diagnose first. Buy second.</p>
-          <h1>Practical home troubleshooting before you replace what might be fixable.</h1>
+          <h1>What can you fix before you buy?</h1>
           <p className="hero-lede">
-            Start with the symptom, isolate the likely causes, and use source-backed
-            checks to decide whether the answer is cleaning, adjustment, repair, or
-            replacement. When buying is the right move, our product guides explain
-            fit and tradeoffs without pretending we tested what we did not.
+            Find the leak in a drafty window, work out why the bathroom fan squeals
+            or check whether a new tool will earn its place in the house.
           </p>
           <div className="hero-actions">
             <Link className="button button-primary" href="/troubleshooting">
               Start troubleshooting
             </Link>
-            <Link className="text-link" href="/diagnostic-method">
-              Use my diagnostic method
+            <Link className="text-link" href="/guides">
+              Compare products
             </Link>
-            <Link className="text-link" href="/about">
-              Why this approach
+            <Link className="text-link" href="/home-maintenance-checklist">
+              Printable monthly checklist
             </Link>
           </div>
         </div>
 
-        <aside className="answer-card" aria-label="The maintenance mindset">
-          <p className="answer-label">The maintenance mindset</p>
-          <p className="answer-title">
-            Start with the failure mode, not the shopping list.
-          </p>
-          <div className="answer-rule" />
-          <p>
-            A symptom can come from several systems. Narrow the cause first, then
-            replace only what the evidence points to.
-          </p>
-        </aside>
+        <nav className={styles.finder} aria-label="Find a guide by task">
+          <h2>What are you working on?</h2>
+          <Link href="/stop-drafts-from-windows-without-replacement#draft-selector">Choose a seal for a drafty window</Link>
+          <Link href="/essential-cordless-power-tools-diyers">Pick your first cordless tools</Link>
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- This route serves a standalone HTML document. */}
+          <a href="/guides/outdoor-security-cameras-without-subscription">Find a camera without a monthly fee</a>
+          <Link href="/air-purifier-cadr-room-size-guide#room-calculator">Size an air purifier for your room</Link>
+          <Link href="/guides/best-vacuum-for-long-hair">Compare vacuums for long hair</Link>
+          <Link href="/guides/hard-floor-mops">Choose a mop for laminate floors</Link>
+          <Link href="/guides/sleep-earbuds-snoring">Hear snoring through sleep earbuds?</Link>
+        </nav>
       </section>
 
       <div className="disclosure" role="note">
@@ -256,12 +255,15 @@ export default function Home() {
         <div className="section-heading">
           <div>
             <p className="eyebrow">When buying is the answer</p>
-            <h2>Product analysis connected to the problem.</h2>
+            <h2>Will this air purifier fit your room?</h2>
           </div>
           <p>
             Compare the Dreame PM20&apos;s published clean-air delivery rate with your
-            room volume. The guide works through the sizing math and explains the
-            tradeoffs of combining a purifier, fan, and supplemental heater.
+            room volume. Try the{" "}
+            <Link className="text-link" href="/air-purifier-cadr-room-size-guide#room-calculator">
+              air purifier size calculator
+            </Link>{" "}
+            with your own ceiling height.
           </p>
         </div>
 

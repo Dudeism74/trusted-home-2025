@@ -251,7 +251,7 @@ test("sitemap exposes the curated high-value public set", async () => {
   );
   assert.match(
     xml,
-    /<loc>https:\/\/www\.trustedhomeessentials\.com\/stop-drafts-from-windows-without-replacement<\/loc>\s*<lastmod>2026-09-14T12:00:00\.000Z<\/lastmod>/i,
+    /<loc>https:\/\/www\.trustedhomeessentials\.com\/stop-drafts-from-windows-without-replacement<\/loc>\s*<lastmod>2026-12-12T12:00:00\.000Z<\/lastmod>/i,
   );
   assert.match(
     xml,
@@ -288,9 +288,17 @@ test("seasonal window and bathroom fan guides show the reviewed decision guidanc
   );
   const windowHtml = await windowResponse.text();
   assert.equal(windowResponse.status, 200);
-  assert.match(windowHtml, /Reviewed[\s\S]{0,40}September 14, 2026/i);
-  assert.match(windowHtml, /Use the joint that moves as the dividing line/i);
-  assert.match(windowHtml, /"dateModified":"2026-09-14"/i);
+  assert.match(windowHtml, /Reviewed[\s\S]{0,40}December 12, 2026/i);
+  assert.match(windowHtml, /id="draft-selector"/);
+  assert.match(windowHtml, /How much weatherstripping/i);
+  assert.match(windowHtml, /"dateModified":"2026-12-12"/i);
+
+  const sizingResponse = await render("/air-purifier-cadr-room-size-guide");
+  assert.equal(sizingResponse.status, 200);
+  const sizingHtml = await sizingResponse.text();
+  assert.match(sizingHtml, /id="room-calculator"/);
+  assert.match(sizingHtml, /5\.9<\/strong>/);
+  assert.match(sizingHtml, /href="\/guides\/dreame-pm20"/);
 
   const fanResponse = await render("/bathroom-exhaust-fan-cfm-sizing");
   const fanHtml = await fanResponse.text();

@@ -151,6 +151,7 @@ export default function EssentialCordlessPowerToolsPage() {
               </div>
               <nav className={styles.shortcuts} aria-label="Shopping decisions">
                 <a href="#compare-cost">Compare kit and bare tool costs</a>
+                <a href="#battery-life">Compare battery capacity</a>
                 <a href="#projects">Find tools by project</a>
               </nav>
             </div>
@@ -177,13 +178,19 @@ export default function EssentialCordlessPowerToolsPage() {
           <section className={styles.quickAnswer} aria-labelledby="quick-answer">
             <p className={styles.quickLabel}>The quick answer</p>
             <div>
-              <h2 id="quick-answer">Which cordless tool should you buy first?</h2>
+                <h2 id="quick-answer">What cordless tools should a first-time homeowner buy?</h2>
               <p>{cordlessToolsGuide.quickAnswer}</p>
               <p>
-                Take a single shelf. If the board already fits and the brackets
-                need pilot holes in wood, a drill/driver and suitable bits may
-                cover the job. For one straight cut, ask whether the supplier
-                can cut the board to length before you price a saw.
+                  <strong>For a shelf or a set of blinds,</strong> price a drill kit with one
+                  battery, a charger and bits for the mounting surface. Ask the lumber
+                  supplier about a straight cut before paying for a saw.
+                </p>
+                <p>
+                  <strong>For a run of shelving with lots of long screws,</strong> a second
+                  tool lets you keep a drill bit in one and a driver bit in the other.
+                  Suppose the bare drill costs $70 and the battery and charger add
+                  $40. A $155 kit with those same parts and an impact driver costs
+                  $45 extra. Try your own prices below.
               </p>
             </div>
           </section>
@@ -263,19 +270,29 @@ export default function EssentialCordlessPowerToolsPage() {
                   and the kind of outdoor equipment you may add later.
                 </p>
                 <p>
-                  Do not compare brands by the voltage headline alone. In its{" "}
+                  Read the voltage footnote. In its{" "}
                   <a
-                    href="https://www.dewalt.com/en-us/products/systems/cordless-platforms"
+                    href={cordlessToolsGuide.starterKit.manufacturerUrl}
                     target="_blank"
                     rel="noopener"
                   >
-                    cordless-platform overview
+                    DCK240C2 specifications
                   </a>
                   , DEWALT explains that 20V MAX describes maximum initial voltage
-                  while nominal voltage is 18V. Amp-hours primarily describe battery
-                  capacity, not an independent measure of tool power. Compact packs
-                  keep a drill lighter; higher-demand saws can justify larger approved
-                  packs when the manufacturer permits them.
+                  while nominal voltage is 18V.
+                </p>
+                <h3 id="battery-life" style={{ scrollMarginTop: "9rem" }}>Will a larger battery last all day?</h3>
+                <p>
+                  Compare amp-hours within the same voltage platform. A 4 Ah pack has
+                  twice the rated charge capacity of a 2 Ah pack. How many holes you
+                  can drill depends on the bit, material and load. A larger pack also
+                  changes how the tool feels in your hand.
+                </p>
+                <p>
+                  For occasional repairs overhead we’d start with a compact pack.
+                  For repeated cuts, check which batteries the saw maker recommends.
+                  Two small packs let you swap and recharge, but you can still run
+                  out if your work drains one faster than the other charges.
                 </p>
 
                 <div className={styles.starterKitCard}>
@@ -486,9 +503,10 @@ export default function EssentialCordlessPowerToolsPage() {
                 <Link href="/whirlpool-oven-igniter-glows-but-wont-heat">Read the repair case study</Link>
               </article>
               <article>
-                <h3>How this guidance is built</h3>
-                <p>See how sourced facts, judgment, testing status, and corrections are handled.</p>
-                <Link href="/editorial-policy">Read the editorial policy</Link>
+                <h3>Mounting an outdoor camera</h3>
+                <p>Check the view, network signal and power options before making holes for a bracket.</p>
+                {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- This route serves a standalone HTML document. */}
+                <a href="/guides/outdoor-security-cameras-without-subscription#installation">Plan a camera installation without a subscription</a>
               </article>
             </div>
           </section>
