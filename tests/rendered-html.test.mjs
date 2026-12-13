@@ -115,15 +115,15 @@ test("LABIGO guide preserves Creator Connections attribution and evidence limits
   assert.match(html, /amzn1\.campaign\.3P9W9BCD0E7W9/i);
   assert.match(
     html,
-    /amzn1\.campaign\.3P9W9BCD0E7W9_1786997235871/i,
+    /linkId=823f726d622296caffd730ec6dfad265/i,
   );
-  assert.match(html, /labigoweb-20/i);
+  assert.match(html, /thelabigo-20/i);
   assert.match(html, /specification based assessment/i);
   assert.match(html, /not a hands on cleaning test/i);
-  assert.match(html, /includes Amazon Creator Connections links/i);
+  assert.match(html, /extra commission through Amazon Creator Connections/i);
   assert.match(
     html,
-    /commission may apply only while a corresponding campaign is active/i,
+    /on eligible purchases while the campaign is active/i,
   );
   assert.match(
     html,
@@ -173,7 +173,7 @@ test("Cosori guide keeps the accepted campaign attribution and editorial disclos
   assert.match(html, /Cosori TWINFRY 9 Qt/i);
   assert.match(html, /B0GLX9TGJV/i);
   assert.match(html, /amzn1\.campaign\.3RW31B8BPFG3K/i);
-  assert.match(html, /myfinancials-20/i);
+  assert.match(html, /thetwinfry-20/i);
   assert.match(html, /not a hands-on cooking test/i);
   assert.match(
     html,
@@ -338,6 +338,40 @@ test("generic synthesized troubleshooting pages are held from search indexing", 
 });
 
 
+function assertAmazonLinks(html, tag, asins) {
+  const links = [...html.matchAll(/<a\b[^>]*\bhref=["']https:\/\/(?:www\.amazon\.com|amzn\.to|link\.amazon)\/[^"']+["'][^>]*>/gi)];
+  assert.equal(links.length, asins.length);
+  for (const [index, [link]] of links.entries()) {
+    const asin = asins[index];
+    const attrs = Object.fromEntries([...link.matchAll(/([\w-]+)=["']([^"']*)["']/g)].map(([, k, v]) => [k, v]));
+    assert.equal(attrs.href, "https://www.amazon.com/dp/" + asin + "/ref=nosim?tag=" + tag);
+    assert.equal(attrs["data-amazon-asin"], asin);
+    assert.equal(attrs["data-affiliate-tag"], tag);
+    assert.ok(attrs["data-product-name"]);
+    assert.match(attrs.rel, /\bsponsored\b/);
+    if (tag === "themonthly-20" || tag === "thecordless-20") assert.match(attrs.rel, /\bnofollow\b/);
+    assert.doesNotMatch(attrs["data-link-id"] || "", /^(?:[a-f0-9]{32}|amzn1\.campaign\.)/i);
+  }
+}
+
+for (const [path, tag, asins] of [
+  ["/dryer-not-heating", "thedryerfix-20", ["B0014CN8Y8"]],
+  ["/refrigerator-not-cooling", "thefridgefix-20", ["B005KDEFNK"]],
+  ["/prevent-bathroom-mold-growth-steps", "thebathmold-20", ["B01H1R0K68"]],
+  ["/whirlpool-oven-igniter-glows-but-wont-heat", "theovenfix-20", ["B0DYNRLK4G", "B0GCG7LXDY"]],
+  ["/", "thefrontpage06-20", ["B0F32TGRMR"]],
+  ["/guides/dreame-pm20", "thepm20-20", Array(3).fill("B0F32TGRMR")],
+  ["/guides/dreame-a3-awd-pro", "themowera3-20", Array(3).fill("B0GR8TQHV9")],
+  ["/guides/solo-stove-pi-prime", "thesolostove-20", Array(3).fill("B0FNPPGKHW")],
+  ["/guides/shark-wandvac-wv201", "thewandvac-20", Array(3).fill("B07FX5K4D6")],
+]) {
+  test(path + " keeps its original products with page-specific Amazon tracking", async () => {
+    const response = await render(path);
+    assert.equal(response.status, 200);
+    assertAmazonLinks(await response.text(), tag, asins);
+  });
+}
+
 test("renders the printable monthly home maintenance checklist", async () => {
   const response = await render("/home-maintenance-checklist");
   const html = await response.text();
@@ -349,25 +383,13 @@ test("renders the printable monthly home maintenance checklist", async () => {
   assert.match(html, /January: Heating, vents, and cold-weather leaks/i);
   assert.match(html, /December: Annual records and deferred repairs/i);
   assert.match(html, /Source-backed and ungated/i);
-  assert.doesNotMatch(html, /pinterest1-2025-20/i);
+  assert.doesNotMatch(html, /https:\/\/www\.amazon\.com\/s\//i);
   assert.doesNotMatch(html, /Browse options on Amazon/i);
   assert.match(html, /As an Amazon Associate I earn from qualifying purchases/i);
   assert.match(html, /Jim has not completed hands-on testing of these exact models/i);
   assert.match(html, /View exact product on Amazon \(paid link\)/i);
-  assert.match(html, /https:\/\/amzn\.to\/4ycHS9F/i);
-  assert.match(html, /https:\/\/amzn\.to\/4qRt4e8/i);
-  assert.match(html, /https:\/\/amzn\.to\/4iH4hHB/i);
-  assert.match(html, /https:\/\/amzn\.to\/4de6qa2/i);
-  for (const asin of ["B01H1R0K68", "B000095RC8", "B000JOK11K", "B06XTP3XD2"]) {
-    assert.match(
-      html,
-      new RegExp(
-        `<a(?=[^>]*\\bdata-amazon-asin=["']${asin}["'])(?=[^>]*\\bdata-affiliate-tag=["']checklist02c-20["'])(?=[^>]*\\brel=["'][^"']*sponsored[^"']*nofollow[^"']*["'])[^>]*>`,
-        "i",
-      ),
-    );
-  }
-  assert.doesNotMatch(html, /https:\/\/www\.amazon\.com\/(?:s|dp)\//i);
+  assertAmazonLinks(html, "themonthly-20", ["B01H1R0K68", "B000095RC8", "B000JOK11K", "B06XTP3XD2"]);
+  assert.equal((html.match(/data-placement-id=["']checklist-/g) || []).length, 4);
   assert.match(html, /Those checklist tasks intentionally have no shopping link/i);
   assert.match(html, /usfa\.fema\.gov\/prevention\/home-fires/i);
   assert.match(html, /energystar\.gov\/saveathome\/heating-cooling/i);
@@ -399,13 +421,8 @@ test("renders the restored cordless power tool guide with visible evidence limit
   assert.match(html, /Cordless jigsaw/i);
   assert.match(html, /Cordless oscillating multi-tool/i);
   assert.match(html, /Affiliate disclosure/i);
-  assert.match(html, /B00IJ0ALYS/i);
-  assert.match(html, /pinterest1-2025-20/i);
-  assert.match(html, /a1412bcb6c417073a66110ccc7adddde/i);
-  assert.match(
-    html,
-    /<a(?=[^>]*\bdata-amazon-asin=["']B00IJ0ALYS["'])(?=[^>]*\brel=["'][^"']*sponsored[^"']*nofollow[^"']*["'])[^>]*>/i,
-  );
+  assertAmazonLinks(html, "thecordless-20", ["B00IJ0ALYS"]);
+  assert.match(html, /data-link-id=["']cordless-starter-kit["']/i);
   assert.match(html, /has not completed hands-on testing of this kit/i);
   assert.match(html, /not evidence of hands-on testing of a particular model/i);
   assert.match(html, /may limit runtime in higher-demand saw use/i);

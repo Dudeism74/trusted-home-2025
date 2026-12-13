@@ -90,7 +90,7 @@ export function GuidePage({ product }: { product: ProductGuide }) {
         affiliateTag={product.affiliateTag}
         campaignId={product.campaignId}
         linkId={product.linkId}
-        placementId={isPm20 ? "pm20-verdict" : undefined}
+        placementId={isPm20 ? "pm20-verdict" : product.slug + "-hero"}
         className="hero-buy-button"
       />
       <p className="listing-note">
@@ -108,12 +108,10 @@ export function GuidePage({ product }: { product: ProductGuide }) {
       <div className="disclosure compact" role="note">
         <strong>Affiliate disclosure:</strong> As an Amazon Associate, I earn from
         qualifying purchases.
-        {isPm20 ? (
-          <> This guide includes links from an Amazon Creator Connections campaign that ended in September 2026.</>
-        ) : product.campaignId ? (
+        {product.campaignId ? (
           <>
-            {" "}This guide includes Amazon Creator Connections links. An additional
-            commission may apply only while a corresponding campaign is active.
+            {" "}I may also earn an extra commission through Amazon Creator Connections
+            on eligible purchases while the campaign is active.
           </>
         ) : null}
       </div>
@@ -283,7 +281,7 @@ export function GuidePage({ product }: { product: ProductGuide }) {
               affiliateTag={product.affiliateTag}
               campaignId={product.campaignId}
               linkId={product.linkId}
-              placementId={isPm20 ? "pm20-checklist" : undefined}
+              placementId={isPm20 ? "pm20-checklist" : product.slug + "-checklist"}
               className="checklist-button"
             >
               Check the current listing
@@ -363,7 +361,7 @@ export function GuidePage({ product }: { product: ProductGuide }) {
                     data-affiliate-tag={product.affiliateTag}
                     data-campaign-id={product.campaignId}
                     data-link-id={product.linkId}
-                    data-placement-id={isPm20 ? "pm20-sources" : undefined}
+                    data-placement-id={isPm20 ? "pm20-sources" : product.slug + "-sources"}
                   >
                     Current Amazon listing for {product.name}
                   </a>

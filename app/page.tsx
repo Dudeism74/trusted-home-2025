@@ -32,7 +32,16 @@ export const metadata = pageMetadata({
 export const revalidate = 3600;
 
 export default function Home() {
-  const pm20 = products.find((product) => product.slug === "dreame-pm20")!;
+  const guide = products.find((product) => product.slug === "dreame-pm20")!;
+  const homeTag = "thefrontpage06-20";
+  const pm20 = {
+    ...guide,
+    affiliateTag: homeTag,
+    amazonUrl: `https://www.amazon.com/dp/${guide.amazonAsin}/ref=nosim?tag=${homeTag}`,
+    linkId: undefined,
+    campaignId: undefined,
+    campaignEndsAt: undefined,
+  };
   const siteSchema = {
     "@context": "https://schema.org",
     "@graph": [

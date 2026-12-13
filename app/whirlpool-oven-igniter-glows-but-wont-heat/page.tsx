@@ -19,8 +19,8 @@ const ARTICLE_URL = `${SITE_URL}/${SLUG}`;
 const PUBLISHED_DATE = "2026-08-29";
 const PUBLISHED_DATE_LABEL = "August 29, 2026";
 const IMAGE_ROOT = "/repair/whirlpool-oven-igniter";
-const IGNITER_URL = "https://amzn.to/4xtJqvS";
-const CERAMIC_CONNECTOR_URL = "https://amzn.to/4h0ipud";
+const IGNITER_URL = "https://www.amazon.com/dp/B0DYNRLK4G/ref=nosim?tag=theovenfix-20";
+const CERAMIC_CONNECTOR_URL = "https://www.amazon.com/dp/B0GCG7LXDY/ref=nosim?tag=theovenfix-20";
 
 export const metadata = pageMetadata({
   path: `/${SLUG}`,
@@ -298,7 +298,7 @@ export default function WhirlpoolOvenIgniterRepairPage() {
                     productName="Whirlpool W11590294 OEM Oven Igniter"
                     amazonAsin="B0DYNRLK4G"
                     placementId="whirlpool-igniter"
-                    affiliateTag="trustedhome-20"
+                    affiliateTag="theovenfix-20"
                     className={styles.buyButton}
                   >
                     Check the OEM igniter
@@ -397,7 +397,7 @@ export default function WhirlpoolOvenIgniterRepairPage() {
                     rel="sponsored nofollow noopener"
                     data-product-name="High-temperature ceramic wire nuts"
                     data-amazon-asin="B0GCG7LXDY"
-                    data-affiliate-tag="trustedhome-20"
+                    data-affiliate-tag="theovenfix-20"
                     data-placement-id="whirlpool-ceramic-connectors"
                   >
                     {" "}high-temperature ceramic wire nuts like these

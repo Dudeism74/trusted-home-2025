@@ -1,7 +1,7 @@
 export const HOME_MAINTENANCE_SLUG = "home-maintenance-checklist";
 export const HOME_MAINTENANCE_PUBLISHED_DATE = "2026-09-01";
 export const HOME_MAINTENANCE_PUBLISHED_DATE_LABEL = "September 1, 2026";
-export const HOME_MAINTENANCE_AFFILIATE_TAG = "checklist02c-20";
+export const HOME_MAINTENANCE_AFFILIATE_TAG = "themonthly-20";
 
 export type MaintenanceTask = {
   title: string;
@@ -36,7 +36,7 @@ export const homeMaintenanceProductRecommendations: MaintenanceProductRecommenda
     productName:
       "ThermoPro TP50 indoor hygrometer (now TempPro TempAir CORE TP50)",
     amazonAsin: "B01H1R0K68",
-    amazonUrl: "https://amzn.to/4ycHS9F",
+    amazonUrl: "https://www.amazon.com/dp/B01H1R0K68/ref=nosim?tag=themonthly-20",
     reason:
       "Its local display updates every 10 seconds, retains maximum and minimum readings until reset, and has stated accuracy of ±1°F and ±2–3% relative humidity.",
     fitWarning:
@@ -50,7 +50,7 @@ export const homeMaintenanceProductRecommendations: MaintenanceProductRecommenda
     task: "Verify refrigerator or freezer temperature",
     productName: "CDN FG80 refrigerator/freezer thermometer",
     amazonAsin: "B000095RC8",
-    amazonUrl: "https://amzn.to/4qRt4e8",
+    amazonUrl: "https://www.amazon.com/dp/B000095RC8/ref=nosim?tag=themonthly-20",
     reason:
       "The non-mercuric thermometer has a shatterproof case, stand-or-hang mounting, a -40°F to 80°F range, and stated accuracy of ±2°F.",
     fitWarning:
@@ -64,7 +64,7 @@ export const homeMaintenanceProductRecommendations: MaintenanceProductRecommenda
     task: "Add an early warning near leak risks",
     productName: "Basement Watchdog BWD-HWA water alarm",
     amazonAsin: "B000JOK11K",
-    amazonUrl: "https://amzn.to/4iH4hHB",
+    amazonUrl: "https://www.amazon.com/dp/B000JOK11K/ref=nosim?tag=themonthly-20",
     reason:
       "The local alarm has a stated 110 dB output, detects as little as 1/32 inch of water, and has a remote sensor panel on an attached 6-foot wire.",
     fitWarning:
@@ -78,7 +78,7 @@ export const homeMaintenanceProductRecommendations: MaintenanceProductRecommenda
     task: "Clean an accessible dryer-vent route",
     productName: "Gardus LintEater Pro RLE208 dryer-vent cleaning kit",
     amazonAsin: "B06XTP3XD2",
-    amazonUrl: "https://amzn.to/4de6qa2",
+    amazonUrl: "https://www.amazon.com/dp/B06XTP3XD2/ref=nosim?tag=themonthly-20",
     reason:
       "The drill-powered kit includes four 3-foot button-link rods for 12 feet of reach, a self-feeding auger brush, a 2.5-inch lint-trap brush, a blockage tool, and a vacuum adapter.",
     fitWarning:

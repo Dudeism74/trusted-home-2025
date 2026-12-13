@@ -35,10 +35,10 @@ export const cordlessToolsGuide = {
     name: "DEWALT DCK240C2 20V MAX drill/driver and impact driver kit",
     shortName: "DEWALT DCK240C2 two-tool kit",
     asin: "B00IJ0ALYS",
-    affiliateTag: "pinterest1-2025-20",
-    linkId: "a1412bcb6c417073a66110ccc7adddde",
+    affiliateTag: "thecordless-20",
+    linkId: "cordless-starter-kit",
     amazonUrl:
-      "https://www.amazon.com/dp/B00IJ0ALYS/ref=cm_sw_r_as_gl_api_gl_i_9F44BNXGSBXPKJTRV3SQ?linkCode=ml1&tag=pinterest1-2025-20&linkId=a1412bcb6c417073a66110ccc7adddde",
+      "https://www.amazon.com/dp/B00IJ0ALYS/ref=nosim?tag=thecordless-20",
     manufacturerUrl:
       "https://www.dewalt.com/en-us/product/dck240c2/20v-max-lithium-ion-drill-driverimpact-driver-combo-kit13-ah",
   },

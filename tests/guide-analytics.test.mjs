@@ -78,6 +78,12 @@ for (const path of [cameraPath, "/workbench-tools"]) {
     assert.equal(html.match(/<script defer src="\/the-analytics\.js"><\/script>/g)?.length, 1);
     const page = visit(path);
     const ids = new Set();
+    const tag = path === cameraPath ? "thecameras00-20" : "thebenchtools-20";
+    const asins = path === cameraPath
+      ? ["B0C48DZJ6Y", "B07K74GWX5", "B0CLJCZLJN", "B0CLJCZLJN", "B0CLJCZLJN",
+          "B0C48DZJ6Y", "B07K74GWX5", "B0CLJCZLJN", "B0CLJCZLJN"]
+      : ["B00002X2GQ", "B00002255O", "B00ET5VMTU", "B0842QDW95", "B0FBPB1MJ8",
+          "B09486BBLJ", "B07BY8BZ3K", "B0CYN6KGVQ", "B00005RHPD"];
     const anchors = [...html.matchAll(/<a\b([^>]*?)href="(https:\/\/(?:link\.amazon|www\.amazon\.com)\/[^"]+)"([^>]*)>([^<]*)<\/a>/g)];
     assert.equal(anchors.length, 9);
     for (const [index, [, before, href, after, label]] of anchors.entries()) {
@@ -98,20 +104,10 @@ for (const path of [cameraPath, "/workbench-tools"]) {
       assert.ok(fields.link_id && fields.product_name);
       assert.equal(fields.placement_id, fields.link_id);
       ids.add(fields.link_id);
-      if (path === cameraPath) {
-        assert.equal(fields.link_domain, "link.amazon");
-        const cameraAsins = {
-          B0iVs6j0s: "B0CLJCZLJN",
-          B07YjnPFv: "B0C48DZJ6Y",
-          B027mZXXf: "B07K74GWX5",
-        };
-        assert.equal(fields.affiliate_tag, "smarthome027-20");
-        assert.ok(fields.amazon_asin);
-        assert.equal(fields.amazon_asin, cameraAsins[new URL(href).pathname.slice(1)]);
-      } else {
-        assert.equal(fields.affiliate_tag, new URL(href).searchParams.get("tag"));
-        assert.equal(fields.amazon_asin, new URL(href).pathname.split("/").pop());
-      }
+      assert.equal(fields.link_domain, "www.amazon.com");
+      assert.equal(fields.affiliate_tag, tag);
+      assert.equal(fields.amazon_asin, asins[index]);
+      assert.equal(href, "https://www.amazon.com/dp/" + asins[index] + "/ref=nosim?tag=" + tag);
     }
     assert.equal(ids.size, 9);
   });
@@ -230,15 +226,30 @@ test("ad scripts load asynchronously outside hydration, once, and skip QA sessio
   assert.doesNotMatch(ads, /amazon_affiliate_click/);
 });
 
-test("resource products match the ASIN, tag and link ID printed in their own direct URLs", () => {
+test("resource products use page-specific tags and keep their editorial placement IDs", () => {
   const resources = read("app/lib/resources.ts") + read("app/lib/additional-resources.ts");
-  const links = [...resources.matchAll(/amazonAsin: "([^"]+)",\s+affiliateTag: "([^"]+)",\s+linkId: "([^"]+)",\s+placementId: "([^"]+)",\s+href: "(https:\/\/www\.amazon\.com\/dp\/[^"]+)"/g)];
+  const links = [...resources.matchAll(/amazonAsin: "([^"]+)",\s+affiliateTag: "([^"]+)",\s+placementId: "([^"]+)",\s+href: "(https:\/\/www\.amazon\.com\/dp\/[^"]+)"/g)];
+  const expected = {
+    "bathroom-humidity-meter": ["B01H1R0K68", "thebathmold-20"],
+    "refrigerator-temperature-check": ["B005KDEFNK", "thefridgefix-20"],
+    "dryer-vent-cleaning": ["B0014CN8Y8", "thedryerfix-20"],
+  };
   assert.equal(links.length, 3);
-  for (const [, asin, tag, linkId, placement, href] of links) {
-    const url = new URL(href);
-    assert.equal(asin, url.pathname.split("/")[2]);
-    assert.equal(tag, url.searchParams.get("tag"));
-    assert.equal(linkId, url.searchParams.get("linkId"));
-    assert.ok(placement);
+  for (const [, asin, tag, placement, href] of links) {
+    assert.deepEqual([asin, tag], expected[placement]);
+    assert.equal(href, "https://www.amazon.com/dp/" + asin + "/ref=nosim?tag=" + tag);
   }
+});
+
+test("the three Shark placements remain distinct without an Amazon-generated link ID", () => {
+  const page = visit("/guides/shark-wandvac-wv201");
+  const href = "https://www.amazon.com/dp/B07FX5K4D6/ref=nosim?tag=thewandvac-20";
+  assert.ok(read("app/lib/products.ts").includes('"' + href + '"'));
+  for (let i = 0; i < 3; i++) page.anchors.push({
+    href, dataset: { amazonAsin: "B07FX5K4D6", affiliateTag: "thewandvac-20" },
+  });
+  for (const link of page.anchors) page.fire("click", { link });
+  const events = page.calls("event");
+  assert.equal(new Set(events.map(event => event[2].placement_id)).size, 3);
+  assert.ok(events.every(event => !event[2].link_id && event[2].affiliate_tag === "thewandvac-20"));
 });

@@ -315,10 +315,9 @@ export const resources: TroubleshootingResource[] = [
           label: "TempPro TP50 Classic hygrometer on Amazon",
           productName: "TempPro TP50 Classic hygrometer",
           amazonAsin: "B01H1R0K68",
-          affiliateTag: "smarthome027-20",
-          linkId: "1157062c1ae396c1e1e7cc85923df984",
+          affiliateTag: "thebathmold-20",
           placementId: "bathroom-humidity-meter",
-          href: "https://www.amazon.com/dp/B01H1R0K68/ref=cm_sw_r_as_gl_api_gl_i_86DDS4FAMJYHWB45NJ6C?linkCode=ml1&tag=smarthome027-20&linkId=1157062c1ae396c1e1e7cc85923df984&gaOptInStatus=true",
+          href: "https://www.amazon.com/dp/B01H1R0K68/ref=nosim?tag=thebathmold-20",
           afterLink:
             "is an option for comparing local humidity readings before and after a shower. Keep it away from splashes: it is not waterproof or a remote monitor. Measuring humidity does not cure mold or fix a leak; use the trend to decide which moisture or ventilation problem needs attention.",
         },

@@ -72,6 +72,7 @@ export function FeaturedProductGrid({
                 affiliateTag={product.affiliateTag}
                 campaignId={product.campaignId}
                 linkId={product.linkId}
+                placementId={"featured-" + product.slug}
               />
               <a
                 className="source-link"
