@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Metadata } from "next";
+import { pageMetadata } from "./lib/page-metadata";
 import { FeaturedProductGrid } from "./components/featured-product-grid";
 import { JsonLd } from "./components/json-ld";
 import { NewsletterForm } from "./components/newsletter-form";
@@ -21,11 +21,13 @@ const homepageFeaturedResources = [
   ),
 ];
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/",
+  title: "Practical home troubleshooting and buying guides",
+  absoluteTitle: "Trusted Home Essentials | Practical Home Troubleshooting",
   description:
     "Find a window draft, diagnose a noisy fan or size an air purifier. Compare cordless tools, vacuums and outdoor cameras with practical buying guides.",
-  alternates: { canonical: "/" },
-};
+});
 
 export const revalidate = 3600;
 

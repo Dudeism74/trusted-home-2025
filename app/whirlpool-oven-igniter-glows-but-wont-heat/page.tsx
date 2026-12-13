@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Metadata } from "next";
+import { pageMetadata } from "../lib/page-metadata";
 import type { ReactNode } from "react";
 import { AffiliateButton } from "../components/affiliate-button";
 import { CommentSection } from "../components/comment-section";
@@ -22,33 +22,12 @@ const IMAGE_ROOT = "/repair/whirlpool-oven-igniter";
 const IGNITER_URL = "https://amzn.to/4xtJqvS";
 const CERAMIC_CONNECTOR_URL = "https://amzn.to/4h0ipud";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: `/${SLUG}`,
   title: ovenIgniterResource.metaTitle,
   description: ovenIgniterResource.metaDescription,
-  alternates: { canonical: `/${SLUG}` },
-  openGraph: {
-    type: "article",
-    url: ARTICLE_URL,
-    title: ovenIgniterResource.metaTitle,
-    description: ovenIgniterResource.metaDescription,
-    publishedTime: PUBLISHED_DATE,
-    modifiedTime: PUBLISHED_DATE,
-    images: [
-      {
-        url: `${IMAGE_ROOT}/whirlpool-oven-blue-flame.webp`,
-        width: 360,
-        height: 480,
-        alt: "Whirlpool oven bake burner operating with an even blue flame after the igniter repair",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: ovenIgniterResource.metaTitle,
-    description: ovenIgniterResource.metaDescription,
-    images: [`${IMAGE_ROOT}/whirlpool-oven-blue-flame.webp`],
-  },
-};
+  published: PUBLISHED_DATE,
+});
 
 type FigureProps = {
   src: string;
@@ -318,6 +297,7 @@ export default function WhirlpoolOvenIgniterRepairPage() {
                     href={IGNITER_URL}
                     productName="Whirlpool W11590294 OEM Oven Igniter"
                     amazonAsin="B0DYNRLK4G"
+                    placementId="whirlpool-igniter"
                     affiliateTag="trustedhome-20"
                     className={styles.buyButton}
                   >
@@ -416,6 +396,9 @@ export default function WhirlpoolOvenIgniterRepairPage() {
                     target="_blank"
                     rel="sponsored nofollow noopener"
                     data-product-name="High-temperature ceramic wire nuts"
+                    data-amazon-asin="B0GCG7LXDY"
+                    data-affiliate-tag="trustedhome-20"
+                    data-placement-id="whirlpool-ceramic-connectors"
                   >
                     {" "}high-temperature ceramic wire nuts like these
                   </a>{" "}

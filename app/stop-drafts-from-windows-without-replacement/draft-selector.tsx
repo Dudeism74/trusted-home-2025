@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Worksheet, WorksheetFields } from "../components/worksheet";
 import styles from "./draft-selector.module.css";
 
 const locations = [
@@ -63,11 +64,7 @@ const examples: Record<MovingJoint, Measurement> = {
 
 const format = new Intl.NumberFormat("en-US", { maximumFractionDigits: 4 });
 
-function StripEstimate({ joint, measurement, update }: {
-  joint: MovingJoint;
-  measurement: Measurement;
-  update: (next: Measurement) => void;
-}) {
+function estimate(measurement: Measurement) {
   const { length, count, unit } = measurement;
   const size = Number(length);
   const edges = Number(count);
@@ -83,6 +80,16 @@ function StripEstimate({ joint, measurement, update }: {
     : !totalValid ? "Check the measurements and units. This total is outside the supported range."
     : "";
 
+  return { size, edges, total, coverage, imperial, error, validSize, validCount };
+}
+
+function StripEstimate({ joint, measurement, update }: {
+  joint: MovingJoint;
+  measurement: Measurement;
+  update: (next: Measurement) => void;
+}) {
+  const { length, count, unit } = measurement;
+  const { size, edges, total, coverage, imperial, error, validSize, validCount } = estimate(measurement);
   function switchUnit() {
     const converted = imperial ? size * 2.54 : size / 2.54;
     update({
@@ -137,9 +144,16 @@ export function DraftSelector() {
   const [selected, setSelected] = useState<Location>(locations[0]);
   const [measurements, setMeasurements] = useState(examples);
   const joint = selected.id;
+  const moving = joint !== "trim" && joint !== "glass" ? joint : undefined;
+  const m = moving && measurements[moving];
+  const calc = m && estimate(m);
+  const [notes, setNotes] = useState<Record<string, string[]>>({});
+  const fields = ["Room and window", "Material or seal profile", "Gap or fit notes"];
+  const values = notes[joint] ?? ["", "", ""];
+  const example = moving && m === examples[moving];
 
   return (
-    <section className={styles.selector} id="draft-selector" aria-labelledby="draft-heading">
+    <section className={styles.selector} id="draft-selector" data-the-tool="window-draft" aria-labelledby="draft-heading">
       <p className={styles.kicker}>Double-hung windows</p>
       <h2 id="draft-heading">Where do you feel the draft?</h2>
       <p className={styles.intro}>Close and lock both sliding panels, called sashes. Choose a spot on the window or in the list.</p>
@@ -199,6 +213,24 @@ export function DraftSelector() {
         </div>
       </div>
       <p className={styles.note}><strong>Keep drainage slots and vents open.</strong> Check that each sash still moves and locks easily, and keep escape routes clear.</p>
+      <Worksheet title="Window draft worksheet" path="/stop-drafts-from-windows-without-replacement#draft-selector"
+        summary={selected.advice} disabled={!!calc?.error}
+        rows={[
+          ["Location", selected.label],
+          ...fields.map((f, i): [string, string] => [f, values[i]]),
+          ...(m && calc ? [
+            [example ? "Example only" : "Measured edges", m.length + " " + m.unit + " × " + m.count],
+            [example ? "Example total" : "Seal length", format.format(calc.coverage) + (calc.imperial ? " ft" : " m")],
+            ["Extra length for cuts", ""],
+          ] as [string, string][] : [["What I observed", ""]] as [string, string][]),
+        ]}
+        checks={[selected.tip,
+          m ? "Use your own measurements. Measure unequal edges separately and allow for cuts." : "Confirm the cause before buying weatherstripping.",
+          "Keep vents and drainage slots clear. Check that the sash moves and locks freely."]}
+        reset={() => { setNotes({}); setMeasurements(examples); setSelected(locations[0]); }}>
+        <p>Use one sheet for each location. Your notes stay with the selected spot while this page is open.</p>
+        <WorksheetFields labels={fields} values={values} update={next => setNotes({ ...notes, [joint]: next })} />
+      </Worksheet>
     </section>
   );
 }

@@ -5,6 +5,7 @@ type AffiliateButtonProps = {
   affiliateTag: string;
   campaignId?: string;
   linkId?: string;
+  placementId?: string;
   children?: React.ReactNode;
   className?: string;
 };
@@ -16,6 +17,7 @@ export function AffiliateButton({
   affiliateTag,
   campaignId,
   linkId,
+  placementId,
   children = "Check current Amazon listing",
   className = "",
 }: AffiliateButtonProps) {
@@ -31,6 +33,7 @@ export function AffiliateButton({
       data-affiliate-tag={affiliateTag}
       data-campaign-id={campaignId}
       data-link-id={linkId}
+      data-placement-id={placementId}
     >
       {children}
     </a>

@@ -8,14 +8,18 @@ const source = read("public/the-analytics.js");
 const cameraPath = "/guides/outdoor-security-cameras-without-subscription";
 
 // No network or real analytics. Use the actual guide links and inspect queued calls.
-function visit(path, storage = new Map()) {
+function visit(path, storage = new Map(), script = source) {
   const scripts = [];
   const listeners = [];
+  const anchors = [];
   class Element {
     closest(selector) {
-      assert.equal(selector, "a[href]");
-      return this.link;
+      if (selector === "a[href]") return this.link;
+      if (selector === "[data-the-tool]") return this.tool;
+      if (selector === "button, [data-the-action]") return this.control;
+      assert.fail(selector);
     }
+    matches(selector) { return selector === "input, select, textarea"; }
   }
   const window = {
     location: new URL(path, "https://example.test"),
@@ -25,24 +29,29 @@ function visit(path, storage = new Map()) {
     },
   };
   const document = {
+    querySelectorAll: () => anchors,
+    getElementsByTagName: () => [{ parentNode: { insertBefore: s => scripts.push(s) } }],
     createElement: () => ({ dataset: {} }),
     head: { appendChild: (script) => scripts.push(script) },
     addEventListener(type, listener, capture) {
-      assert.equal(type, "click");
       assert.equal(capture, true);
-      listeners.push(listener);
+      listeners.push({ type, listener });
     },
   };
   const context = vm.createContext({ window, document, Element, URL, URLSearchParams });
-  const boot = () => vm.runInContext(source, context);
+  const boot = () => vm.runInContext(script, context);
   boot();
-  const click = (href, dataset = {}, textContent = "View on Amazon") => {
-    const target = new Element();
-    target.link = { href, dataset, textContent };
-    for (const listener of listeners) listener({ target });
+  const fire = (type, props) => {
+    const target = Object.assign(new Element(), props);
+    for (const entry of listeners) if (entry.type === type) entry.listener({ type, target });
   };
-  const calls = (type) => (window.dataLayer || []).filter((call) => call[0] === type);
-  return { window, scripts, listeners, boot, click, calls };
+  const click = (href, dataset = {}, textContent = "View on Amazon") => {
+    const link = { href, dataset, textContent };
+    anchors.push(link);
+    fire("click", { link });
+  };
+  const calls = (type) => Array.from(window.dataLayer || []).filter((call) => call[0] === type);
+  return { window, scripts, listeners, boot, click, calls, fire, anchors };
 }
 
 test("the app layout and static guides share one GA4 installation", () => {
@@ -52,7 +61,7 @@ test("the app layout and static guides share one GA4 installation", () => {
   assert.doesNotMatch(layout, /GoogleAnalyticsTracking|googletagmanager\.com/);
   const page = visit("/");
   page.boot();
-  assert.equal(page.listeners.length, 1);
+  assert.deepEqual(page.listeners.map(entry => entry.type), ["click", "input", "change"]);
   assert.equal(page.scripts.length, 1);
   assert.equal(page.calls("config").length, 1);
   const [, id, config] = page.calls("config")[0];
@@ -87,11 +96,18 @@ for (const path of [cameraPath, "/workbench-tools"]) {
       assert.equal(fields.page_path, path);
       assert.equal(fields.transport_type, "beacon");
       assert.ok(fields.link_id && fields.product_name);
+      assert.equal(fields.placement_id, fields.link_id);
       ids.add(fields.link_id);
       if (path === cameraPath) {
         assert.equal(fields.link_domain, "link.amazon");
-        assert.equal(fields.affiliate_tag, undefined);
-        assert.equal(fields.amazon_asin, undefined);
+        const cameraAsins = {
+          B0iVs6j0s: "B0CLJCZLJN",
+          B07YjnPFv: "B0C48DZJ6Y",
+          B027mZXXf: "B07K74GWX5",
+        };
+        assert.equal(fields.affiliate_tag, "smarthome027-20");
+        assert.ok(fields.amazon_asin);
+        assert.equal(fields.amazon_asin, cameraAsins[new URL(href).pathname.slice(1)]);
       } else {
         assert.equal(fields.affiliate_tag, new URL(href).searchParams.get("tag"));
         assert.equal(fields.amazon_asin, new URL(href).pathname.split("/").pop());
@@ -122,9 +138,107 @@ test("explicit and remembered QA visits suppress GA4, even with blocked storage"
   for (const page of [visit("/?qa=1", session), visit(cameraPath, session),
     visit("/workbench-tools?qa=1", null)]) {
     page.click("https://link.amazon/test");
+    page.fire("input", { tool: { dataset: { theTool: "calculator" } } });
     assert.equal(page.window.__trustedEssentialsQa, true);
     assert.equal(page.window.dataLayer, undefined);
     assert.equal(page.scripts.length, 0);
     assert.equal(page.listeners.length, 0);
+  }
+});
+
+test("affiliate placement is distinct from link ID and campaign parameters stay in the location", () => {
+  const page = visit("/guide?utm_source=chatgpt.com&utm_medium=referral#price");
+  const href = "https://amzn.to/short";
+  const [first, second, third] = ["", "", "bottom"].map(placementId => ({
+    dataset: { linkId: "same", placementId }, href,
+  }));
+  page.anchors.push(first, second, third);
+  for (const link of [first, second, third, first]) page.fire("click", { link });
+  const events = page.calls("event");
+  assert.deepEqual(events.map(e => e[2].placement_id), ["same-1", "same-2", "bottom", "same-1"]);
+  for (const [, name, fields] of events) {
+    assert.equal(name, "amazon_affiliate_click");
+    assert.equal(fields.link_id, "same");
+    assert.equal(fields.page_path, "/guide");
+    assert.equal(fields.page_location, page.window.location.href);
+    assert.equal(fields.affiliate_tag, undefined);
+    assert.equal(fields.amazon_asin, undefined);
+  }
+});
+
+test("tool use counts once per path and tool, explicit actions never contain field contents", () => {
+  const page = visit("/calculator");
+  const target = { tool: { dataset: { theTool: "fan" } }, value: "private measurement" };
+  page.fire("input", { value: "contact@example.test" });
+  page.fire("input", target);
+  page.fire("change", target);
+  page.fire("click", { ...target, control: { dataset: {} } });
+  page.fire("click", { ...target, control: { disabled: true, dataset: { theAction: "print" } } });
+  for (const theAction of ["print", "share", "copy_link", "unknown"]) {
+    page.fire("click", { ...target, control: { dataset: { theAction } } });
+  }
+  page.window.location = new URL("https://example.test/worksheet");
+  page.fire("change", target);
+  page.fire("click", { tool: { dataset: { theTool: "vacuum-picker" } }, control: { dataset: {} } });
+  const events = page.calls("event");
+  assert.deepEqual(events.map(e => e[1]), [
+    "tool_use", "tool_print", "tool_share", "tool_copy_link", "tool_use", "tool_use",
+  ]);
+  for (const [, , fields] of events) {
+    assert.deepEqual(Object.keys(fields).sort(), ["page_location", "page_path", "tool_id", "transport_type"]);
+    assert.ok(["fan", "vacuum-picker"].includes(fields.tool_id));
+  }
+  assert.doesNotMatch(JSON.stringify(events), /private measurement|contact@example/);
+});
+
+test("the checklist retains its historical print event alongside tool_print", () => {
+  const page = visit("/home-maintenance-checklist");
+  page.fire("click", {
+    tool: { dataset: { theTool: "home-maintenance-checklist" } },
+    control: { dataset: { theAction: "print" } },
+  });
+  const events = page.calls("event");
+  assert.deepEqual(events.map(e => e[1]), ["tool_print", "print_home_maintenance_checklist"]);
+  assert.equal(events[0][2].tool_id, events[1][2].event_label);
+  assert.equal(events[1][2].event_category, "engagement");
+});
+
+test("ad scripts load asynchronously outside hydration, once, and skip QA sessions", () => {
+  const layout = read("app/layout.tsx");
+  assert.doesNotMatch(layout, /beforeInteractive/);
+  const setup = layout.match(/const advertisingSetup = `([\s\S]*?)`;/)[1]
+    .replace(/\$\{(\w+)\}/g, (_, key) => layout.match(new RegExp('const ' + key + ' = "([^"]+)"'))[1]);
+  const live = visit("/", new Map(), setup);
+  live.boot();
+  assert.equal(live.scripts.length, 2);
+  assert.ok(live.scripts.every(script => script.async));
+  assert.equal(live.scripts[0].crossOrigin, "anonymous");
+  assert.match(live.scripts[0].src, /adsbygoogle\.js\?client=ca-pub-2173466789348999$/);
+  assert.equal(live.scripts[1].src, "https://bzrcdn.openai.com/sdk/oaiq.min.js");
+  assert.equal(live.window.oaiq.q.length, 1);
+  assert.equal(live.window.oaiq.q[0][1].pixelId, "CJt53jFYSRyQWMHHfozm12");
+  const session = new Map();
+  for (const page of [visit("/?qa=1", session, setup), visit("/guide", session, setup),
+    visit("/?qa=1", null, setup), visit("/guide", session)]) {
+    assert.equal(page.window.__trustedEssentialsQa, true);
+    assert.equal(page.window.oaiq, undefined);
+    assert.equal(page.scripts.length, 0);
+  }
+  const ads = read("app/components/openai-ads-tracking.tsx");
+  assert.match(ads, /custom_event_name: "amazon_outbound_click"/);
+  assert.match(ads, /url.hostname === "link.amazon"/);
+  assert.doesNotMatch(ads, /amazon_affiliate_click/);
+});
+
+test("resource products match the ASIN, tag and link ID printed in their own direct URLs", () => {
+  const resources = read("app/lib/resources.ts") + read("app/lib/additional-resources.ts");
+  const links = [...resources.matchAll(/amazonAsin: "([^"]+)",\s+affiliateTag: "([^"]+)",\s+linkId: "([^"]+)",\s+placementId: "([^"]+)",\s+href: "(https:\/\/www\.amazon\.com\/dp\/[^"]+)"/g)];
+  assert.equal(links.length, 3);
+  for (const [, asin, tag, linkId, placement, href] of links) {
+    const url = new URL(href);
+    assert.equal(asin, url.pathname.split("/")[2]);
+    assert.equal(tag, url.searchParams.get("tag"));
+    assert.equal(linkId, url.searchParams.get("linkId"));
+    assert.ok(placement);
   }
 });

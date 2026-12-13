@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Metadata } from "next";
+import { pageMetadata } from "../lib/page-metadata";
 import { AffiliateButton } from "../components/affiliate-button";
 import { JsonLd } from "../components/json-ld";
 import { NewsletterForm } from "../components/newsletter-form";
@@ -29,33 +29,19 @@ const META_TITLE = "Home Maintenance Checklist by Month (Printable)";
 const META_DESCRIPTION =
   "Use this practical month-by-month home maintenance checklist for safety, HVAC, moisture, appliances, plumbing, and seasonal prep. Print it free.";
 
-export const metadata: Metadata = {
-  title: { absolute: `${META_TITLE} | ${SITE_NAME}` },
+export const metadata = pageMetadata({
+  path: `/${HOME_MAINTENANCE_SLUG}`,
+  title: META_TITLE,
+  absoluteTitle: META_TITLE + " | " + SITE_NAME,
   description: META_DESCRIPTION,
-  alternates: { canonical: `/${HOME_MAINTENANCE_SLUG}` },
-  openGraph: {
-    type: "article",
-    url: ARTICLE_URL,
-    title: META_TITLE,
-    description: META_DESCRIPTION,
-    publishedTime: HOME_MAINTENANCE_PUBLISHED_DATE,
-    modifiedTime: HOME_MAINTENANCE_PUBLISHED_DATE,
-    images: [
-      {
-        url: IMAGE_URL,
-        width: 1728,
-        height: 910,
-        alt: "Home maintenance tools, an HVAC filter, and a blank monthly checklist on a porch table",
-      },
-    ],
+  published: HOME_MAINTENANCE_PUBLISHED_DATE,
+  image: {
+    url: IMAGE_URL,
+    width: 1728,
+    height: 910,
+    alt: "Home maintenance tools, an HVAC filter and a monthly checklist on a porch table",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: META_TITLE,
-    description: META_DESCRIPTION,
-    images: [IMAGE_URL],
-  },
-};
+});
 
 export default function HomeMaintenanceChecklistPage() {
   const articleSchema = {
@@ -138,7 +124,7 @@ export default function HomeMaintenanceChecklistPage() {
       <JsonLd data={[articleSchema, breadcrumbSchema, itemListSchema, faqSchema]} />
       <SiteHeader />
 
-      <article>
+      <article data-the-tool="home-maintenance-checklist">
         <div className={styles.shell}>
           <nav className={styles.breadcrumbs} aria-label="Breadcrumb">
             <Link href="/">Home</Link>
@@ -268,6 +254,7 @@ export default function HomeMaintenanceChecklistPage() {
                       href={item.amazonUrl}
                       productName={item.productName}
                       amazonAsin={item.amazonAsin}
+                      placementId={`checklist-${item.amazonAsin}`}
                       affiliateTag={HOME_MAINTENANCE_AFFILIATE_TAG}
                       className={styles.productLink}
                     >

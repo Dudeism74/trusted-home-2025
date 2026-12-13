@@ -27,7 +27,7 @@ const choices = [
 export function VacuumPicker() {
   const [selected, select] = useState(choices[0]);
   return (
-    <aside className={styles.picker} aria-labelledby="floor-question">
+    <aside className={styles.picker} aria-labelledby="floor-question" data-the-tool="vacuum-picker">
       <h2 id="floor-question">Where does the hair collect?</h2>
       <div className={styles.choices} role="group" aria-labelledby="floor-question">
         {choices.map((choice) => (

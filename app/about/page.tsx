@@ -1,13 +1,13 @@
 import Link from "next/link";
-import type { Metadata } from "next";
+import { pageMetadata } from "../lib/page-metadata";
 import { InfoPage } from "../components/info-page";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/about",
   title: "About",
   description:
     "Meet Jim and learn how an electromechanical and industrial maintenance mindset shapes Trusted Home Essentials troubleshooting and buying guidance.",
-  alternates: { canonical: "/about" },
-};
+});
 
 export default function AboutPage() {
   return (

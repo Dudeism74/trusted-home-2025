@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Metadata } from "next";
+import { pageMetadata } from "../lib/page-metadata";
 import type { ReactNode } from "react";
 import { JsonLd } from "../components/json-ld";
 import { NewsletterForm } from "../components/newsletter-form";
@@ -16,33 +16,12 @@ const PUBLISHED_DATE = "2026-09-19";
 const PUBLISHED_DATE_LABEL = "September 19, 2026";
 const IMAGE_ROOT = "/field/home-systems-pre-service";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: `/${resource.slug}`,
   title: resource.metaTitle,
   description: resource.metaDescription,
-  alternates: { canonical: `/${resource.slug}` },
-  openGraph: {
-    type: "article",
-    url: ARTICLE_URL,
-    title: resource.metaTitle,
-    description: resource.metaDescription,
-    publishedTime: PUBLISHED_DATE,
-    modifiedTime: PUBLISHED_DATE,
-    images: [
-      {
-        url: `${IMAGE_ROOT}/boiler-overview.webp`,
-        width: 315,
-        height: 420,
-        alt: "Crown hydronic boiler photographed during a homeowner pre-service inspection",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: resource.metaTitle,
-    description: resource.metaDescription,
-    images: [`${IMAGE_ROOT}/boiler-overview.webp`],
-  },
-};
+  published: PUBLISHED_DATE,
+});
 
 type FigureProps = {
   src: string;

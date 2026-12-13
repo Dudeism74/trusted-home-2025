@@ -25,7 +25,7 @@ export function GuidePage({ product }: { product: ProductGuide }) {
     headline: product.metaTitle,
     description: product.metaDescription,
     image: `${SITE_URL}${product.image}`,
-    datePublished: reviewedDate,
+    datePublished: product.publishedDate ?? reviewedDate,
     dateModified: reviewedDate,
     mainEntityOfPage: articleUrl,
     author: {
@@ -81,6 +81,25 @@ export function GuidePage({ product }: { product: ProductGuide }) {
     })),
   };
 
+  const listing = (
+    <>
+      <AffiliateButton
+        href={product.amazonUrl}
+        productName={product.name}
+        amazonAsin={product.amazonAsin}
+        affiliateTag={product.affiliateTag}
+        campaignId={product.campaignId}
+        linkId={product.linkId}
+        placementId={isPm20 ? "pm20-verdict" : undefined}
+        className="hero-buy-button"
+      />
+      <p className="listing-note">
+        Price, availability, seller, and included variation can change.
+        Confirm the current Amazon listing before ordering.
+      </p>
+    </>
+  );
+
   return (
     <main>
       <JsonLd data={[articleSchema, breadcrumbSchema, faqSchema]} />
@@ -89,7 +108,9 @@ export function GuidePage({ product }: { product: ProductGuide }) {
       <div className="disclosure compact" role="note">
         <strong>Affiliate disclosure:</strong> As an Amazon Associate, I earn from
         qualifying purchases.
-        {product.campaignId ? (
+        {isPm20 ? (
+          <> This guide includes links from an Amazon Creator Connections campaign that ended in September 2026.</>
+        ) : product.campaignId ? (
           <>
             {" "}This guide includes Amazon Creator Connections links. An additional
             commission may apply only while a corresponding campaign is active.
@@ -115,21 +136,9 @@ export function GuidePage({ product }: { product: ProductGuide }) {
               <div className="review-meta">
                 <span>By Jim</span>
                 <span>Reviewed {reviewedDateLabel}</span>
-                <span>Published specification assessment</span>
+                <span>{isPm20 ? "Based on published specifications and calculations" : "Published specification assessment"}</span>
               </div>
-              <AffiliateButton
-                href={product.amazonUrl}
-                productName={product.name}
-                amazonAsin={product.amazonAsin}
-                affiliateTag={product.affiliateTag}
-                campaignId={product.campaignId}
-                linkId={product.linkId}
-                className="hero-buy-button"
-              />
-              <p className="listing-note">
-                Price, availability, seller, and included variation can change.
-                Confirm the current Amazon listing before ordering.
-              </p>
+              {isPm20 ? <a className="text-link" href="#quick-answer-title">See the room size estimate ↓</a> : listing}
             </div>
             <div className="guide-visual">
               <Image
@@ -146,12 +155,14 @@ export function GuidePage({ product }: { product: ProductGuide }) {
 
           <section className="quick-answer" aria-labelledby="quick-answer-title">
             <p className="answer-label">The quick answer</p>
-            <h2 id="quick-answer-title">Is the {product.name} worth considering?</h2>
+            <h2 id="quick-answer-title">
+              {isPm20 ? "What size room can the Dreame PM20 handle?" : `Is the ${product.name} worth considering?`}
+            </h2>
             <p>{product.quickAnswer}</p>
             {isPm20 && (
               <p>
                 <Link className="text-link" href="/air-purifier-cadr-room-size-guide#room-calculator">
-                  Check the PM20’s clean air delivery rate against your room dimensions
+                  Try the room size calculator with the PM20’s 400 m³/h rating
                 </Link>
               </p>
             )}
@@ -170,13 +181,21 @@ export function GuidePage({ product }: { product: ProductGuide }) {
           <section className="guide-section guide-verdict">
             <div className="section-kicker">Editorial assessment</div>
             <div>
-              <h2>The bottom line</h2>
+              <h2>{isPm20 ? "What does 1,690 square feet mean in practice?" : "The bottom line"}</h2>
               <p className="large-copy">{product.bottomLine}</p>
               <p className="method-note">
-                This guide is based on current manufacturer specifications and
-                product listing information. Trusted Home Essentials has not
-                completed hands on testing of this product.
+                {isPm20 ? (
+                  <>
+                    We used <a className="text-link" href={product.manufacturerUrl}>Dreame’s PM20 rating</a> and
+                    the <a className="text-link" href="https://www.epa.gov/indoor-air-quality-iaq/guide-air-cleaners-home">EPA sizing table</a>.
+                    We haven’t measured the PM20 in a home or lab.
+                  </>
+                ) : (
+                  <>This guide is based on current manufacturer specifications and product listing information.
+                    Trusted Home Essentials has not completed hands on testing of this product.</>
+                )}
               </p>
+              {isPm20 && <div style={{ marginTop: "1.5rem" }}>{listing}</div>}
             </div>
           </section>
 
@@ -264,6 +283,7 @@ export function GuidePage({ product }: { product: ProductGuide }) {
               affiliateTag={product.affiliateTag}
               campaignId={product.campaignId}
               linkId={product.linkId}
+              placementId={isPm20 ? "pm20-checklist" : undefined}
               className="checklist-button"
             >
               Check the current listing
@@ -343,6 +363,7 @@ export function GuidePage({ product }: { product: ProductGuide }) {
                     data-affiliate-tag={product.affiliateTag}
                     data-campaign-id={product.campaignId}
                     data-link-id={product.linkId}
+                    data-placement-id={isPm20 ? "pm20-sources" : undefined}
                   >
                     Current Amazon listing for {product.name}
                   </a>

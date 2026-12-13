@@ -1,17 +1,18 @@
 import Link from "next/link";
-import type { Metadata } from "next";
+import { pageMetadata } from "../lib/page-metadata";
 import { InfoPage } from "../components/info-page";
 import { JsonLd } from "../components/json-ld";
 import { SITE_NAME, SITE_URL } from "../lib/products";
 
 const PUBLISHED_DATE = "2026-09-18";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/diagnostic-method",
   title: "The Maintenance Troubleshooting Method I Use at Home",
   description:
     "A practical failure-mode-first troubleshooting method adapted from electromechanical and industrial maintenance, with a printable worksheet and a real Whirlpool oven example.",
-  alternates: { canonical: "/diagnostic-method" },
-};
+  published: PUBLISHED_DATE,
+});
 
 export default function DiagnosticMethodPage() {
   const articleSchema = {
@@ -22,6 +23,7 @@ export default function DiagnosticMethodPage() {
       "A failure-mode-first diagnostic method for home problems, adapted from electromechanical and industrial maintenance.",
     datePublished: PUBLISHED_DATE,
     dateModified: PUBLISHED_DATE,
+    image: `${SITE_URL}/social/diagnostic-method.png`,
     mainEntityOfPage: `${SITE_URL}/diagnostic-method`,
     author: {
       "@type": "Person",

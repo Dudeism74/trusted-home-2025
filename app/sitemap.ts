@@ -49,7 +49,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       path: "/guides/sleep-earbuds-snoring",
       priority: 0.7,
       changeFrequency: "monthly" as const,
-      lastModified: new Date("2026-12-05T12:00:00Z"),
+      lastModified: FLOOR_GUIDES_UPDATED_AT,
     },
     {
       path: "/guides/outdoor-security-cameras-without-subscription",

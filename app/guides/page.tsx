@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Metadata } from "next";
+import { pageMetadata } from "../lib/page-metadata";
 import { JsonLd } from "../components/json-ld";
 import { NewsletterForm } from "../components/newsletter-form";
 import { SiteFooter } from "../components/site-footer";
@@ -26,19 +26,12 @@ const categoryGuide = {
     "You need a hands-on review of one exact model rather than a source-backed category and buying-order guide.",
 };
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/guides",
   title: "Home Product Buying Guides",
   description:
     "Browse the current Trusted Home Essentials buying guides that add original decision frameworks, calculations, and practical fit checks to sourced product information.",
-  alternates: { canonical: "/guides" },
-  openGraph: {
-    type: "website",
-    title: "Home Product Buying Guides",
-    description:
-      "Practical product guides built around fit, facts, limitations, and useful buying checks.",
-    url: "/guides",
-  },
-};
+});
 
 export default function GuidesIndex() {
   const collectionSchema = {
@@ -160,7 +153,7 @@ export default function GuidesIndex() {
             <div className="guide-directory-content">
               <p className="product-category">Bedroom comfort</p>
               <h2><Link href="/guides/sleep-earbuds-snoring">Still hear snoring through sleep earbuds?</Link></h2>
-              <p className="product-answer">Check the seal and sound settings before swapping earbuds. See what the Sleep A20, original A30, and A30 Special actually do differently.</p>
+              <p className="product-answer">Check the fit, masking setting and charging case. Compare the Sleep A20 with the current US A30 and A30 Special.</p>
             </div>
           </article>
           <article className="guide-directory-card" style={{ gridTemplateColumns: "1fr" }}>

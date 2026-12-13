@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Metadata } from "next";
+import { pageMetadata } from "../lib/page-metadata";
 import { AffiliateButton } from "../components/affiliate-button";
 import { CommentSection } from "../components/comment-section";
 import { JsonLd } from "../components/json-ld";
@@ -26,33 +26,15 @@ import { KitComparison } from "./kit-comparison";
 const ARTICLE_URL = SITE_URL + "/" + CORDLESS_TOOLS_SLUG;
 const IMAGE_URL = SITE_URL + cordlessToolsGuide.image;
 
-export const metadata: Metadata = {
-  title: { absolute: cordlessToolsGuide.metaTitle },
+export const metadata = pageMetadata({
+  path: "/" + CORDLESS_TOOLS_SLUG,
+  title: cordlessToolsGuide.metaTitle,
+  absoluteTitle: cordlessToolsGuide.metaTitle,
   description: cordlessToolsGuide.metaDescription,
-  alternates: { canonical: "/" + CORDLESS_TOOLS_SLUG },
-  openGraph: {
-    type: "article",
-    url: ARTICLE_URL,
-    title: cordlessToolsGuide.metaTitle,
-    description: cordlessToolsGuide.metaDescription,
-    publishedTime: CORDLESS_TOOLS_PUBLISHED_DATE,
-    modifiedTime: CORDLESS_TOOLS_UPDATED_DATE,
-    images: [
-      {
-        url: IMAGE_URL,
-        width: 1536,
-        height: 1024,
-        alt: cordlessToolsGuide.imageAlt,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: cordlessToolsGuide.metaTitle,
-    description: cordlessToolsGuide.metaDescription,
-    images: [IMAGE_URL],
-  },
-};
+  published: CORDLESS_TOOLS_PUBLISHED_DATE,
+  modified: CORDLESS_TOOLS_UPDATED_DATE,
+  image: { url: IMAGE_URL, width: 1536, height: 1024, alt: cordlessToolsGuide.imageAlt },
+});
 
 export default function EssentialCordlessPowerToolsPage() {
   const articleSchema = {
@@ -150,7 +132,7 @@ export default function EssentialCordlessPowerToolsPage() {
                 <span>Updated {CORDLESS_TOOLS_UPDATED_LABEL}</span>
               </div>
               <nav className={styles.shortcuts} aria-label="Shopping decisions">
-                <a href="#compare-cost">Compare kit and bare tool costs</a>
+                <a href="#compare-cost">Compare prices and print a shopping list</a>
                 <a href="#battery-life">Compare battery capacity</a>
                 <a href="#projects">Find tools by project</a>
               </nav>
@@ -199,7 +181,7 @@ export default function EssentialCordlessPowerToolsPage() {
 
           <section className={styles.truthCard} aria-labelledby="forever-answer">
             <p className={styles.eyebrow}>About the durability promise</p>
-            <h2 id="forever-answer">No cordless tool lasts forever.</h2>
+            <h2 id="forever-answer">What makes a cordless tool last?</h2>
             <p>{cordlessToolsGuide.durabilityAnswer}</p>
           </section>
 

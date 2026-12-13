@@ -1,13 +1,32 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import Script from "next/script";
 import { OpenAIAdsTracking } from "./components/openai-ads-tracking";
 import "./globals.css";
 
 const OPENAI_ADS_PIXEL_ID = "CJt53jFYSRyQWMHHfozm12";
 const ADSENSE_PUBLISHER_ID = "ca-pub-2173466789348999";
 
-const openAIAdsPixelSetup = `
+// Third-party requests run asynchronously outside Next's hydration queue.
+const advertisingSetup = `
+(function () {
+  var qa = window.__trustedEssentialsQa || new URLSearchParams(window.location.search).get("qa") === "1";
+  try {
+    if (qa) window.sessionStorage.setItem("the-qa-session-v1", "1");
+    qa = qa || window.sessionStorage.getItem("the-qa-session-v1") === "1";
+  } catch {}
+  if (qa) {
+    window.__trustedEssentialsQa = true;
+    return;
+  }
+  if (window.__theAdvertisingInstalled) return;
+  window.__theAdvertisingInstalled = true;
+  var adsense = document.createElement("script");
+  adsense.id = "adsense-bootstrap";
+  adsense.async = true;
+  adsense.crossOrigin = "anonymous";
+  adsense.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_PUBLISHER_ID}";
+  document.head.appendChild(adsense);
+
 (function (w, d, s, u) {
   if (w.oaiq) return;
   var q = function () {
@@ -22,9 +41,10 @@ const openAIAdsPixelSetup = `
   f.parentNode.insertBefore(js, f);
 })(window, document, "script", "https://bzrcdn.openai.com/sdk/oaiq.min.js");
 
-oaiq("init", {
+window.oaiq("init", {
   pixelId: "${OPENAI_ADS_PIXEL_ID}",
 });
+})();
 `;
 
 const geistSans = Geist({
@@ -45,22 +65,8 @@ export const metadata: Metadata = {
   },
   description:
     "Practical home troubleshooting, maintenance guidance, and source-backed product analysis. Diagnose the problem before replacing what may be repairable.",
-  openGraph: {
-    type: "website",
-    siteName: "Trusted Home Essentials",
-    title: "Trusted Home Essentials | Practical Home Troubleshooting",
-    description:
-      "Diagnose home problems, understand the equipment, and replace only what the evidence points to.",
-    url: "/",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Trusted Home Essentials",
-    description:
-      "Practical home troubleshooting and buying guidance built around diagnosing the problem first.",
-  },
   other: {
-    "codex-preview": "development",
+    ...(process.env.VERCEL === "1" ? {} : { "codex-preview": "development" }),
     "msvalidate.01": "7F8CFB4C5FAE0A178EB5924E3B871CF3",
     "google-adsense-account": ADSENSE_PUBLISHER_ID,
   },
@@ -81,17 +87,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <Script
-          id="adsense-bootstrap"
-          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_PUBLISHER_ID}`}
-          strategy="beforeInteractive"
-          crossOrigin="anonymous"
-        />
-        {/* Keep measurement independent of the AdSense script queue. */}
         <script defer src="/the-analytics.js" />
         <script
           data-openai-ads-pixel={OPENAI_ADS_PIXEL_ID}
-          dangerouslySetInnerHTML={{ __html: openAIAdsPixelSetup }}
+          dangerouslySetInnerHTML={{ __html: advertisingSetup }}
         />
       </head>
       <body

@@ -1,27 +1,17 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../../lib/page-metadata";
 import { GuidePage } from "../../components/guide-page";
 import { getProduct } from "../../lib/products";
 
 const product = getProduct("dreame-pm20")!;
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: `/guides/${product.slug}`,
   title: product.metaTitle,
   description: product.metaDescription,
-  alternates: { canonical: `/guides/${product.slug}` },
-  openGraph: {
-    type: "article",
-    title: product.metaTitle,
-    description: product.metaDescription,
-    url: `/guides/${product.slug}`,
-    images: [{ url: product.image, alt: product.alt }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: product.metaTitle,
-    description: product.metaDescription,
-    images: [product.image],
-  },
-};
+  published: product.publishedDate,
+  modified: product.reviewedDate,
+  image: { url: product.image, width: 2000, height: 2000, alt: product.alt },
+});
 
 export default function DreamePm20Guide() {
   return <GuidePage product={product} />;

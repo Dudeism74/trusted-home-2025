@@ -167,7 +167,7 @@
   padding: clamp(20px, 4vw, 60px);
   background: white;
   border: 1px solid var(--ink);
-  scroll-margin-top: 24px;
+  scroll-margin-top: 6rem;
 }
 
 .calculator .eyebrow {

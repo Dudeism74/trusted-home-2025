@@ -1,14 +1,14 @@
 import Link from "next/link";
-import type { Metadata } from "next";
+import { pageMetadata } from "../lib/page-metadata";
 import { InfoPage } from "../components/info-page";
 import { supportsSitesServices } from "../lib/server-capabilities";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/privacy",
   title: "Privacy",
   description:
     "Learn what information Trusted Home Essentials collects, how analytics and advertising technologies are used, and what choices visitors have.",
-  alternates: { canonical: "/privacy" },
-};
+});
 
 export default function PrivacyPage() {
   return (
@@ -61,6 +61,11 @@ export default function PrivacyPage() {
           when a visitor follows an Amazon link so we can understand which pages
           lead readers to product listings. Google Analytics is configured without
           Google Signals or ad personalization signals on this site.
+        </p>
+        <p>
+          We also measure the first interaction with a calculator or worksheet
+          and clicks on its print, share, or copy link controls. These events
+          identify the tool and action and exclude the values you enter.
         </p>
         <p>
           The OpenAI Ads measurement pixel records visits that follow a ChatGPT ad

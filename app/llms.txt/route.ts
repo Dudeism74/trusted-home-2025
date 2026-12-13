@@ -1,5 +1,5 @@
-import { products, REVIEWED_DATE_LABEL, SITE_URL } from "../lib/products";
-import { resources, RESOURCE_REVIEWED_DATE_LABEL } from "../lib/resources";
+import { products, SITE_URL } from "../lib/products";
+import { resources } from "../lib/resources";
 import { homeSystemsInspectionResource } from "../lib/home-systems-inspection-resource";
 import { ovenIgniterResource } from "../lib/oven-igniter-resource";
 import {
@@ -23,14 +23,16 @@ export function GET() {
   const resourceLines = curatedResources
     .map(
       (resource) =>
-        `### ${resource.title}\n${SITE_URL}/${resource.slug}\n${resource.metaDescription}`,
+        `### ${resource.title}\n${SITE_URL}/${resource.slug}\n${resource.metaDescription}` +
+        (resource.reviewedDateLabel ? `\nReviewed ${resource.reviewedDateLabel}.` : ""),
     )
     .join("\n\n");
 
   const guideLines = indexableProducts
     .map(
       (product) =>
-        `### ${product.name}\n${SITE_URL}/guides/${product.slug}\n${product.metaDescription}`,
+        `### ${product.name}\n${SITE_URL}/guides/${product.slug}\n${product.metaDescription}` +
+        (product.reviewedDateLabel ? `\nReviewed ${product.reviewedDateLabel}.` : ""),
     )
     .join("\n\n");
 
@@ -101,12 +103,8 @@ ${cordlessToolsLine}
 
 ${guideLines}
 
-Troubleshooting resources last reviewed: ${RESOURCE_REVIEWED_DATE_LABEL}
-Product guide review cycle: ${REVIEWED_DATE_LABEL}
-Cordless power tool guide reviewed: ${CORDLESS_TOOLS_PUBLISHED_DATE_LABEL}
-Cordless power tool guide updated: ${CORDLESS_TOOLS_UPDATED_LABEL}
-Home maintenance checklist published: ${HOME_MAINTENANCE_PUBLISHED_DATE_LABEL}
-Original home systems field inspection published: September 19, 2026
+The cordless power tool guide was first reviewed ${CORDLESS_TOOLS_PUBLISHED_DATE_LABEL} and updated ${CORDLESS_TOOLS_UPDATED_LABEL}.
+The home maintenance checklist was published ${HOME_MAINTENANCE_PUBLISHED_DATE_LABEL}.
 `;
 
   return new Response(body, {

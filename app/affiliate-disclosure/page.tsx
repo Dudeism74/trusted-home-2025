@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../lib/page-metadata";
 import { InfoPage } from "../components/info-page";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/affiliate-disclosure",
   title: "Affiliate Disclosure",
   description:
     "Read how affiliate links support Trusted Home Essentials and how those relationships are disclosed.",
-  alternates: { canonical: "/affiliate-disclosure" },
-};
+});
 
 export default function AffiliateDisclosurePage() {
   return (

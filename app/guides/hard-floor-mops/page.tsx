@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../../lib/page-metadata";
 import Link from "next/link";
 import { AffiliateButton } from "../../components/affiliate-button";
 import { JsonLd } from "../../components/json-ld";
@@ -14,13 +14,13 @@ const title = "What’s the best mop for laminate floors?";
 const description =
   "Our pick for everyday dust and footprints is the Bona Premium Microfiber Floor Mop. See how to use it without a bucket and when a spray or spin mop makes sense.";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path,
   title,
   description,
-  alternates: { canonical: path },
-  openGraph: { type: "article", title, description, url: path, siteName: SITE_NAME },
-  twitter: { card: "summary", title, description },
-};
+  published: "2026-12-11",
+  modified: "2026-12-12",
+});
 
 const mops = [
   {
@@ -116,8 +116,10 @@ export default function HardFloorMops() {
         "@type": "Article",
         headline: title,
         description,
+        image: SITE_URL + "/social/hard-floor-mops.png",
         mainEntityOfPage: SITE_URL + path,
         author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+        publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
         datePublished: "2026-12-11",
         dateModified: "2026-12-12",
       }} />
@@ -132,6 +134,11 @@ export default function HardFloorMops() {
               from a dry dusting pad to a washable cleaning pad on the same handle.
             </p>
             <a className={styles.howLink} href="#no-bucket">How to use it without a bucket ↓</a>
+            <p className={styles.type}>
+              By <Link href="/about">{SITE_NAME}</Link> · Updated <time dateTime="2026-12-12">December 12, 2026</time>
+              <br />We compared manufacturer instructions and floor care guidance.
+              We haven’t tested these mops side by side.
+            </p>
           </div>
           <nav className={styles.menu} aria-label="Jump to a cleaning task">
             <p>What matters most to you?</p>
@@ -148,10 +155,12 @@ export default function HardFloorMops() {
           <a href="#pad-use">Estimate annual pad use ↓</a>
         </div>
         <p className={styles.check}>
-          <strong>Unsure whether your floor is laminate?</strong> Start with dry dusting.
-          Before using a damp pad or cleaner, check the care instructions for your flooring.
-          If your mop keeps dragging long strands across the room,{" "}
-          <Link href="/guides/best-vacuum-for-long-hair">vacuum up loose hair</Link> while the floor is dry.
+          <strong>Can you wet mop laminate?</strong> Check your floor maker’s instructions first.
+          For example, <a href="https://shawfloors.com/en-us/care-and-warranties/laminate">Shaw’s
+          laminate care guide</a> advises against wet mopping and recommends a hard-floor
+          vacuum attachment with the beater bar off. Unsure what you have? Start with dry
+          dusting or <Link href="/guides/best-vacuum-for-long-hair">vacuum up loose hair</Link> with
+          a suction-only head.
         </p>
 
         <Product item={mops[0]} index={1} />
@@ -204,7 +213,7 @@ export default function HardFloorMops() {
 
         <footer className={styles.footer}>
           <p>
-            <strong>How we compared these products</strong> · December 11, 2026<br />
+            <strong>How we compared these products</strong> · Updated December 12, 2026<br />
             We used manufacturer descriptions to compare pad care, spray controls and
             scrubbing effort. Our recommendations reflect those features. We did
             not test the mops side by side. See{" "}

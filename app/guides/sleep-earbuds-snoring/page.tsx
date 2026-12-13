@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../../lib/page-metadata";
 import { ResourcePage } from "../../components/resource-page";
 import type { AffiliateRecommendation, TroubleshootingResource } from "../../lib/resources";
 
@@ -8,24 +8,28 @@ const route = "/guides/sleep-earbuds-snoring";
 const specialLink = "https://link.amazon/B0eCDlzVn";
 
 const specialRecommendation: AffiliateRecommendation = {
-  beforeLink: "Soundcore Sleep A30 Special:",
-  label: "Check it out on Amazon",
+  productName: "Soundcore Sleep A30 Special",
+  amazonAsin: "B0FYFRW3BX",
+  affiliateTag: "thesleepguide0b-20",
+  linkId: "sleep-a30-special",
+  beforeLink: "",
+  label: "Check the Soundcore Sleep A30 Special on Amazon",
   href: specialLink,
   afterLink: "",
 };
 
 const resource: TroubleshootingResource = {
   slug: route.slice(1),
-  reviewedDate: "2026-12-05",
-  reviewedDateLabel: "December 5, 2026",
+  reviewedDate: "2026-12-12",
+  reviewedDateLabel: "December 12, 2026",
   title: "Still Hear Snoring Through Your Sleep Earbuds? Try These 3 Checks First",
   metaTitle: "Still Hear Snoring Through Sleep Earbuds? 3 Checks",
   metaDescription:
-    "Check the fit on your pillow, match the setting to the noise, and isolate one change at a time. Includes Soundcore Sleep A20 and A30 examples.",
+    "Check the seal on your pillow, choose masking audio and place the Sleep A30 case near the person snoring. Compare Soundcore A20, A30 and A30 Special.",
   eyebrow: "Sleep earbud troubleshooting",
-  dek: "Check the seal and the setting before spending money on another pair.",
+  dek: "Soundcore’s setup guidance gives you three things to try before buying another pair.",
   quickAnswer:
-    "Try the ear tips and wings while lying on your side. Then check whether the problem is a steady sound, such as a fan, or irregular snoring. Noise cancellation and sound masking do different jobs.",
+    "Check the seal while lying on your side, then try masking audio for snoring. On the Soundcore Sleep A30, the charging case listens for snoring. Keep it within 5 feet (1.5 m) of the person who snores.",
   principle: "Change one thing at a time so you know what actually helped.",
   accent: "cobalt",
   steps: [
@@ -39,30 +43,33 @@ const resource: TroubleshootingResource = {
       id: "setting",
       title: "Match the setting to the noise",
       detail:
-        "Use masking audio for snoring. If the sound that bothers you is a steady fan or traffic hum, active noise cancellation may help on a model that supports it. Turning on noise cancellation is not the same as enabling adaptive snore masking.",
+        "Try a masking sound at a comfortable volume for snoring. Active noise cancellation (ANC) can help reduce a steady fan or traffic hum. On the A30, check the adaptive snore masking setting separately.",
     },
     {
       id: "retest",
-      title: "Change one thing at a time",
+      title: "Check where you left the charging case",
       detail:
-        "Try a better fit first, then a masking sound at a comfortable volume. If the earbuds you already own work after you improve the seal, keep them. If a steady hum still gets through, that is a better reason to consider active noise cancellation.",
+        "Soundcore recommends placing the Sleep A30 case within 5 feet (1.5 m) of the person snoring. If your nightstand is farther away, try theirs. Keep your ear tips and audio settings the same so you can tell whether moving the case helped. With the Sleep A20, skip this step and compare masking sounds instead.",
     },
   ],
   sections: [
     {
       kicker: "Passive isolation and masking",
-      title: "Sleep A20: start with the seal",
+      title: "What can the Sleep A20 do?",
       paragraphs: ["The A20 uses its ear tips to block some outside sound and plays masking audio. It does not have active noise cancellation."],
     },
     {
       kicker: "Active cancellation and adaptive masking",
-      title: "Sleep A30: two settings for different jobs",
+      title: "How does the Sleep A30 detect snoring?",
       paragraphs: ["The A30 adds active noise cancellation for sounds like low-frequency traffic or fan hum. In adaptive snore masking, the case detects snoring and the earbuds play masking audio. That is separate from cancellation."],
     },
     {
-      kicker: "If the original A30 is out of stock",
-      title: "Consider the Sleep A30 Special",
-      paragraphs: ["The Sleep A30 Special is a separate model that also has active noise cancellation and adaptive snore masking. Do not treat an A30 Special listing as the original A30 reviewed in the comparison below."],
+      kicker: "Comparing US listings",
+      title: "Is the Sleep A30 Special different from the A30?",
+      paragraphs: [
+        "Soundcore says the two versions it currently sells in the US have the same features and specifications. The name, colors and packaging differ. We’d compare price and return terms before paying extra for the Special.",
+        "Jim’s earlier comparison covers the A20 and the original A30. The current US comparison here comes from Soundcore’s documentation. We haven’t tested the A30 and A30 Special side by side.",
+      ],
       affiliateRecommendation: specialRecommendation,
     },
   ],
@@ -74,17 +81,20 @@ const resource: TroubleshootingResource = {
   ],
   sources: [
     { label: "Soundcore Sleep A20 product documentation", url: "https://www.soundcore.com/products/sleep-a20-sleeping-earbuds" },
-    { label: "Soundcore Sleep A30 product documentation", url: "https://www.soundcore.com/app/products/d1301-sleep-a30-smart-anc-earbuds-for-sleeping" },
+    { label: "Soundcore US specifications for Sleep A30 and A30 Special", url: "https://www.soundcore.com/app/products/d1301-sleep-a30-smart-anc-earbuds-for-sleeping" },
+    { label: "Soundcore’s advice on Sleep A30 case placement", url: "https://www.soundcore.com/blogs/sleep/fitnexa-somnipods-3-vs-soundcore-sleep-a30" },
     { label: "Jim’s full Soundcore Sleep A20 vs. A30 comparison", url: "https://medium.com/@trustedhomeessentials/soundcore-a20-vs-a30-the-brutally-honest-review-you-need-before-buying-ankers-sleep-earbuds-1ab58d85032f" },
   ],
   relatedSlugs: [],
 };
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: route,
   title: resource.metaTitle,
   description: resource.metaDescription,
-  alternates: { canonical: route },
-};
+  published: "2026-12-05",
+  modified: resource.reviewedDate,
+});
 
 export default function SleepEarbudsSnoringGuide() {
   return <ResourcePage resource={resource} publishedDate="2026-12-05" />;

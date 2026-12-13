@@ -45,7 +45,7 @@ export function RoomCalculator() {
   const validResult = [area, volume, cfm, converted, rate].every(positive);
 
   return (
-    <section className={styles.calculator} id="room-calculator" aria-labelledby="room-title">
+    <section className={styles.calculator} id="room-calculator" aria-labelledby="room-title" data-the-tool="room-calculator">
       <div>
         <p className={styles.kicker}>Room calculator</p>
         <h2 id="room-title">How fast can a purifier clean your room?</h2>

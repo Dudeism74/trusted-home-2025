@@ -34,6 +34,11 @@ function ContextualRecommendation({
         {recommendation.beforeLink}{" "}
         <a
           href={recommendation.href}
+          data-product-name={recommendation.productName}
+          data-amazon-asin={recommendation.amazonAsin}
+          data-affiliate-tag={recommendation.affiliateTag}
+          data-link-id={recommendation.linkId}
+          data-placement-id={recommendation.placementId}
           target="_blank"
           rel="sponsored noopener noreferrer"
           style={{ textDecoration: "underline", textUnderlineOffset: "3px" }}
@@ -139,6 +144,7 @@ export function ResourcePage({
     headline: resource.title,
     description: resource.metaDescription,
     articleSection: resource.eyebrow,
+    image: `${SITE_URL}/social/${resource.slug.split("/").at(-1)}.png`,
     datePublished: publishedDate,
     dateModified: reviewedDate,
     mainEntityOfPage: articleUrl,

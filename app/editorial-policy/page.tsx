@@ -1,13 +1,13 @@
 import Link from "next/link";
-import type { Metadata } from "next";
+import { pageMetadata } from "../lib/page-metadata";
 import { InfoPage } from "../components/info-page";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/editorial-policy",
   title: "Editorial Policy",
   description:
     "Read the Trusted Home Essentials troubleshooting, sourcing, safety, testing, correction, and affiliate independence standards.",
-  alternates: { canonical: "/editorial-policy" },
-};
+});
 
 export default function EditorialPolicyPage() {
   return (

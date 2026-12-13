@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../../lib/page-metadata";
 import Link from "next/link";
 import { AffiliateButton } from "../../components/affiliate-button";
 import { JsonLd } from "../../components/json-ld";
@@ -14,13 +14,12 @@ const title = "What’s the best vacuum for long human hair?";
 const description =
   "Compare the Shark Vertex HZ2002, Kenmore BU4050 and a hard-floor pick under $200. See which rollers come out and how to avoid hair wrap on hardwood.";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path,
   title,
   description,
-  alternates: { canonical: path },
-  openGraph: { type: "article", title, description, url: path, siteName: SITE_NAME },
-  twitter: { card: "summary", title, description },
-};
+  published: "2026-12-12",
+});
 
 const vacuums = [
   {
@@ -73,9 +72,12 @@ export default function LongHairVacuums() {
         "@type": "Article",
         headline: title,
         description,
+        image: SITE_URL + "/social/best-vacuum-for-long-hair.png",
         mainEntityOfPage: SITE_URL + path,
         author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+        publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
         datePublished: "2026-12-12",
+        dateModified: "2026-12-12",
       }} />
       <article className={styles.guide} data-product-comparison="">
         <header className={styles.hero} id="start">
@@ -83,9 +85,15 @@ export default function LongHairVacuums() {
             <p className={styles.label}><Link href="/guides">Buying guides</Link> &nbsp; / &nbsp; Floor care</p>
             <h1>{title}</h1>
             <p className={styles.lede}>
-              For a mix of rugs and hard floors, we’d pick the <a href="#vertex">Shark Vertex HZ2002</a>.
-              If you’re tired of cutting hair off the roller and mostly vacuum hardwood or laminate,
-              we’d spend less on the <a href="#zing">BISSELL Zing</a>. Its floor head has no spinning brush.
+              We’d pick the <a href="#vertex">Shark Vertex HZ2002</a> for a mix of rugs and
+              hard floors. For hair worked into carpet, choose the <a href="#intuition">Kenmore
+              BU4050</a>. Mostly hardwood or laminate? The <a href="#zing">BISSELL Zing 2156A</a> has
+              no spinning brush for hair to wrap around.
+            </p>
+            <p className={styles.format}>
+              By <Link href="/about">{SITE_NAME}</Link> · <time dateTime="2026-12-12">December 12, 2026</time>
+              <br />We compared manuals and independent reviews. We haven’t tested these
+              vacuums side by side with long human hair.
             </p>
           </div>
           <VacuumPicker />
@@ -96,12 +104,15 @@ export default function LongHairVacuums() {
           <a href="#wrap">What does “self-cleaning” mean? ↓</a>
         </div>
 
-        <p className={styles.check}>
-          <strong>Do you need to spend $450?</strong> We wouldn’t. All three manufacturers
-          listed these models below that budget when we checked on December 12, 2026.
-          If the carpet looks clean but the roller is covered in hair, your vacuum already picks
-          it up. The feature worth paying for is a brush that releases it.
-        </p>
+        <div className={styles.check}>
+          <p><strong>Can you turn off the brush on hard floors?</strong> The Shark HZ2002
+            slows the roller in Bare Floor mode. It keeps spinning. The Kenmore BU4050
+            lets you switch the brush off. The Zing’s standard floor head uses suction
+            alone. Check your flooring instructions if they call for a stationary brush.</p>
+          <p className={styles.format}><strong>Do you need to spend $450?</strong> We wouldn’t.
+            All three manufacturers listed these models below that budget when we
+            checked on December 12, 2026.</p>
+        </div>
 
         {vacuums.map((item, index) => (
           <section className={styles.product} key={item.id} id={item.id} aria-labelledby={item.id + "-name"}>

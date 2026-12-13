@@ -25,6 +25,11 @@ export const additionalResources: TroubleshootingResource[] = [
           beforeLink:
             "Protect perishable food first; do not wait for a thermometer delivery to act on a cooling failure. If you need an appliance thermometer for this check, the",
           label: "Rubbermaid fridge/freezer thermometer on Amazon",
+          productName: "Rubbermaid fridge/freezer thermometer",
+          amazonAsin: "B005KDEFNK",
+          affiliateTag: "smarthome027-20",
+          linkId: "e0b55b597690be1a989b07b10d6753ef",
+          placementId: "refrigerator-temperature-check",
           href: "https://www.amazon.com/dp/B005KDEFNK/ref=cm_sw_r_as_gl_api_gl_i_9YR55N35WVF808BCNS30?linkCode=ml1&tag=smarthome027-20&linkId=e0b55b597690be1a989b07b10d6753ef&gaOptInStatus=true",
           afterLink:
             "is one option for a separate temperature reading. Use a thermometer you already have if it is suitable, and keep the food-safety limits above ahead of any purchase decision.",
@@ -266,6 +271,11 @@ export const additionalResources: TroubleshootingResource[] = [
           beforeLink:
             "For lint removal, consider the",
           label: "Gardus RLE202 LintEater vent cleaner on Amazon",
+          productName: "Gardus RLE202 LintEater vent cleaner",
+          amazonAsin: "B0014CN8Y8",
+          affiliateTag: "smarthome027-20",
+          linkId: "8a914e2f7ace738c2cac9777e4c14450",
+          placementId: "dryer-vent-cleaning",
           href: "https://www.amazon.com/dp/B0014CN8Y8/ref=cm_sw_r_as_gl_api_gl_i_HSCE0PCQWPZ3STG20TRQ?linkCode=ml1&tag=smarthome027-20&linkId=8a914e2f7ace738c2cac9777e4c14450&gaOptInStatus=true",
           afterLink:
             "only when the duct is suitable for rotary cleaning, accessible, intact, and within the kit's 12-foot reach. Follow the operator's manual: rotate its threaded rods CLOCKWISE ONLY, including during withdrawal, so the joints do not unscrew inside the duct. Use qualified vent service for damaged, inaccessible, unsuitable, or longer runs. This cleans lint from the airflow path; it does not repair an electrical no-heat fault.",

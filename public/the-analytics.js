@@ -27,10 +27,28 @@
     allow_ad_personalization_signals: false,
   });
 
-  function measureAmazonAffiliateClick(event) {
-    if (window.__trustedEssentialsQa || !(event.target instanceof Element)) return;
-    const link = event.target.closest("a[href]");
-    if (!link) return;
+  function record(name, fields) {
+    window.gtag("event", name, {
+      ...fields,
+      page_location: window.location.href,
+      page_path: window.location.pathname,
+      transport_type: "beacon",
+    });
+  }
+
+  // Preserve the publisher's link ID. Repeated links can have different positions.
+  function placementId(link) {
+    const explicit = link.dataset.placementId?.trim();
+    if (explicit) return explicit;
+    const id = link.dataset.linkId?.trim();
+    const base = id || link.dataset.amazonAsin?.trim() || "amazon";
+    const matches = Array.from(document.querySelectorAll("a[href]")).filter((item) =>
+      id ? item.dataset.linkId?.trim() === id : item.href === link.href
+    );
+    return matches.length > 1 ? base + "-" + (matches.indexOf(link) + 1) : base;
+  }
+
+  function measureAmazonAffiliateClick(link) {
 
     let url;
     try {
@@ -51,9 +69,7 @@
       link_url: url.href,
       link_domain: host,
       link_text: link.textContent?.trim().slice(0, 120) || "Amazon link",
-      page_location: window.location.href,
-      page_path: window.location.pathname + window.location.search,
-      transport_type: "beacon",
+      placement_id: placementId(link),
     };
     // Use explicit labels only. A short URL cannot establish an ASIN or a tag.
     const fields = {
@@ -67,9 +83,54 @@
       const value = link.dataset[key]?.trim();
       if (value) details[field] = value;
     }
-    window.gtag("event", "amazon_affiliate_click", details);
+    record("amazon_affiliate_click", details);
   }
-  document.addEventListener("click", measureAmazonAffiliateClick, true);
+
+  // Only developer-authored tool IDs and known actions. Never read input values,
+  // selected options, clipboard content, or worksheet text.
+  const used = new Set();
+  const actions = new Map([
+    ["print", "tool_print"],
+    ["share", "tool_share"],
+    ["copy_link", "tool_copy_link"],
+  ]);
+  function measureTool(target, isClick) {
+    const tool = target.closest("[data-the-tool]")?.dataset.theTool;
+    if (!tool || !/^[a-z0-9-]{1,64}$/.test(tool)) return;
+    if (isClick) {
+      const control = target.closest("button, [data-the-action]");
+      if (!control || control.disabled) return;
+      const action = control.dataset.theAction;
+      if (action) {
+        if (actions.has(action)) record(actions.get(action), { tool_id: tool });
+        // Keep the historical checklist event available for existing reports.
+        if (action === "print" && tool === "home-maintenance-checklist") {
+          record("print_home_maintenance_checklist", {
+            event_category: "engagement",
+            event_label: tool,
+          });
+        }
+        return;
+      }
+    } else if (!target.matches("input, select, textarea")) return;
+    const key = window.location.pathname + ":" + tool;
+    if (used.has(key)) return;
+    used.add(key);
+    record("tool_use", { tool_id: tool });
+  }
+
+  function onInteraction(event) {
+    if (window.__trustedEssentialsQa || !(event.target instanceof Element)) return;
+    const isClick = event.type === "click";
+    if (isClick) {
+      const link = event.target.closest("a[href]");
+      if (link && !link.dataset.theAction) return measureAmazonAffiliateClick(link);
+    }
+    measureTool(event.target, isClick);
+  }
+  for (const type of ["click", "input", "change"]) {
+    document.addEventListener(type, onInteraction, true);
+  }
 
   const script = document.createElement("script");
   script.async = true;

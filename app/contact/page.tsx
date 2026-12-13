@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../lib/page-metadata";
 import { InfoPage } from "../components/info-page";
 import { SITE_CONTACT_EMAIL, SITE_CONTACT_HREF } from "../lib/site-contact";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/contact",
   title: "Contact Jim",
   description: "Contact Jim at Trusted Home Essentials with a guide correction, homeowner question, or privacy request.",
-  alternates: { canonical: "/contact" },
-};
+});
 
 export default function ContactPage() {
   return (

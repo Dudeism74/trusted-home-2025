@@ -24,6 +24,7 @@ type OpenAIAdsQueue = (
 declare global {
   interface Window {
     oaiq?: OpenAIAdsQueue;
+    __trustedEssentialsQa?: boolean;
   }
 }
 
@@ -31,7 +32,8 @@ const OVEN_IGNITER_PATH = "/whirlpool-oven-igniter-glows-but-wont-heat";
 const CORDLESS_TOOLS_PATH = "/essential-cordless-power-tools-diyers";
 
 function isAmazonUrl(url: URL) {
-  return (
+  return (url.protocol === "https:" || url.protocol === "http:") && (
+    url.hostname === "link.amazon" ||
     url.hostname === "amzn.to" ||
     url.hostname === "amazon.com" ||
     url.hostname.endsWith(".amazon.com")
@@ -68,6 +70,7 @@ export function OpenAIAdsTracking() {
   const pathname = usePathname();
 
   useEffect(() => {
+    if (window.__trustedEssentialsQa) return;
     const isProductContentPage =
       pathname.startsWith("/guides/") ||
       pathname === OVEN_IGNITER_PATH ||
@@ -91,7 +94,7 @@ export function OpenAIAdsTracking() {
 
   useEffect(() => {
     function measureAmazonClick(event: MouseEvent) {
-      if (!(event.target instanceof Element)) return;
+      if (window.__trustedEssentialsQa || !(event.target instanceof Element)) return;
 
       const link = event.target.closest<HTMLAnchorElement>("a[href]");
       if (!link) return;

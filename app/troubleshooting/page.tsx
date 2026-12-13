@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Metadata } from "next";
+import { pageMetadata } from "../lib/page-metadata";
 import { JsonLd } from "../components/json-ld";
 import { NewsletterForm } from "../components/newsletter-form";
 import { SiteFooter } from "../components/site-footer";
@@ -10,12 +10,12 @@ import { resources, type TroubleshootingResource } from "../lib/resources";
 import { ovenIgniterResource } from "../lib/oven-igniter-resource";
 import { SITE_NAME, SITE_URL } from "../lib/products";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/troubleshooting",
   title: "Home Troubleshooting and Maintenance Guides",
   description:
     "Practical troubleshooting for common home appliance, plumbing, electrical, HVAC, ventilation, moisture, and comfort problems. Diagnose the cause before replacing parts or equipment.",
-  alternates: { canonical: "/troubleshooting" },
-};
+});
 
 const curatedResources = [
   ...resources,

@@ -8,7 +8,7 @@ export function PadEstimator() {
   const [pads, setPads] = useState(1);
   const weekly = sessions * pads;
   return (
-    <section className={styles.estimator} id="pad-use" aria-labelledby="pad-title">
+    <section className={styles.estimator} id="pad-use" aria-labelledby="pad-title" data-the-tool="pad-estimator">
       <div>
         <p className={styles.label}>Refill calculator</p>
         <h2 id="pad-title">How many pads would you use?</h2>

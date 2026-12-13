@@ -19,6 +19,7 @@ export type ProductGuide = {
   campaignId?: string;
   linkId?: string;
   campaignEndsAt?: string;
+  publishedDate?: string;
   reviewedDate?: string;
   reviewedDateLabel?: string;
   metaTitle: string;
@@ -241,8 +242,9 @@ export const products: ProductGuide[] = [
   },
   {
     slug: "dreame-pm20",
-    reviewedDate: "2026-08-27",
-    reviewedDateLabel: "August 27, 2026",
+    publishedDate: "2026-08-27",
+    reviewedDate: "2026-12-12",
+    reviewedDateLabel: "December 12, 2026",
     name: "Dreame AirPursue PM20",
     shortName: "AirPursue PM20",
     category: "Indoor air",
@@ -260,17 +262,17 @@ export const products: ProductGuide[] = [
     manufacturerLabel: "Dreame AirPursue PM20 specifications",
     metaTitle: "Dreame AirPursue PM20: CADR, Room Size, and Tradeoffs",
     metaDescription:
-      "A CADR-based Dreame AirPursue PM20 analysis with room-size math, equivalent air changes per hour, EPA sizing context, noise, filtration limits, and buying tradeoffs.",
+      "The Dreame PM20 has a particle CADR of about 235 CFM. See how that compares with the EPA sizing table for 300, 400 and 500 sq ft rooms and try your own dimensions.",
     dek:
-      "A specification-based analysis that checks Dreame's large coverage claims against the published 400 m³/h particle CADR and room-volume math.",
+      "Dreame lists 1,690 square feet. How fast could the PM20 filter the air in your room? We checked the published clean air delivery rate against the EPA’s sizing table.",
     quickAnswer:
-      "The PM20's published 400 m³/h particle CADR converts to about 235 CFM. That is substantial clean-air airflow for a portable purifier, but CADR is more useful for sizing than a headline square-foot claim. Using the U.S. EPA's current CADR sizing table as a reference, 235 CFM falls between the 300 square foot and 400 square foot entries, which is roughly a 360 square foot reference at an 8 foot ceiling by interpolation. In a 300 square foot room with an 8 foot ceiling, the same CADR is about 5.9 equivalent air changes per hour. In 500 square feet, it is about 3.5.",
+      "We’d consider the Dreame PM20 for a 300 sq ft room with an 8 ft ceiling. Its published particle CADR of 400 m³/h is about 235 CFM. That clears the EPA’s 195 CFM minimum for 300 sq ft and falls short of the 260 CFM minimum for 400 sq ft. For 500 sq ft, look for at least 325 CFM to meet the same guideline.",
     bestFor:
-      "A roughly 300 to 500 square foot living area where particle filtration matters and the combined purifier, directed airflow, sensors, and supplemental heat are useful.",
+      "A room around 300 sq ft where you’ll also use the adjustable airflow and supplemental heat.",
     skipIf:
-      "You are choosing mainly from the largest square-foot coverage headline, need a high equivalent air change rate across a very large open area, or want a simpler purifier with lower complexity and potentially lower ownership cost.",
+      "You want one unit to meet the EPA sizing estimate for a 400 sq ft or larger room with an 8 ft ceiling.",
     bottomLine:
-      "The PM20 looks more convincing when evaluated from its 400 m³/h CADR than when judged from a giant coverage number. About 235 CFM can provide roughly 5.9 equivalent air changes per hour in a 300 square foot room with an 8 foot ceiling, about 3.5 in 500 square feet, and about 1.8 in 1,000 square feet. Dreame also lists a recommended space of 1,690 square feet. That figure can describe a different cleaning interval or coverage assumption and should not be treated as the same thing as maintaining a high air change rate across the entire space. At 1,690 square feet with a 9 foot ceiling, 235 CFM is about 0.93 equivalent air changes per hour from the purifier alone. The product can still circulate and clean air in a large space, but it will do so more slowly. The real buying case is its combination of strong particle CADR, directed airflow, sensing, and supplemental heat in one movable appliance.",
+      "A 20 by 15 ft room with an 8 ft ceiling holds 2,400 cubic feet of air. At 235 CFM, the PM20 supplies about 14,100 cubic feet of filtered air per hour, or 5.9 equivalent air changes. In a 1,690 sq ft space with a 9 ft ceiling, the same calculation gives just under one equivalent air change per hour. A lower fan setting can reduce both estimates.",
     facts: [
       {
         label: "Particle CADR",
@@ -289,7 +291,7 @@ export const products: ProductGuide[] = [
       {
         label: "Dreame listed space",
         value:
-          "1,690 sq ft; at a 9 ft ceiling, 235 CFM is about 0.93 equivalent air changes per hour from the purifier alone",
+          "1,690 sq ft. At a 9 ft ceiling, 235 CFM gives about 0.93 equivalent air changes per hour from the purifier alone.",
       },
       {
         label: "Published noise",
@@ -320,14 +322,14 @@ export const products: ProductGuide[] = [
           "At the published CADR, the room-volume math is about 5.9 equivalent air changes per hour with an 8 foot ceiling, before accounting for real-world placement and operating conditions.",
       },
       {
-        title: "Moderate cleaning rate in a 500 square foot living area",
+        title: "An open 500 sq ft living area",
         detail:
-          "The same CADR is about 3.5 equivalent air changes per hour at an 8 foot ceiling. That can still be useful, but it is a different performance target than the smaller-room example.",
+          "With an 8 ft ceiling the estimate drops to about 3.5 equivalent air changes per hour. If the kitchen opens onto the living room, include both areas when you measure.",
       },
       {
-        title: "Large open space with realistic expectations",
+        title: "A 300 sq ft room with a high ceiling",
         detail:
-          "The PM20 can still move and filter air in a larger area, but the equivalent air change rate falls as room volume grows. Treat very large coverage numbers as a slower-cleaning scenario rather than the same cleaning rate across more space.",
+          "Raise the ceiling from 8 to 12 ft and the same 235 CFM delivers about 3.9 equivalent air changes per hour. Compare a higher CADR if you want the faster cleaning rate.",
       },
     ],
     checks: [
