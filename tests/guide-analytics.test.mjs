@@ -187,6 +187,54 @@ test("tool use counts once per path and tool, explicit actions never contain fie
   assert.doesNotMatch(JSON.stringify(events), /private measurement|contact@example/);
 });
 
+test("results, edits and print clicks stay distinct on a shared calculator and worksheet", () => {
+  const page = visit("/essential-cordless-power-tools-diyers");
+  const tool = { dataset: { theTool: "cordless-kit" } };
+  const price = { tool, dataset: { theField: "calculator" }, value: "348.37" };
+  const note = { tool, dataset: { theField: "worksheet" }, value: "sensitive notes" };
+  page.fire("click", { tool, control: { dataset: { theAction: "reset" } } });
+  assert.equal(page.calls("event").length, 0);
+  page.fire("change", price); // incomplete comparison
+  page.fire("input", note);
+  page.fire("change", note);
+  tool.dataset.theResult = "ready";
+  page.fire("change", note);
+  page.fire("change", { tool, dataset: {} }); // unit or comparison mode
+  page.fire("input", price);
+  assert.deepEqual(page.calls("event").map(e => e[1]), ["tool_use", "worksheet_edit"]);
+  page.fire("change", price);
+  page.fire("change", price);
+  page.fire("click", { tool, control: { dataset: { theAction: "print" } } });
+  page.fire("click", { tool, control: { dataset: { theAction: "reset" } } });
+  const events = page.calls("event");
+  assert.deepEqual(events.map(e => e[1]), [
+    "tool_use", "worksheet_edit", "calculator_result", "tool_print",
+  ]);
+  for (const [, , fields] of events) {
+    assert.equal(fields.tool_id, "cordless-kit");
+    assert.deepEqual(Object.keys(fields).sort(), ["page_location", "page_path", "tool_id", "transport_type"]);
+  }
+  assert.doesNotMatch(JSON.stringify(events), /348\.37|sensitive notes/);
+});
+
+test("examples are passive and valid results are counted once per tool and path", () => {
+  const page = visit("/tools");
+  for (const theTool of ["window-draft", "room-calculator", "pad-estimator"]) {
+    const tool = { dataset: { theTool, theResult: "ready" } };
+    page.fire("change", { tool, dataset: {} });
+    page.fire("change", { tool, dataset: { theField: "calculator" } });
+    page.fire("change", { tool, dataset: { theField: "calculator" } });
+  }
+  const results = page.calls("event").filter(e => e[1] === "calculator_result");
+  assert.deepEqual(results.map(e => e[2].tool_id), ["window-draft", "room-calculator", "pad-estimator"]);
+  const qa = visit("/tools?qa=1");
+  qa.fire("change", {
+    tool: { dataset: { theTool: "window-draft", theResult: "ready" } },
+    dataset: { theField: "calculator" },
+  });
+  assert.equal(qa.calls("event").length, 0);
+});
+
 test("the checklist retains its historical print event alongside tool_print", () => {
   const page = visit("/home-maintenance-checklist");
   page.fire("click", {

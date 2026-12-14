@@ -8,6 +8,7 @@ import { SiteFooter } from "../components/site-footer";
 import { SiteHeader } from "../components/site-header";
 import {
   HOME_MAINTENANCE_PUBLISHED_DATE,
+  HOME_MAINTENANCE_UPDATED_DATE,
   HOME_MAINTENANCE_PUBLISHED_DATE_LABEL,
   HOME_MAINTENANCE_AFFILIATE_TAG,
   HOME_MAINTENANCE_SLUG,
@@ -27,7 +28,7 @@ const SOCIAL_IMAGE_PATH = "/maintenance/home-maintenance-checklist-social-2026.w
 const IMAGE_URL = SITE_URL + SOCIAL_IMAGE_PATH;
 const META_TITLE = "Home Maintenance Checklist by Month (Printable)";
 const META_DESCRIPTION =
-  "Use this practical month-by-month home maintenance checklist for safety, HVAC, moisture, appliances, plumbing, and seasonal prep. Print it free.";
+  "Use this practical month-by-month home maintenance checklist for safety, HVAC, moisture, appliances, plumbing, and seasonal prep. Print it or save a free PDF.";
 
 export const metadata = pageMetadata({
   path: `/${HOME_MAINTENANCE_SLUG}`,
@@ -35,6 +36,7 @@ export const metadata = pageMetadata({
   absoluteTitle: META_TITLE + " | " + SITE_NAME,
   description: META_DESCRIPTION,
   published: HOME_MAINTENANCE_PUBLISHED_DATE,
+  modified: HOME_MAINTENANCE_UPDATED_DATE,
   image: {
     url: IMAGE_URL,
     width: 1728,
@@ -51,7 +53,7 @@ export default function HomeMaintenanceChecklistPage() {
     description: META_DESCRIPTION,
     image: IMAGE_URL,
     datePublished: HOME_MAINTENANCE_PUBLISHED_DATE,
-    dateModified: HOME_MAINTENANCE_PUBLISHED_DATE,
+    dateModified: HOME_MAINTENANCE_UPDATED_DATE,
     mainEntityOfPage: ARTICLE_URL,
     articleSection: "Home maintenance planning",
     isAccessibleForFree: true,
@@ -153,6 +155,11 @@ export default function HomeMaintenanceChecklistPage() {
                 <a href="#january" className={styles.jumpLink}>
                   Start with January
                 </a>
+                <p className={styles.pdfHint}>
+                  Want a copy on your computer? Open the print dialog above.
+                  In Chrome, choose <strong>Save as PDF</strong> under
+                  {" "}<strong>Destination</strong>, then select <strong>Save</strong>.
+                </p>
               </div>
             </div>
 

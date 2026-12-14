@@ -184,6 +184,27 @@
   font: 1.125rem/1.6 Georgia, serif;
 }
 
+.compareMode {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+  font-weight: 700;
+}
+
+.compareMode select {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 8px;
+  font: inherit;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  background: var(--paper);
+}
+
+.calculator > div:first-child {
+  min-width: 0;
+}
+
 .prices {
   min-width: 0;
   font-variant-numeric: tabular-nums;
@@ -444,38 +465,66 @@
   font-weight: 700;
 }
 
-.starterKitCard {
-  align-items: center;
-  background: white;
-  border: 1px solid var(--ink);
-  display: grid;
-  gap: 34px;
-  grid-template-columns: minmax(0, 1fr) minmax(220px, 0.32fr);
-  margin-top: 38px;
-  padding: clamp(24px, 4vw, 44px);
+.kitChoices {
+  grid-column: 1 / -1;
+  min-width: 0;
+  border-top: 1px solid var(--ink);
+  padding-top: 24px;
 }
 
-.cardLabel {
-  color: var(--cobalt);
-  margin-bottom: 12px;
+.kitChoices h3 {
+  margin: 0;
+  font-size: clamp(1.6rem, 2.7vw, 2.5rem);
 }
 
-.starterKitCard h3 {
-  font-size: clamp(1.6rem, 2.7vw, 2.7rem);
-  margin-bottom: 16px;
+.kitChoices p {
+  margin: 12px 0;
+  line-height: 1.55;
+  max-width: 76ch;
 }
 
-.starterKitCard p {
+.kitChoices .listingNote {
   color: var(--muted);
-  line-height: 1.65;
+  font-size: 0.94rem;
 }
 
-.starterKitCard .listingNote {
-  font-size: 0.78rem;
-  margin-bottom: 0;
+.kitGrid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 20px;
+}
+
+.starterKitCard {
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  display: flex;
+  flex-direction: column;
+  padding: clamp(18px, 2.5vw, 34px);
+  overflow-wrap: anywhere;
+}
+
+.starterKitCard .cardLabel {
+  color: var(--cobalt);
+  margin: 0 0 10px;
+}
+
+.starterKitCard h4 {
+  font-size: clamp(1.3rem, 2vw, 2rem);
+  margin: 0;
+}
+
+.specs {
+  margin: auto 0 16px;
+  padding-top: 8px;
+  color: var(--cobalt);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .buyButton {
+  white-space: normal;
+  text-align: center;
   width: 100%;
 }
 
@@ -758,7 +807,6 @@
   .truthCard,
   .sectionHeading,
   .contentLayout,
-  .starterKitCard,
   .sources {
     grid-template-columns: 1fr;
   }
@@ -799,6 +847,7 @@
     box-shadow: 9px 9px 0 #c99d5b;
   }
 
+  .kitGrid,
   .decisionPair,
   .projectGrid {
     grid-template-columns: 1fr;

@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Worksheet, WorksheetFields } from "../components/worksheet";
 import styles from "./page.module.css";
 
-const prices = [
+const barePrices = [
   "Kit with battery and charger",
   "Bare tool",
   "Battery and charger you still need",
@@ -19,34 +19,46 @@ function readCents(value: string) {
   return Math.round(Number(entry.replaceAll(",", "")) * 100);
 }
 
-export function KitComparison() {
-  const [entries, setEntries] = useState(["", "", ""]);
+const kitPrices = ["Drill and impact driver kit", "Drill kit"];
+
+export function KitComparison({ children }: { children: ReactNode }) {
+  const [twoKits, setTwoKits] = useState(false);
+  const [bareEntries, setBareEntries] = useState(["", "", ""]);
+  const [kitEntries, setKitEntries] = useState(["", ""]);
+  const prices = twoKits ? kitPrices : barePrices;
+  const entries = twoKits ? kitEntries : bareEntries;
+  const setEntries = twoKits ? setKitEntries : setBareEntries;
+  const prompt = twoKits
+    ? "Compare the two kits below. Enter the combo price first, then the drill kit price. Check that both include the batteries and charger you need."
+    : "Compare the same tool in two listings. If you already own a compatible battery and charger, enter $0 in the last box. Include only the pieces you still need.";
   const [notes, setNotes] = useState(["", "", ""]);
   const fields = ["Kit model and included tools", "Battery and charger I own", "Other items I still need"];
-  const [kit, bare, power] = entries.map(readCents);
-  const separate = bare === null || power === null ? null : bare + power;
-  const difference = kit === null || separate === null ? null : separate - kit;
+  const [kit, second, power = 0] = entries.map(readCents);
+  const alternative = second === null || power === null ? null : second + power;
+  const difference = kit === null || alternative === null ? null : alternative - kit;
   const invalid = entries.some((value) => value.trim() && readCents(value) === null);
   const verdict = invalid ? "Use positive dollar amounts or zero, with up to two decimal places."
-    : difference === null ? "Enter all three amounts to compare."
+    : difference === null ? (twoKits ? "Enter both prices to compare." : "Enter all three amounts to compare.")
     : difference === 0 ? "Both options cost the same."
+    : twoKits ? (difference > 0 ? "The combo saves " + money(difference) + "."
+      : "The impact driver adds " + money(-difference) + " to the cost.")
     : difference > 0 ? "The kit saves " + money(difference) + "."
     : "Buying separately saves " + money(-difference) + ".";
 
   return (
-    <section id="compare-cost" data-the-tool="cordless-kit" aria-labelledby="kit-heading" className={styles.calculator}>
+    <section id="compare-cost" data-the-tool="cordless-kit"
+      data-the-result={difference !== null ? "ready" : undefined} aria-labelledby="kit-heading" className={styles.calculator}>
       <div>
         <p className={styles.eyebrow}>Cost calculator</p>
         <h2 id="kit-heading">Is the kit worth it?</h2>
-        <p>
-          Compare the same tool in two listings. If you already own a compatible
-          battery and charger, enter $0 in the last box. Include only the pieces
-          you still need.
-        </p>
-        <p>
-          If a kit includes a second tool, the price difference tells you what
-          you would pay extra for it, or how much the bundle saves.
-        </p>
+        <label className={styles.compareMode}>
+          What are you comparing?
+          <select value={twoKits ? "kits" : "bare"} onChange={event => setTwoKits(event.target.value === "kits")}>
+            <option value="bare">Kit vs. bare tool</option>
+            <option value="kits">Drill kit vs. combo</option>
+          </select>
+        </label>
+        <p>{prompt}</p>
       </div>
       <div className={styles.prices}>
         {prices.map((label, index) => (
@@ -56,6 +68,7 @@ export function KitComparison() {
               <span aria-hidden="true">$</span>
               <input
                 type="text"
+                data-the-field="calculator"
                 inputMode="decimal"
                 autoComplete="off"
                 aria-label={label + " in US dollars"}
@@ -72,25 +85,30 @@ export function KitComparison() {
           </label>
         ))}
         <div className={styles.totals} role="status" aria-atomic="true">
-          <p>Kit <strong>{kit === null ? "—" : money(kit)}</strong></p>
-          <p>Separate items <strong>{separate === null ? "—" : money(separate)}</strong></p>
+          <p>{twoKits ? "Combo" : "Kit"} <strong>{kit === null ? "—" : money(kit)}</strong></p>
+          <p>{twoKits ? "Drill kit" : "Separate items"} <strong>{alternative === null ? "—" : money(alternative)}</strong></p>
           <p>{verdict}</p>
         </div>
-        <button type="button" onClick={() => setEntries(["", "", ""])}>Clear prices</button>
+        <button type="button" data-the-action="reset" onClick={() => setEntries(prices.map(() => ""))}>Clear prices</button>
       </div>
+      {children}
       <Worksheet title="Cordless tool buying worksheet" path="/essential-cordless-power-tools-diyers#compare-cost"
-        summary={difference === null ? "Compare the kit with the bare tool plus the accessories you still need." : verdict}
+        summary={difference === null ? prompt : verdict}
         rows={[
           ...fields.map((f, i): [string, string] => [f, notes[i]]),
           ...entries.map(readCents).map((p, i): [string, string] => [prices[i], p === null ? "" : money(p)]),
-          ["Separate items total", separate === null ? "" : money(separate)],
-          ["Extra cost to buy the kit", difference === null ? "" : money(Math.max(0, -difference))],
+          ...(twoKits ? [] : [["Separate items total", alternative === null ? "" : money(alternative)]] as [string, string][]),
+          [twoKits ? "Extra cost of the combo" : "Extra cost to buy the kit", difference === null ? "" : money(Math.max(0, -difference))],
           ["My choice and why", ""],
         ]}
         checks={["Match the exact tool model and battery platform across both listings.",
-          "Include the charger and any batteries you need. Enter zero for items you own.",
+          "Compare the included batteries, charger and accessories.",
           "If the kit adds a second tool, decide whether the next job justifies the difference."]}
-        disabled={invalid} reset={() => { setNotes(["", "", ""]); setEntries(["", "", ""]); }}>
+        disabled={invalid} reset={() => {
+          setNotes(["", "", ""]);
+          setKitEntries(["", ""]);
+          setBareEntries(["", "", ""]);
+        }}>
         <WorksheetFields labels={fields} values={notes} update={setNotes} />
       </Worksheet>
     </section>

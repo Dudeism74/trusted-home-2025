@@ -93,6 +93,15 @@
   margin-top: 34px;
 }
 
+.pdfHint {
+  flex-basis: 100%;
+  max-width: 58ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
 .printButton {
   background: var(--cobalt);
   border: 1px solid var(--ink);

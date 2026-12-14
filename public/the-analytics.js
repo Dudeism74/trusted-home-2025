@@ -94,10 +94,18 @@
     ["share", "tool_share"],
     ["copy_link", "tool_copy_link"],
   ]);
-  function measureTool(target, isClick) {
-    const tool = target.closest("[data-the-tool]")?.dataset.theTool;
+  function recordOnce(name, tool) {
+    const key = window.location.pathname + ":" + tool + ":" + name;
+    if (used.has(key)) return;
+    used.add(key);
+    record(name, { tool_id: tool });
+  }
+
+  function measureTool(target, eventType) {
+    const container = target.closest("[data-the-tool]");
+    const tool = container?.dataset.theTool;
     if (!tool || !/^[a-z0-9-]{1,64}$/.test(tool)) return;
-    if (isClick) {
+    if (eventType === "click") {
       const control = target.closest("button, [data-the-action]");
       if (!control || control.disabled) return;
       const action = control.dataset.theAction;
@@ -113,10 +121,15 @@
         return;
       }
     } else if (!target.matches("input, select, textarea")) return;
-    const key = window.location.pathname + ":" + tool;
-    if (used.has(key)) return;
-    used.add(key);
-    record("tool_use", { tool_id: tool });
+    recordOnce("tool_use", tool);
+    if (eventType === "click") return;
+    const field = target.dataset?.theField;
+    if (field === "worksheet") recordOnce("worksheet_edit", tool);
+    // A committed edit with a valid result. Examples, unit switches and
+    // worksheet fields must not count as completed calculations.
+    if (field === "calculator" && eventType === "change" && container.dataset.theResult === "ready") {
+      recordOnce("calculator_result", tool);
+    }
   }
 
   function onInteraction(event) {
@@ -126,7 +139,7 @@
       const link = event.target.closest("a[href]");
       if (link && !link.dataset.theAction) return measureAmazonAffiliateClick(link);
     }
-    measureTool(event.target, isClick);
+    measureTool(event.target, event.type);
   }
   for (const type of ["click", "input", "change"]) {
     document.addEventListener(type, onInteraction, true);

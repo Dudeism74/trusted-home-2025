@@ -8,7 +8,7 @@ import {
   CORDLESS_TOOLS_SLUG,
 } from "./lib/cordless-tools-guide";
 import {
-  HOME_MAINTENANCE_PUBLISHED_DATE,
+  HOME_MAINTENANCE_UPDATED_DATE,
   HOME_MAINTENANCE_SLUG,
 } from "./lib/home-maintenance-checklist";
 
@@ -17,8 +17,8 @@ const OVEN_IGNITER_PUBLISHED_DATE = new Date("2026-08-29T12:00:00Z");
 const CORDLESS_TOOLS_UPDATED_AT = new Date(
   CORDLESS_TOOLS_UPDATED_DATE + "T12:00:00Z",
 );
-const HOME_MAINTENANCE_PUBLISHED_AT = new Date(
-  HOME_MAINTENANCE_PUBLISHED_DATE + "T12:00:00Z",
+const HOME_MAINTENANCE_UPDATED_AT = new Date(
+  HOME_MAINTENANCE_UPDATED_DATE + "T12:00:00Z",
 );
 const DIAGNOSTIC_METHOD_PUBLISHED_AT = new Date("2026-09-18T12:00:00Z");
 const FLOOR_GUIDES_UPDATED_AT = new Date("2026-12-12T12:00:00Z");
@@ -85,7 +85,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       path: "/" + HOME_MAINTENANCE_SLUG,
       priority: 0.95,
       changeFrequency: "monthly" as const,
-      lastModified: HOME_MAINTENANCE_PUBLISHED_AT,
+      lastModified: HOME_MAINTENANCE_UPDATED_AT,
     },
     {
       path: "/diagnostic-method",
@@ -121,7 +121,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       path: "/privacy",
       priority: 0.4,
       changeFrequency: "yearly" as const,
-      lastModified: productLastModified,
+      lastModified: new Date("2026-12-14T12:00:00Z"),
     },
   ];
 

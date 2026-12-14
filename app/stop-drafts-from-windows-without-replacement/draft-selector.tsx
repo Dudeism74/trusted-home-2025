@@ -108,7 +108,7 @@ function StripEstimate({ joint, measurement, update }: {
       <div className={styles.fields}>
         <label>
           One edge
-          <input type="text" inputMode="decimal" value={length}
+          <input type="text" data-the-field="calculator" inputMode="decimal" value={length}
             onChange={(event) => update({ ...measurement, length: event.target.value })}
             aria-invalid={!validSize} aria-describedby="draft-measure-tip draft-total" />
         </label>
@@ -121,7 +121,7 @@ function StripEstimate({ joint, measurement, update }: {
         </label>
         <label>
           Equal edges
-          <input type="text" inputMode="numeric" value={count}
+          <input type="text" data-the-field="calculator" inputMode="numeric" value={count}
             onChange={(event) => update({ ...measurement, count: event.target.value })}
             aria-invalid={!validCount} aria-describedby="draft-measure-tip draft-total" />
         </label>
@@ -153,7 +153,8 @@ export function DraftSelector() {
   const example = moving && m === examples[moving];
 
   return (
-    <section className={styles.selector} id="draft-selector" data-the-tool="window-draft" aria-labelledby="draft-heading">
+    <section className={styles.selector} id="draft-selector" data-the-tool="window-draft"
+      data-the-result={calc && !calc.error && !example ? "ready" : undefined} aria-labelledby="draft-heading">
       <p className={styles.kicker}>Double-hung windows</p>
       <h2 id="draft-heading">Where do you feel the draft?</h2>
       <p className={styles.intro}>Close and lock both sliding panels, called sashes. Choose a spot on the window or in the list.</p>

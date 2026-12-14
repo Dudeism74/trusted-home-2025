@@ -64,7 +64,7 @@ export function Worksheet({
       <div className="the-sheet-actions">
         <button type="button" onClick={print} data-the-action="print" disabled={disabled}>Print or save PDF</button>
         <button type="button" onClick={share} data-the-action="share">Share worksheet</button>
-        {reset && <button type="button" onClick={() => { reset(); setFeedback(""); }}>Clear worksheet</button>}
+        {reset && <button type="button" data-the-action="reset" onClick={() => { reset(); setFeedback(""); }}>Clear worksheet</button>}
       </div>
       {disabled && <p>Correct the highlighted entries before printing.</p>}
       <div role="status" aria-live="polite" className="the-sheet-feedback">{feedback}</div>
@@ -94,7 +94,7 @@ export function WorksheetFields({ labels, values, update }: {
     <div className="the-sheet-fields">
       {labels.map((label, i) => (
         <label key={label}>{label}
-          <input type="text" value={values[i]} autoComplete="off" maxLength={48}
+          <input type="text" data-the-field="worksheet" value={values[i]} autoComplete="off" maxLength={48}
             onChange={event => update(values.map((value, n) => i === n ? event.target.value : value))} />
         </label>
       ))}

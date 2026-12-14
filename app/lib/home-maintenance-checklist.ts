@@ -1,5 +1,6 @@
 export const HOME_MAINTENANCE_SLUG = "home-maintenance-checklist";
 export const HOME_MAINTENANCE_PUBLISHED_DATE = "2026-09-01";
+export const HOME_MAINTENANCE_UPDATED_DATE = "2026-12-14";
 export const HOME_MAINTENANCE_PUBLISHED_DATE_LABEL = "September 1, 2026";
 export const HOME_MAINTENANCE_AFFILIATE_TAG = "themonthly-20";
 

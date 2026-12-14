@@ -224,7 +224,11 @@ test("sitemap exposes the curated high-value public set", async () => {
   const urls = xml.match(/<url>/g) ?? [];
 
   assert.equal(response.status, 200);
-  assert.equal(urls.length, 20);
+  assert.equal(urls.length, 24);
+  for (const path of ["guides/best-vacuum-for-long-hair", "guides/hard-floor-mops",
+    "guides/sleep-earbuds-snoring", "air-purifier-cadr-room-size-guide"]) {
+    assert.ok(xml.includes("<loc>https://www.trustedhomeessentials.com/" + path + "</loc>"));
+  }
   assert.match(
     xml,
     /<loc>https:\/\/www\.trustedhomeessentials\.com\/diagnostic-method<\/loc>/i,
@@ -379,6 +383,7 @@ test("renders the printable monthly home maintenance checklist", async () => {
   assert.equal(response.status, 200);
   assert.match(html, /Home maintenance checklist by month/i);
   assert.match(html, /Print or save as PDF/i);
+  assert.match(html, /Save as PDF[\s\S]{0,70}Destination/i);
   assert.match(html, /What maintenance should you do every month\?/i);
   assert.match(html, /January: Heating, vents, and cold-weather leaks/i);
   assert.match(html, /December: Annual records and deferred repairs/i);
@@ -421,9 +426,16 @@ test("renders the restored cordless power tool guide with visible evidence limit
   assert.match(html, /Cordless jigsaw/i);
   assert.match(html, /Cordless oscillating multi-tool/i);
   assert.match(html, /Affiliate disclosure/i);
-  assertAmazonLinks(html, "thecordless-20", ["B00IJ0ALYS"]);
+  assertAmazonLinks(html, "thecordless-20", ["B00ET5VMTU", "B00IJ0ALYS"]);
+  assert.match(html, /data-link-id=["']cordless-drill-kit["']/i);
+  assert.match(html, /data-placement-id=["']cordless-drill-kit-calculator["']/);
+  assert.match(html, /data-placement-id=["']cordless-starter-kit-calculator["']/);
+  assert.match(html, /Drill kit vs\. combo/);
+  assert.match(html, /data-the-field="calculator"/);
+  assert.match(html, /data-the-field="worksheet"/);
+  assert.match(html, /id="compare-cost"[\s\S]*id="kit-choices"[\s\S]*Cordless tool buying worksheet/i);
   assert.match(html, /data-link-id=["']cordless-starter-kit["']/i);
-  assert.match(html, /has not completed hands-on testing of this kit/i);
+  assert.match(html, /have not tested either kit hands-on/i);
   assert.match(html, /not evidence of hands-on testing of a particular model/i);
   assert.match(html, /may limit runtime in higher-demand saw use/i);
   assert.match(html, /powertoolinstitute\.com/i);
@@ -456,19 +468,19 @@ test("llms text exposes the restored cordless power tool guide", async () => {
     body,
     /https:\/\/www\.trustedhomeessentials\.com\/essential-cordless-power-tools-diyers/i,
   );
-  assert.match(body, /Cordless power tool guide reviewed: August 30, 2026/i);
+  assert.match(body, /cordless power tool guide was first reviewed August 30, 2026 and updated December 14, 2026/i);
   assert.match(
     body,
     /https:\/\/www\.trustedhomeessentials\.com\/home-maintenance-checklist/i,
   );
-  assert.match(body, /Home maintenance checklist published: September 1, 2026/i);
+  assert.match(body, /home maintenance checklist was published September 1, 2026/i);
   assert.match(
     body,
     /https:\/\/www\.trustedhomeessentials\.com\/pre-service-home-hvac-water-heater-inspection/i,
   );
   assert.match(
     body,
-    /Original home systems field inspection published: September 19, 2026/i,
+    /pre-service-home-hvac-water-heater-inspection[\s\S]{0,250}Reviewed September 19, 2026/i,
   );
 });
 

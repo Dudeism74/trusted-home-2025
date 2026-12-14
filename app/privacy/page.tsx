@@ -63,9 +63,11 @@ export default function PrivacyPage() {
           Google Signals or ad personalization signals on this site.
         </p>
         <p>
-          We also measure the first interaction with a calculator or worksheet
-          and clicks on its print, share, or copy link controls. These events
-          identify the tool and action and exclude the values you enter.
+          We count the first use of a tool, the first edit to a worksheet and
+          the first valid calculator result after an edit. We also count clicks
+          on print, share and copy controls. A click does not tell us whether
+          you saved or shared a file. These events identify the tool and action
+          without sending your measurements, prices or notes.
         </p>
         <p>
           The OpenAI Ads measurement pixel records visits that follow a ChatGPT ad

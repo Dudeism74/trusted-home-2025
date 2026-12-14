@@ -103,8 +103,7 @@ export default function EssentialCordlessPowerToolsPage() {
 
       <div className={styles.disclosure} role="note">
         <strong>Affiliate disclosure:</strong> As an Amazon Associate, I earn from
-        qualifying purchases. The category guidance comes first; the linked kit is
-        one clearly identified example, not proof that one brand fits every buyer.
+        qualifying purchases. The two Amazon links below are paid links.
       </div>
 
       <article>
@@ -163,8 +162,8 @@ export default function EssentialCordlessPowerToolsPage() {
                 <h2 id="quick-answer">What cordless tools should a first-time homeowner buy?</h2>
               <p>{cordlessToolsGuide.quickAnswer}</p>
               <p>
-                  <strong>For a shelf or a set of blinds,</strong> price a drill kit with one
-                  battery, a charger and bits for the mounting surface. Ask the lumber
+                  <strong>For a shelf or a set of blinds,</strong> start with a drill kit and
+                  bits for the mounting surface. Ask the lumber
                   supplier about a straight cut before paying for a saw.
                 </p>
                 <p>
@@ -177,7 +176,57 @@ export default function EssentialCordlessPowerToolsPage() {
             </div>
           </section>
 
-          <KitComparison />
+          <KitComparison>
+            <div className={styles.kitChoices} id="kit-choices">
+              <h3>Drill kit or two-tool combo?</h3>
+              <p>
+                Both DEWALT kits include the DCD771 drill, two batteries, a charger
+                and a bag. The combo adds a DCF885 impact driver. If you already own
+                compatible batteries and a charger, price the bare tool first.
+              </p>
+              <p className={styles.listingNote}>
+                We compared the manufacturer’s specifications and have not tested
+                either kit hands-on. Check the model and included parts before ordering.
+                As an Amazon Associate, I earn from qualifying purchases.
+              </p>
+              <div className={styles.kitGrid}>
+                {[
+                  {
+                    kit: cordlessToolsGuide.drillKit,
+                    label: "Drill kit",
+                    job: "Hanging blinds or assembling a bookcase? One drill handles the pilot holes and screws. Skip the impact driver if it would sit in the bag.",
+                    cta: "View drill kit on Amazon",
+                  },
+                  {
+                    kit: cordlessToolsGuide.starterKit,
+                    label: "Drill and impact driver",
+                    job: "Building a run of shelves with long screws? Keep a drill bit in the drill and a driver bit in the impact driver to avoid swapping bits at every hole.",
+                    cta: "View combo on Amazon",
+                  },
+                ].map(({ kit, label, job, cta }) => (
+                  <div key={kit.asin} className={styles.starterKitCard}>
+                    <p className={styles.cardLabel}>{label}</p>
+                    <h4>{kit.shortName}</h4>
+                    <p>{job}</p>
+                    <a className={styles.specs} href={kit.manufacturerUrl}>
+                      {kit.shortName} specifications
+                    </a>
+                    <AffiliateButton
+                      href={kit.amazonUrl}
+                      productName={kit.name}
+                      amazonAsin={kit.asin}
+                      affiliateTag={kit.affiliateTag}
+                      linkId={kit.linkId}
+                      placementId={kit.linkId + "-calculator"}
+                      className={styles.buyButton}
+                    >
+                      {cta}
+                    </AffiliateButton>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </KitComparison>
 
           <section className={styles.truthCard} aria-labelledby="forever-answer">
             <p className={styles.eyebrow}>About the durability promise</p>
@@ -277,41 +326,11 @@ export default function EssentialCordlessPowerToolsPage() {
                   out if your work drains one faster than the other charges.
                 </p>
 
-                <div className={styles.starterKitCard}>
-                  <div>
-                    <p className={styles.cardLabel}>A two-tool kit to compare</p>
-                    <h3>{cordlessToolsGuide.starterKit.shortName}</h3>
-                    <p>
-                      DEWALT identifies the DCK240C2 in its{" "}
-                      <a
-                        href={cordlessToolsGuide.starterKit.manufacturerUrl}
-                        target="_blank"
-                        rel="noopener"
-                      >
-                        official product listing
-                      </a>{" "}
-                      as a drill/driver and 1/4-inch impact-driver kit with two
-                      compact 1.3 Ah batteries, a charger, and a bag. It covers the
-                      first two categories in this guide, but those compact packs may
-                      limit runtime in higher-demand saw use. Trusted Home Essentials
-                      has not completed hands-on testing of this kit.
-                    </p>
-                    <p className={styles.listingNote}>
-                      Confirm the current model, seller, contents, warranty, price,
-                      and availability before ordering.
-                    </p>
-                  </div>
-                  <AffiliateButton
-                    href={cordlessToolsGuide.starterKit.amazonUrl}
-                    productName={cordlessToolsGuide.starterKit.name}
-                    amazonAsin={cordlessToolsGuide.starterKit.asin}
-                    affiliateTag={cordlessToolsGuide.starterKit.affiliateTag}
-                    linkId={cordlessToolsGuide.starterKit.linkId}
-                    className={styles.buyButton}
-                  >
-                    Check the DCK240C2 kit
-                  </AffiliateButton>
-                </div>
+                <p>
+                  The DCK240C2 combo includes two compact 1.3 Ah packs. They may
+                  limit runtime in higher-demand saw use. Check the battery
+                  requirements of the saw you plan to add.
+                </p>
               </section>
 
               {cordlessToolCategories.map((tool, index) => (
@@ -452,7 +471,7 @@ export default function EssentialCordlessPowerToolsPage() {
                     current manufacturer information, Power Tool Institute guidance,
                     and the U.S. Consumer Product Safety Commission. The buying order
                     is Jim&apos;s maintenance-based editorial judgment, not a controlled
-                    comparison test or a claim of hands-on use of the linked kit.
+                    comparison test or a claim of hands-on use of either kit.
                   </p>
                   <ol>
                     {cordlessToolsSources.map((source) => (

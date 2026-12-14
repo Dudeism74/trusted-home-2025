@@ -45,7 +45,8 @@ export function RoomCalculator() {
   const validResult = [area, volume, cfm, converted, rate].every(positive);
 
   return (
-    <section className={styles.calculator} id="room-calculator" aria-labelledby="room-title" data-the-tool="room-calculator">
+    <section className={styles.calculator} id="room-calculator" aria-labelledby="room-title" data-the-tool="room-calculator"
+      data-the-result={validFields && validResult ? "ready" : undefined}>
       <div>
         <p className={styles.kicker}>Room calculator</p>
         <h2 id="room-title">How fast can a purifier clean your room?</h2>
@@ -58,7 +59,7 @@ export function RoomCalculator() {
             <label key={key}>
               {label}
               <input
-                type="number"
+                type="number" data-the-field="calculator"
                 inputMode="decimal"
                 min="0"
                 step="any"
@@ -74,7 +75,7 @@ export function RoomCalculator() {
           <label>
             Particle CADR
             <input
-              type="number"
+              type="number" data-the-field="calculator"
               inputMode="decimal"
               min="0"
               step="any"
@@ -94,6 +95,7 @@ export function RoomCalculator() {
         </div>
         <button
           type="button"
+          data-the-action="reset"
           className={styles.reset}
           onClick={() => {
             setRoom(exampleRoom);

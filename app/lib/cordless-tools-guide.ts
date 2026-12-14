@@ -1,8 +1,8 @@
 export const CORDLESS_TOOLS_SLUG = "essential-cordless-power-tools-diyers";
 export const CORDLESS_TOOLS_PUBLISHED_DATE = "2026-08-30";
 export const CORDLESS_TOOLS_PUBLISHED_DATE_LABEL = "August 30, 2026";
-export const CORDLESS_TOOLS_UPDATED_DATE = "2026-12-12";
-export const CORDLESS_TOOLS_UPDATED_LABEL = "December 12, 2026";
+export const CORDLESS_TOOLS_UPDATED_DATE = "2026-12-14";
+export const CORDLESS_TOOLS_UPDATED_LABEL = "December 14, 2026";
 
 export type CordlessToolCategory = {
   id: string;
@@ -31,16 +31,27 @@ export const cordlessToolsGuide = {
   image: "/guides/cordless-power-tools/home-diy-cordless-power-tools.webp",
   imageAlt:
     "Illustrated homeowner workbench with a cordless drill, impact driver, circular saw, jigsaw, and oscillating multi-tool",
+  drillKit: {
+    name: "DEWALT DCD771C2 20V MAX drill/driver kit",
+    shortName: "DEWALT DCD771C2",
+    asin: "B00ET5VMTU",
+    affiliateTag: "thecordless-20",
+    linkId: "cordless-drill-kit",
+    amazonUrl:
+      "https://www.amazon.com/dp/B00ET5VMTU/ref=nosim?tag=thecordless-20",
+    manufacturerUrl:
+      "https://www.dewalt.com/en-us/product/dcd771c2/20v-max-compact-drilldriver-kit-2-batteries",
+  },
   starterKit: {
     name: "DEWALT DCK240C2 20V MAX drill/driver and impact driver kit",
-    shortName: "DEWALT DCK240C2 two-tool kit",
+    shortName: "DEWALT DCK240C2",
     asin: "B00IJ0ALYS",
     affiliateTag: "thecordless-20",
     linkId: "cordless-starter-kit",
     amazonUrl:
       "https://www.amazon.com/dp/B00IJ0ALYS/ref=nosim?tag=thecordless-20",
     manufacturerUrl:
-      "https://www.dewalt.com/en-us/product/dck240c2/20v-max-lithium-ion-drill-driverimpact-driver-combo-kit13-ah",
+      "https://www.dewalt.com/en-us/product/dck240c2/20v-max-13-ah-drill-driverimpact-driver-combo-kit",
   },
 } as const;
 
@@ -275,7 +286,11 @@ export const cordlessToolsSources = [
     url: "https://www.dewalt.com/en-us/product/dcb204-2/20v-max-4ah-battery-2-pk",
   },
   {
-    label: "DEWALT: DCK240C2 drill/driver and impact driver kit",
+    label: "DEWALT DCD771C2 drill/driver kit",
+    url: cordlessToolsGuide.drillKit.manufacturerUrl,
+  },
+  {
+    label: "DEWALT DCK240C2 drill/driver and impact driver kit",
     url: cordlessToolsGuide.starterKit.manufacturerUrl,
   },
 ];
