@@ -7,6 +7,7 @@ type AffiliateButtonProps = {
   linkId?: string;
   placementId?: string;
   children?: React.ReactNode;
+  media?: React.ReactNode;
   className?: string;
 };
 
@@ -18,6 +19,7 @@ export function AffiliateButton({
   campaignId,
   linkId,
   placementId,
+  media,
   children = "Check current Amazon listing",
   className = "",
 }: AffiliateButtonProps) {
@@ -35,6 +37,7 @@ export function AffiliateButton({
       data-link-id={linkId}
       data-placement-id={placementId}
     >
+      {media}
       {children}
     </a>
   );

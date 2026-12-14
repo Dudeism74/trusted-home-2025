@@ -235,6 +235,28 @@ test("examples are passive and valid results are counted once per tool and path"
   assert.equal(qa.calls("event").length, 0);
 });
 
+test("a product photo and its button each queue one event with the same article tag", () => {
+  const page = visit("/essential-cordless-power-tools-diyers");
+  const link = {
+    href: "https://www.amazon.com/dp/B00ET5VMTU?tag=thecordless-20&linkCode=ogi",
+    textContent: "View drill kit on Amazon",
+    dataset: { amazonAsin: "B00ET5VMTU", affiliateTag: "thecordless-20",
+      linkId: "cordless-drill-kit", placementId: "cordless-drill-kit-calculator" },
+  };
+  page.fire("click", { link, dataset: { amazonPhoto: "true" } });
+  page.fire("click", { link, dataset: {} });
+  const events = page.calls("event");
+  assert.deepEqual(events.map(e => e[2].placement_id), [
+    "cordless-drill-kit-calculator-photo", "cordless-drill-kit-calculator",
+  ]);
+  for (const [, name, details] of events) {
+    assert.equal(name, "amazon_affiliate_click");
+    assert.equal(details.link_id, "cordless-drill-kit");
+    assert.equal(details.affiliate_tag, "thecordless-20");
+    assert.equal(details.link_url, link.href);
+  }
+});
+
 test("the checklist retains its historical print event alongside tool_print", () => {
   const page = visit("/home-maintenance-checklist");
   page.fire("click", {

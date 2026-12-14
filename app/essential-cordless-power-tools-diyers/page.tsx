@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { pageMetadata } from "../lib/page-metadata";
-import { AffiliateButton } from "../components/affiliate-button";
+import { GuideOffer } from "../components/guide-offer";
 import { CommentSection } from "../components/comment-section";
 import { JsonLd } from "../components/json-ld";
 import { NewsletterForm } from "../components/newsletter-form";
@@ -106,7 +106,7 @@ export default function EssentialCordlessPowerToolsPage() {
         qualifying purchases. The two Amazon links below are paid links.
       </div>
 
-      <article>
+      <article data-product-comparison="">
         <div className={styles.shell}>
           <nav className={styles.breadcrumbs} aria-label="Breadcrumb">
             <Link href="/">Home</Link>
@@ -211,7 +211,8 @@ export default function EssentialCordlessPowerToolsPage() {
                     <a className={styles.specs} href={kit.manufacturerUrl}>
                       {kit.shortName} specifications
                     </a>
-                    <AffiliateButton
+                    <GuideOffer
+                      guide="cordless"
                       href={kit.amazonUrl}
                       productName={kit.name}
                       amazonAsin={kit.asin}
@@ -221,7 +222,7 @@ export default function EssentialCordlessPowerToolsPage() {
                       className={styles.buyButton}
                     >
                       {cta}
-                    </AffiliateButton>
+                    </GuideOffer>
                   </div>
                 ))}
               </div>

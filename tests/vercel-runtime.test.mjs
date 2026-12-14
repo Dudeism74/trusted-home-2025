@@ -42,6 +42,26 @@ test("Vercel rejects a spoofed Sites identity header for moderation", async () =
   assert.deepEqual(await response.json(), { error: "Not authorized." });
 });
 
+test("guide offers retain tagged fallback links without API credentials", async () => {
+  for (const [path, guide, tag, expected] of [
+    ["/essential-cordless-power-tools-diyers", "cordless", "thecordless-20", ["B00ET5VMTU", "B00IJ0ALYS"]],
+    ["/guides/best-vacuum-for-long-hair", "vacuums", "thelonghair-20", ["B089TQGC8T", "B09FJF627G", "B075PL2GDD"]],
+  ]) {
+    const html = await (await request(path)).text();
+    assert.match(html, /data-product-comparison/);
+    const links = [...html.matchAll(/<a\b[^>]*href="https:\/\/www\.amazon\.com\/dp\/([A-Z0-9]{10})\/ref=nosim\?tag=([^"]+)"[^>]*>/g)];
+    assert.deepEqual(links.map(l => l[1]), expected);
+    assert.ok(links.every(l => l[2] === tag && l[0].includes("sponsored nofollow noopener")));
+    const api = await request("/api/guide-products/" + guide);
+    assert.equal(api.status, 200);
+    assert.match(api.headers.get("cache-control"), /no-store/);
+    assert.deepEqual(await api.json(), {});
+  }
+  for (const key of ["unknown", "cordless?asin=other", "vacuums?tag=other"]) {
+    assert.equal((await request("/api/guide-products/" + key)).status, 404);
+  }
+});
+
 test("contact is indexable and included once in the sitemap", async () => {
   const response = await request("/contact");
   assert.equal(response.status, 200);

@@ -1,3 +1,6 @@
+import { guideProducts } from "./guide-products";
+
+const { tag, models } = guideProducts.cordless;
 export const CORDLESS_TOOLS_SLUG = "essential-cordless-power-tools-diyers";
 export const CORDLESS_TOOLS_PUBLISHED_DATE = "2026-08-30";
 export const CORDLESS_TOOLS_PUBLISHED_DATE_LABEL = "August 30, 2026";
@@ -34,22 +37,22 @@ export const cordlessToolsGuide = {
   drillKit: {
     name: "DEWALT DCD771C2 20V MAX drill/driver kit",
     shortName: "DEWALT DCD771C2",
-    asin: "B00ET5VMTU",
-    affiliateTag: "thecordless-20",
+    asin: models.drill,
+    affiliateTag: tag,
     linkId: "cordless-drill-kit",
     amazonUrl:
-      "https://www.amazon.com/dp/B00ET5VMTU/ref=nosim?tag=thecordless-20",
+      "https://www.amazon.com/dp/" + models.drill + "/ref=nosim?tag=" + tag,
     manufacturerUrl:
       "https://www.dewalt.com/en-us/product/dcd771c2/20v-max-compact-drilldriver-kit-2-batteries",
   },
   starterKit: {
     name: "DEWALT DCK240C2 20V MAX drill/driver and impact driver kit",
     shortName: "DEWALT DCK240C2",
-    asin: "B00IJ0ALYS",
-    affiliateTag: "thecordless-20",
+    asin: models.combo,
+    affiliateTag: tag,
     linkId: "cordless-starter-kit",
     amazonUrl:
-      "https://www.amazon.com/dp/B00IJ0ALYS/ref=nosim?tag=thecordless-20",
+      "https://www.amazon.com/dp/" + models.combo + "/ref=nosim?tag=" + tag,
     manufacturerUrl:
       "https://www.dewalt.com/en-us/product/dck240c2/20v-max-13-ah-drill-driverimpact-driver-combo-kit",
   },

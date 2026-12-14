@@ -1,0 +1,33 @@
+.withPhoto:global(.button) {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0 0 16px;
+  gap: 16px;
+  width: 100%;
+  overflow: hidden;
+  text-wrap: balance;
+}
+
+.frame {
+  height: clamp(172px, 19vw, 244px);
+  padding: 16px;
+  background: white;
+}
+
+.frame[hidden] {
+  display: none;
+}
+
+.frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@media print {
+  .frame {
+    display: none;
+  }
+}

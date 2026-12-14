@@ -1,6 +1,7 @@
 import { pageMetadata } from "../../lib/page-metadata";
 import Link from "next/link";
-import { AffiliateButton } from "../../components/affiliate-button";
+import { GuideOffer } from "../../components/guide-offer";
+import { guideProducts } from "../../lib/guide-products";
 import { JsonLd } from "../../components/json-ld";
 import { SiteFooter } from "../../components/site-footer";
 import { SiteHeader } from "../../components/site-header";
@@ -8,7 +9,7 @@ import { SITE_NAME, SITE_URL } from "../../lib/products";
 import { VacuumPicker } from "./vacuum-picker";
 import styles from "./guide.module.css";
 
-const tag = "thelonghair-20";
+const { tag, models } = guideProducts.vacuums;
 const path = "/guides/best-vacuum-for-long-hair";
 const title = "What’s the best vacuum for long human hair?";
 const description =
@@ -24,7 +25,7 @@ export const metadata = pageMetadata({
 const vacuums = [
   {
     id: "vertex",
-    asin: "B089TQGC8T",
+    asin: models.vertex,
     name: "Shark Vertex UltraLight HZ2002",
     label: "Best overall for mixed floors",
     format: "Corded stick · Bagless",
@@ -37,7 +38,7 @@ const vacuums = [
   },
   {
     id: "intuition",
-    asin: "B09FJF627G",
+    asin: models.intuition,
     name: "Kenmore Intuition BU4050",
     label: "Best for carpet",
     format: "Corded upright · Disposable bags",
@@ -50,7 +51,7 @@ const vacuums = [
   },
   {
     id: "zing",
-    asin: "B075PL2GDD",
+    asin: models.zing,
     name: "BISSELL Zing Bagless 2156A",
     label: "Under $200 for hard floors",
     format: "Corded canister · Bagless",
@@ -128,7 +129,8 @@ export default function LongHairVacuums() {
                 {item.sources.map(([text, url]) => <a href={url} key={url}>{text}</a>)}
               </div>
             </div>
-            <AffiliateButton
+            <GuideOffer
+              guide="vacuums"
               href={"https://www.amazon.com/dp/" + item.asin + "/ref=nosim?tag=" + tag}
               productName={item.name}
               amazonAsin={item.asin}
@@ -136,7 +138,7 @@ export default function LongHairVacuums() {
               linkId={"longhair-" + item.id}
             >
               View on Amazon (paid link)
-            </AffiliateButton>
+            </GuideOffer>
           </section>
         ))}
 

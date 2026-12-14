@@ -48,7 +48,7 @@
     return matches.length > 1 ? base + "-" + (matches.indexOf(link) + 1) : base;
   }
 
-  function measureAmazonAffiliateClick(link) {
+  function measureAmazonAffiliateClick(link, photo) {
 
     let url;
     try {
@@ -69,7 +69,7 @@
       link_url: url.href,
       link_domain: host,
       link_text: link.textContent?.trim().slice(0, 120) || "Amazon link",
-      placement_id: placementId(link),
+      placement_id: placementId(link) + (photo ? "-photo" : ""),
     };
     // Use explicit labels only. A short URL cannot establish an ASIN or a tag.
     const fields = {
@@ -137,7 +137,9 @@
     const isClick = event.type === "click";
     if (isClick) {
       const link = event.target.closest("a[href]");
-      if (link && !link.dataset.theAction) return measureAmazonAffiliateClick(link);
+      if (link && !link.dataset.theAction) {
+        return measureAmazonAffiliateClick(link, event.target.dataset?.amazonPhoto === "true");
+      }
     }
     measureTool(event.target, event.type);
   }

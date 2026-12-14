@@ -1,0 +1,130 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { createCatalog, selectOffers } from "../app/lib/creators-catalog.ts";
+import { guideProducts } from "../app/lib/guide-products.ts";
+
+const { cordless, vacuums } = guideProducts;
+const tokenPath = "https://api.amazon.com/auth/o2/token";
+process.env.AMAZON_CREATORS_CREDENTIAL_ID = "unit-test-client";
+process.env.AMAZON_CREATORS_CREDENTIAL_SECRET = "unit-test-secret";
+
+function item(asin, tag) {
+  return {
+    asin,
+    detailPageURL: "https://www.amazon.com/dp/" + asin + "?tag=" + tag + "&linkCode=ogi&th=1",
+    images: { primary: { large: { url: "https://m.media-amazon.com/images/I/" + asin + ".jpg" } } },
+  };
+}
+
+function fixture(overrides = {}) {
+  const calls = [], delays = [], warnings = [];
+  let time = 0;
+  const request = async (url, init) => {
+    const body = JSON.parse(init.body);
+    calls.push({ url, time, body });
+    assert.equal(init.cache, "no-store");
+    assert.equal(init.redirect, "error");
+    if (url === tokenPath) {
+      assert.equal(body.scope, "creatorsapi::default");
+      assert.equal(body.grant_type, "client_credentials");
+      return Response.json({ access_token: "unit-test-token", expires_in: 3600 });
+    }
+    assert.equal(url, "https://creatorsapi.amazon/catalog/v1/getItems");
+    assert.equal(init.headers.Authorization, "Bearer unit-test-token");
+    assert.equal(init.headers["x-marketplace"], "www.amazon.com");
+    assert.deepEqual(body.resources, ["images.primary.large"]);
+    if (overrides.respond) return overrides.respond(body);
+    return Response.json({ itemsResult: {
+      items: body.itemIds.map(id => item(id, body.partnerTag)).reverse(),
+    } });
+  };
+  const get = createCatalog({
+    request, clock: () => time, pause: async ms => { delays.push(ms); time += ms; },
+    warn: (...args) => warnings.push(args),
+  });
+  return { get, calls, delays, warnings, advance: ms => { time += ms; } };
+}
+
+test("both article batches share a token, preserve partner URLs and return only photo links", async () => {
+  const { get, calls, delays } = fixture();
+  const [a, b, c] = await Promise.all([get(cordless), get(vacuums), get(cordless)]);
+  assert.equal(calls.length, 3);
+  assert.equal(calls[1].body.partnerTag, "thecordless-20");
+  assert.deepEqual(calls[1].body.itemIds, ["B00ET5VMTU", "B00IJ0ALYS"]);
+  assert.equal(calls[2].body.partnerTag, "thelonghair-20");
+  assert.deepEqual(calls[2].body.itemIds, ["B089TQGC8T", "B09FJF627G", "B075PL2GDD"]);
+  assert.ok(delays[0] >= 1000);
+  assert.equal(Object.keys(a.offers).length, 2);
+  assert.equal(Object.keys(b.offers).length, 3);
+  assert.equal(a.offers.B00ET5VMTU.href, item("B00ET5VMTU", cordless.tag).detailPageURL);
+  assert.deepEqual(a, c);
+  assert.doesNotMatch(JSON.stringify([a, b]), /unit-test|access_token|price|amount/);
+});
+
+test("mismatched ASIN, tag, protocol or host cannot replace a reviewed item", () => {
+  const valid = item(cordless.models.drill, cordless.tag);
+  const wrong = item(cordless.models.combo, cordless.tag);
+  for (const record of [
+    null, {}, { ...wrong, images: null }, item(vacuums.models.zing, cordless.tag),
+    item(wrong.asin, vacuums.tag), { ...wrong, detailPageURL: valid.detailPageURL },
+    { ...wrong, detailPageURL: wrong.detailPageURL + "&tag=other" },
+    { ...wrong, detailPageURL: wrong.detailPageURL.replace("https:", "http:") },
+    { ...wrong, detailPageURL: wrong.detailPageURL.replace("amazon.com", "amazon.com.invalid") },
+    { ...wrong, images: { primary: { large: { url: "https://other.invalid/images/I/x" } } } },
+  ]) {
+    assert.deepEqual(Object.keys(selectOffers(cordless, [record, valid])), [valid.asin]);
+  }
+});
+
+test("cached responses expire and a failed refresh never serves stale content", async () => {
+  const overrides = {};
+  const { get, calls, advance } = fixture(overrides);
+  const first = await get(cordless);
+  assert.ok(first.expires <= 24 * 3600_000);
+  advance(first.expires - 1);
+  assert.deepEqual(await get(cordless), first);
+  assert.equal(calls.length, 2);
+  advance(2);
+  overrides.respond = () => new Response(null, { status: 503 });
+  assert.deepEqual((await get(cordless)).offers, {});
+  assert.equal(calls.filter(c => c.url === tokenPath).length, 2);
+});
+
+test("throttling cools down both guides and doubles the delay on repeated 429s", async () => {
+  const { get, calls, advance } = fixture({ respond: () => new Response(null, { status: 429 }) });
+  assert.deepEqual((await get(cordless)).offers, {});
+  assert.deepEqual((await get(vacuums)).offers, {});
+  assert.equal(calls.length, 2);
+  advance(60_001);
+  await get(vacuums);
+  advance(60_001);
+  await get(cordless);
+  assert.equal(calls.length, 3);
+  advance(60_001);
+  await get(cordless);
+  assert.equal(calls.length, 4);
+});
+
+test("a partial batch still displays the matching model", async () => {
+  const { get } = fixture({ respond: () => Response.json({ itemsResult: {
+    items: [item(vacuums.models.zing, vacuums.tag)],
+  } }) });
+  const entry = await get(vacuums);
+  assert.deepEqual(Object.keys(entry.offers), [vacuums.models.zing]);
+  assert.ok(entry.expires <= 600_000);
+});
+
+test("offline, non-JSON, denied and unconfigured requests safely fall back", async () => {
+  for (const respond of [
+    () => { throw Error("sensitive details"); },
+    () => new Response("not JSON"), () => new Response(null, { status: 403 }),
+  ]) {
+    const { get, warnings } = fixture({ respond });
+    assert.deepEqual((await get(vacuums)).offers, {});
+    assert.doesNotMatch(JSON.stringify(warnings), /sensitive details|unit-test/);
+  }
+  const { get, calls } = fixture();
+  delete process.env.AMAZON_CREATORS_CREDENTIAL_SECRET;
+  assert.deepEqual((await get(cordless)).offers, {});
+  assert.equal(calls.length, 0);
+});
