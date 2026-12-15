@@ -14,6 +14,7 @@ export type DiagnosticStep = {
 };
 
 export type AffiliateRecommendation = {
+  guide?: import("./guide-products").Guide;
   beforeLink: string;
   label: string;
   href: string;

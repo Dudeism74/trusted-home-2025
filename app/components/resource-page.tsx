@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { GuideOffer } from "./guide-offer";
 import { JsonLd } from "./json-ld";
 import { NewsletterForm } from "./newsletter-form";
 import { SiteFooter } from "./site-footer";
@@ -24,12 +25,38 @@ function ContextualRecommendation({
 }: {
   recommendation: AffiliateRecommendation;
 }) {
+  const { guide, productName, amazonAsin, affiliateTag, linkId, placementId } = recommendation;
+  const disclosure = (
+    <p>
+      <strong>Affiliate link:</strong> As an Amazon Associate I earn from
+      qualifying purchases.
+    </p>
+  );
+  if (guide && productName && amazonAsin && affiliateTag) {
+    return (
+      <div data-product-comparison>
+        {disclosure}
+        {recommendation.beforeLink && <p>{recommendation.beforeLink}</p>}
+        <div style={{ maxWidth: "26rem" }}>
+          <GuideOffer
+            guide={guide}
+            href={recommendation.href}
+            productName={productName}
+            amazonAsin={amazonAsin}
+            affiliateTag={affiliateTag}
+            linkId={linkId}
+            placementId={placementId ?? linkId}
+          >
+            {recommendation.label}
+          </GuideOffer>
+        </div>
+        {recommendation.afterLink && <p>{recommendation.afterLink}</p>}
+      </div>
+    );
+  }
   return (
     <>
-      <p>
-        <strong>Affiliate link:</strong> As an Amazon Associate I earn from
-        qualifying purchases.
-      </p>
+      {disclosure}
       <p>
         {recommendation.beforeLink}{" "}
         <a

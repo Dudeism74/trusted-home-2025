@@ -1,20 +1,21 @@
+import { guideProducts } from "../../lib/guide-products";
 import { pageMetadata } from "../../lib/page-metadata";
 import { ResourcePage } from "../../components/resource-page";
 import type { AffiliateRecommendation, TroubleshootingResource } from "../../lib/resources";
 
 const route = "/guides/sleep-earbuds-snoring";
 
-// SiteStripe short link generated with the dedicated guide tracking ID.
-const specialLink = "https://link.amazon/B0eCDlzVn";
+const { models, tag } = guideProducts.earbuds;
 
 const specialRecommendation: AffiliateRecommendation = {
   productName: "Soundcore Sleep A30 Special",
-  amazonAsin: "B0FYFRW3BX",
-  affiliateTag: "thesleepguide0b-20",
+  guide: "earbuds",
+  amazonAsin: models.sleepA30Special,
+  affiliateTag: tag,
   linkId: "sleep-a30-special",
   beforeLink: "",
-  label: "Check the Soundcore Sleep A30 Special on Amazon",
-  href: specialLink,
+  label: "Check it out on Amazon (paid link)",
+  href: `https://www.amazon.com/dp/${models.sleepA30Special}/ref=nosim?tag=${tag}`,
   afterLink: "",
 };
 

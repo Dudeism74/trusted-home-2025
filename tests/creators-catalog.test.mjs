@@ -22,6 +22,18 @@ test("checklist offers agree with every editorial model, fallback URL and tracki
   }
 });
 
+test("earbuds fetch only the selected Sleep A30 Special and reject substitutions", async () => {
+  const { earbuds } = guideProducts;
+  const { get, calls } = fixture();
+  const { offers } = await get(earbuds);
+  assert.equal(calls[1].body.partnerTag, "thesleepguide0b-20");
+  assert.deepEqual(calls[1].body.itemIds, ["B0FYFRW3BX"]);
+  assert.equal(offers.B0FYFRW3BX.href, item("B0FYFRW3BX", earbuds.tag).detailPageURL);
+  assert.deepEqual(selectOffers(earbuds, [
+    item("B0FYFRW3BX", "themonthly-20"), item("B0FYFV2HLM", earbuds.tag),
+  ]), {});
+});
+
 const { cordless, vacuums } = guideProducts;
 const tokenPath = "https://api.amazon.com/auth/o2/token";
 process.env.AMAZON_CREATORS_CREDENTIAL_ID = "unit-test-client";

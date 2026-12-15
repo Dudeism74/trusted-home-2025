@@ -1,14 +1,18 @@
 import { createCatalog } from "../../../lib/creators-catalog";
-import { guideProducts } from "../../../lib/guide-products";
+import { guideProducts, type Guide } from "../../../lib/guide-products";
 
 export const dynamic = "force-dynamic";
 const getOffers = createCatalog();
 const headers = { "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex" };
 
+function isGuide(value: string): value is Guide {
+  return Object.prototype.hasOwnProperty.call(guideProducts, value);
+}
+
 export async function GET(request: Request, context: { params: Promise<{ guide: string }> }) {
   const { guide } = await context.params;
   // No user-supplied ASINs, tags or query variants.
-  if ((guide !== "cordless" && guide !== "vacuums" && guide !== "checklist") || new URL(request.url).search) {
+  if (!isGuide(guide) || new URL(request.url).search) {
     return Response.json({}, { status: 404, headers });
   }
   const { offers, expires } = await getOffers(guideProducts[guide]);

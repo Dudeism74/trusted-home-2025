@@ -1,5 +1,9 @@
 // The editors choose exact models. Never let a request or search result pick a substitute.
 export const guideProducts = {
+  earbuds: {
+    tag: "thesleepguide0b-20",
+    models: { sleepA30Special: "B0FYFRW3BX" },
+  },
   checklist: {
     tag: "themonthly-20",
     models: { humidity: "B01H1R0K68", temperature: "B000095RC8", alarm: "B000JOK11K", dryer: "B06XTP3XD2" },

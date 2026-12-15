@@ -113,10 +113,31 @@ for (const path of [cameraPath, "/workbench-tools"]) {
   });
 }
 
+test("the earbud link and photo keep the same guide attribution after hydration", () => {
+  const path = "/guides/sleep-earbuds-snoring";
+  const page = visit(path);
+  const id = "sleep-a30-special";
+  const dataset = { linkId: id, placementId: id, amazonAsin: "B0FYFRW3BX", affiliateTag: "thesleepguide0b-20" };
+  const href = "https://www.amazon.com/dp/B0FYFRW3BX";
+  page.click(href + "/ref=nosim?tag=" + dataset.affiliateTag, dataset);
+  const link = { dataset, href: href + "?tag=" + dataset.affiliateTag + "&linkCode=ogi" };
+  page.fire("click", { link, dataset: { amazonPhoto: "true" } });
+  page.fire("click", { link, dataset: {} });
+  const events = page.calls("event");
+  assert.deepEqual(events.map(e => e[2].placement_id), [id, id + "-photo", id]);
+  for (const [, name, details] of events) {
+    assert.equal(name, "amazon_affiliate_click");
+    assert.equal(details.link_id, id);
+    assert.equal(details.amazon_asin, dataset.amazonAsin);
+    assert.equal(details.affiliate_tag, dataset.affiliateTag);
+    assert.equal(details.page_path, path);
+  }
+});
+
 test("client navigation uses the current page and supports short links and existing labels", () => {
   const page = visit("/");
   page.window.location = new URL("https://example.test/guides/sleep-earbuds-snoring");
-  const shortLink = read("app/guides/sleep-earbuds-snoring/page.tsx").match(/specialLink = "(https:\/\/link\.amazon\/[^"]+)"/)[1];
+  const shortLink = "https://link.amazon/test";
   page.click(shortLink);
   assert.equal(page.calls("event")[0][2].page_path, "/guides/sleep-earbuds-snoring");
   for (const domain of ["amzn.to", "amazon.com", "www.amazon.com"]) {
