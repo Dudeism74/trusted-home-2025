@@ -4,10 +4,12 @@ const marketplace = "www.amazon.com";
 const photoHosts = new Set(["m.media-amazon.com", "images-na.ssl-images-amazon.com", "images.amazon.com"]);
 const hour = 3600_000;
 
+type Picture = { large?: { url?: string }; medium?: { url?: string }; small?: { url?: string } };
+
 type Item = {
   asin?: string;
   detailPageURL?: string;
-  images?: { primary?: { large?: { url?: string }; medium?: { url?: string } } };
+  images?: { primary?: Picture; variants?: Picture[] };
 };
 
 // Keep the complete partner URL returned by Amazon. Drop partial and mismatched records.
@@ -17,7 +19,8 @@ export function selectOffers(selection: Selection, items: Item[]): Offers {
   for (const item of items) {
     const asin = item?.asin;
     const primary = item?.images?.primary;
-    const image = primary?.large?.url || primary?.medium?.url;
+    const image = primary?.large?.url || primary?.medium?.url ||
+      primary?.small?.url || item?.images?.variants?.[0]?.large?.url;
     const href = item?.detailPageURL;
     if (!asin || !expected.has(asin) || typeof image !== "string" || typeof href !== "string") continue;
     try {
@@ -27,7 +30,7 @@ export function selectOffers(selection: Selection, items: Item[]): Offers {
       if (!photoHosts.has(photo.hostname) || !photo.pathname.startsWith("/images/I/")) continue;
       if (link.hostname !== marketplace && link.hostname !== "amazon.com") continue;
       if (link.searchParams.getAll("tag").length !== 1 || link.searchParams.get("tag") !== selection.tag) continue;
-      if (!new RegExp("^/(?:dp|gp/product)/" + asin + "(?:/|$)").test(link.pathname)) continue;
+      if (!new RegExp("^/(?:[A-Za-z0-9_-]+/)?(?:dp|gp/product)/" + asin + "(?:/|$)").test(link.pathname)) continue;
       offers[asin] = { image, href };
     } catch {
       // A bad record cannot take away another product's link.
@@ -110,7 +113,7 @@ export function createCatalog({
       stage = "getItems";
       const token = access.token;
       const requested = Object.values(selection.models) as string[];
-      async function getItems(itemIds: string[]) {
+      async function getItems(itemIds: string[], additionalImages = false) {
         const wait = nextCall - clock();
         if (wait > 0) await pause(wait);
         nextCall = clock() + 1100;
@@ -119,7 +122,9 @@ export function createCatalog({
           itemIdType: "ASIN",
           marketplace,
           partnerTag: selection.tag,
-          resources: ["images.primary.large", "images.primary.medium"],
+          resources: additionalImages
+            ? ["images.primary.large", "images.primary.medium", "images.primary.small", "images.variants.large"]
+            : ["images.primary.large", "images.primary.medium"],
         }, token);
       }
       const response = await getItems(requested);
@@ -134,11 +139,25 @@ export function createCatalog({
       const missing = requested.filter(asin => !offers[asin]);
       if (missing.length && clock() - started < 5000) {
         try {
-          const extra = await getItems(missing);
+          const extra = await getItems(missing, true);
           if (extra.ok) {
-            const records = (await extra.json())?.itemsResult?.items;
+            const result = await extra.json();
+            const records = result?.itemsResult?.items;
             const found = selectOffers(selection, Array.isArray(records) ? records : []);
-            for (const asin of missing) if (found[asin]) offers[asin] = found[asin];
+            for (const asin of missing) {
+              if (found[asin]) {
+                offers[asin] = found[asin];
+                continue;
+              }
+              // Only log approved IDs and a short reason. Never log raw API data or tokens.
+              const record = Array.isArray(records) && records.find(r => r?.asin === asin);
+              const code = result?.errors?.[0]?.code;
+              const reason = !record
+                ? (["ItemNotFound", "ItemNotAccessible", "InvalidParameterValue"].includes(code) ? code : "missing")
+                : !record.images?.primary && !record.images?.variants?.length ? "no-photo"
+                : !record.detailPageURL ? "no-url" : "invalid-offer";
+              warn("catalog-" + asin + "-" + reason, extra.status);
+            }
           } else {
             unavailable("partial-batch", extra.status);
           }
@@ -147,7 +166,7 @@ export function createCatalog({
         }
       }
       const complete = requested.every(asin => offers[asin]);
-      if (!complete) warn("incomplete-catalog", 200);
+      if (!complete && clock() - started >= 5000) warn("incomplete-catalog", 200);
       return { offers, expires: started + (complete ? 6 * hour : 10 * 60_000) };
     } catch {
       return unavailable(stage, 0);

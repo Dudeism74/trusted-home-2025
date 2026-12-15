@@ -63,7 +63,7 @@ function fixture(overrides = {}) {
     assert.equal(url, "https://creatorsapi.amazon/catalog/v1/getItems");
     assert.equal(init.headers.Authorization, "Bearer unit-test-token");
     assert.equal(init.headers["x-marketplace"], "www.amazon.com");
-    assert.deepEqual(body.resources, ["images.primary.large", "images.primary.medium"]);
+    assert.deepEqual(body.resources.slice(0, 2), ["images.primary.large", "images.primary.medium"]);
     if (overrides.respond) return overrides.respond(body);
     return Response.json({ itemsResult: {
       items: body.itemIds.map(id => item(id, body.partnerTag)).reverse(),
@@ -161,9 +161,22 @@ test("one missing workbench photo is recovered without replacing eight valid lin
   assert.equal(Object.keys(result.offers).length, 9);
   assert.equal(calls.length, 3);
   assert.deepEqual(calls[2].body.itemIds, [tape]);
+  assert.deepEqual(calls[2].body.resources.slice(2), ["images.primary.small", "images.variants.large"]);
   assert.equal(calls[2].body.partnerTag, workbench.tag);
   assert.ok(delays[0] >= 1000);
   assert.equal(result.offers[tape].href, item(tape, workbench.tag).detailPageURL);
+});
+
+test("a named Amazon product path still has to match the exact item and tag", () => {
+  const { workbench } = guideProducts;
+  const tape = item(workbench.models.tape, workbench.tag);
+  tape.detailPageURL = tape.detailPageURL.replace("/dp/", "/Stanley-PowerLock-25/dp/");
+  tape.images = { variants: [tape.images.primary] };
+  assert.equal(selectOffers(workbench, [tape])[tape.asin].href, tape.detailPageURL);
+  for (const path of ["/dp/OTHERASIN1/", "/bad/redirect/", "/gp/slredirect/"]) {
+    const bad = { ...tape, detailPageURL: tape.detailPageURL.replace("/Stanley-PowerLock-25/", path) };
+    assert.deepEqual(selectOffers(workbench, [bad]), {});
+  }
 });
 
 test("a limited partial request keeps good items and respects the cooldown", async () => {

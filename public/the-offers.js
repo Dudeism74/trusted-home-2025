@@ -11,7 +11,7 @@
     const photo = new URL(offer.image);
     if (![url, photo].every(u => u.protocol === "https:" && !u.port && !u.username && !u.password)) return;
     if (!["www.amazon.com", "amazon.com"].includes(url.hostname) ||
-        !new RegExp("^/(?:dp|gp/product)/" + asin + "(?:/|$)").test(url.pathname) ||
+        !new RegExp("^/(?:[A-Za-z0-9_-]+/)?(?:dp|gp/product)/" + asin + "(?:/|$)").test(url.pathname) ||
         url.searchParams.getAll("tag").length !== 1 || url.searchParams.get("tag") !== tag) return;
     if (!["m.media-amazon.com", "images-na.ssl-images-amazon.com", "images.amazon.com"].includes(photo.hostname) ||
         !photo.pathname.startsWith("/images/I/")) return;
