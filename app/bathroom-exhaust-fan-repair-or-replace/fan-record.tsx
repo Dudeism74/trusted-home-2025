@@ -22,7 +22,8 @@ export function FanRecord() {
           <p className={styles.kicker}>Motor kit fit check</p>
           <h2 id="fit-title">Will the new motor fit?</h2>
           <p>Copy the full model from your records or a label photo. Measure the metal housing. The decorative grille can be wider than the box behind it.</p>
-          <p>For example, the <a href="https://broan-nutone.com/en-us/accessory/s97015162">Broan-NuTone S97015162</a> calls for an 8 × 8¼ × 5¾ inch housing. Check the model list and finish too. Size alone cannot confirm a match.</p>
+          <p>For example, the <a href="https://broan-nutone.com/en-us/accessory/s97015162">Broan-NuTone S97015162</a> fits listed models such as 678-G and 679-E with an 8 × 8¼ × 5¾ inch unpainted silver housing.</p>
+          <p><strong>Black-painted housing?</strong> Broan rules out this kit even if all three measurements match. Check the full suffix on the label before ordering.</p>
           <p>Use existing documentation when possible. Have a professional check dimensions if access or electrical isolation is uncertain.</p>
         </div>
         <figure>

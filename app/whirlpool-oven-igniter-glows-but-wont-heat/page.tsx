@@ -27,6 +27,7 @@ export const metadata = pageMetadata({
   title: ovenIgniterResource.metaTitle,
   description: ovenIgniterResource.metaDescription,
   published: PUBLISHED_DATE,
+  modified: ovenIgniterResource.reviewedDate,
 });
 
 type FigureProps = {
@@ -107,7 +108,7 @@ export default function WhirlpoolOvenIgniterRepairPage() {
       `${SITE_URL}${IMAGE_ROOT}/connector-mismatch.webp`,
     ],
     datePublished: PUBLISHED_DATE,
-    dateModified: PUBLISHED_DATE,
+    dateModified: ovenIgniterResource.reviewedDate,
     mainEntityOfPage: ARTICLE_URL,
     articleSection: "Appliance repair",
     isAccessibleForFree: true,
@@ -177,9 +178,9 @@ export default function WhirlpoolOvenIgniterRepairPage() {
               <p className={styles.eyebrow}>Hands-on appliance repair</p>
               <h1>Whirlpool Oven Igniter Glows but Won&apos;t Heat</h1>
               <p className={styles.dek}>
-                Our WFG505M0MS0 stalled near 155°F even though the igniter glowed.
-                Replacing it with OEM part W11590294 restored prompt ignition,
-                normal burner cycling, and reliable 350°F operation.
+                My Whirlpool WFG505M0MS0 stalled near 155°F. I could see the igniter
+                glowing, but the bake burner sometimes lit late. Here’s what changed
+                after I replaced the igniter and how I <a href="#test">checked the result</a>.
               </p>
               <div className={styles.meta}>
                 <span>By Jim</span>
@@ -195,7 +196,7 @@ export default function WhirlpoolOvenIgniterRepairPage() {
               alt="Blue flame burning evenly along the Whirlpool oven bake burner after installing a new igniter"
               width={360}
               height={480}
-              caption="The new igniter opened the existing safety valve promptly. The fully assembled oven then reached 350°F, held temperature, and cycled normally."
+              caption="My WFG505M0MS0 after the W11590294 igniter went in. The burner lit promptly. Once reassembled, the oven reached 350°F and cycled normally."
             />
           </header>
         </div>
@@ -210,13 +211,13 @@ export default function WhirlpoolOvenIgniterRepairPage() {
           <section className={styles.quickAnswer} aria-labelledby="quick-answer">
             <p className={styles.quickLabel}>The quick answer</p>
             <div>
-              <h2 id="quick-answer">A glowing igniter can still be the failed part.</h2>
+              <h2 id="quick-answer">Why won’t a Whirlpool oven heat if the igniter glows?</h2>
               <p>
                 On my Whirlpool WFG505M0MS0, the igniter glowed orange, but the burner
                 did not light reliably and the oven stalled near 155°F. An igniter can
                 glow without drawing enough current to open the gas safety valve.
                 Replacing it with OEM part W11590294 restored normal ignition on
-                this range.
+                this range. The glow alone cannot tell you which part failed on yours.
               </p>
               <p>
                 Before buying, <a href="#part">check the full model number and the OEM parts listing</a>.

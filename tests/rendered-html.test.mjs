@@ -255,7 +255,7 @@ test("sitemap exposes the curated high-value public set", async () => {
   );
   assert.match(
     xml,
-    /<loc>https:\/\/www\.trustedhomeessentials\.com\/stop-drafts-from-windows-without-replacement<\/loc>\s*<lastmod>2026-12-12T12:00:00\.000Z<\/lastmod>/i,
+    /<loc>https:\/\/www\.trustedhomeessentials\.com\/stop-drafts-from-windows-without-replacement<\/loc>\s*<lastmod>2026-12-15T12:00:00\.000Z<\/lastmod>/i,
   );
   assert.match(
     xml,
@@ -292,10 +292,31 @@ test("seasonal window and bathroom fan guides show the reviewed decision guidanc
   );
   const windowHtml = await windowResponse.text();
   assert.equal(windowResponse.status, 200);
-  assert.match(windowHtml, /Reviewed[\s\S]{0,40}December 12, 2026/i);
+  assert.match(windowHtml, /Reviewed[\s\S]{0,40}December 15, 2026/i);
   assert.match(windowHtml, /id="draft-selector"/);
   assert.match(windowHtml, /How much weatherstripping/i);
-  assert.match(windowHtml, /"dateModified":"2026-12-12"/i);
+  assert.match(windowHtml, /"dateModified":"2026-12-15"/i);
+  assert.match(windowHtml, /window draft stopper, an insulation kit or a repair/i);
+  assertAmazonLinks(windowHtml, "trustedhome-picks-20", ["B00002NCJI"]);
+
+  const noise = await render("/fix-noisy-bathroom-exhaust-fan");
+  assert.equal(noise.status, 200);
+  const noiseHtml = await noise.text();
+  assert.match(noiseHtml, /squeaky bathroom fan/i);
+  assert.match(noiseHtml, /bathroom-exhaust-fan-repair-or-replace#fan-fit/);
+  const motor = await render("/bathroom-exhaust-fan-repair-or-replace");
+  assert.equal(motor.status, 200);
+  const motorHtml = await motor.text();
+  assert.match(motorHtml, /id="fan-fit"/);
+  assert.match(motorHtml, /Black-painted housing/i);
+  assert.match(motorHtml, /unpainted silver housing/i);
+
+  const oven = await render("/whirlpool-oven-igniter-glows-but-wont-heat");
+  assert.equal(oven.status, 200);
+  const ovenHtml = await oven.text();
+  assert.match(ovenHtml, /"datePublished":"2026-08-29"/);
+  assert.match(ovenHtml, /"dateModified":"2026-12-15"/);
+  assert.match(ovenHtml, /id="test"/);
 
   const sizingResponse = await render("/air-purifier-cadr-room-size-guide");
   assert.equal(sizingResponse.status, 200);

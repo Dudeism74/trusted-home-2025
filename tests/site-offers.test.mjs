@@ -34,7 +34,7 @@ test("product guides and repair recommendations match the catalog, including Cre
       seen.push(p.guide);
     }
   }
-  assert.deepEqual(seen.sort(), ["bathroom", "dryer", "fridge"]);
+  assert.deepEqual(seen.sort(), ["bathroom", "dryer", "fridge", "windows"]);
   assert.notEqual(guideProducts.home.tag, guideProducts.pm20.tag);
   assert.equal(guideProducts.home.models.pm20, guideProducts.pm20.models.product);
 });

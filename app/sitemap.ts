@@ -13,7 +13,6 @@ import {
 } from "./lib/home-maintenance-checklist";
 
 const OVEN_IGNITER_SLUG = "whirlpool-oven-igniter-glows-but-wont-heat";
-const OVEN_IGNITER_PUBLISHED_DATE = new Date("2026-08-29T12:00:00Z");
 const CORDLESS_TOOLS_UPDATED_AT = new Date(
   CORDLESS_TOOLS_UPDATED_DATE + "T12:00:00Z",
 );
@@ -134,12 +133,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...curatedResources.map((resource) => ({
       url: `${SITE_URL}/${resource.slug}`,
-      lastModified:
-        resource.slug === OVEN_IGNITER_SLUG
-          ? OVEN_IGNITER_PUBLISHED_DATE
-          : new Date(
-              `${resource.reviewedDate ?? RESOURCE_REVIEWED_DATE}T12:00:00Z`,
-            ),
+      lastModified: new Date(
+        `${resource.reviewedDate ?? RESOURCE_REVIEWED_DATE}T12:00:00Z`,
+      ),
       changeFrequency: "monthly" as const,
       priority: resource.slug === OVEN_IGNITER_SLUG ? 0.95 : 0.9,
     })),

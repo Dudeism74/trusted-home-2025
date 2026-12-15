@@ -60,25 +60,26 @@ export type TroubleshootingResource = {
 export const resources: TroubleshootingResource[] = [
   {
     slug: "stop-drafts-from-windows-without-replacement",
-    reviewedDate: "2026-12-12",
-    reviewedDateLabel: "December 12, 2026",
+    reviewedDate: "2026-12-15",
+    reviewedDateLabel: "December 15, 2026",
     title: "How to fix drafty windows without replacing them",
     metaTitle: "How to Fix Drafty Windows Without Replacing Them",
     metaDescription:
-      "Find the leak with a tissue or paper strip. Choose weatherstripping, caulk or window film and estimate how many feet of seal you need for a double-hung window.",
+      "Find the leak with a tissue. Compare a window draft stopper, an insulation kit and a seal repair, then calculate how much weatherstripping you need.",
     eyebrow: "Window air leak troubleshooting",
-    dek: "Cold by the glass? Check the seams first. Pick the spot where air gets in and work out how much weatherstripping to buy.",
+    dek: "A cold spot beside the glass can feel just like air coming through a gap. One strip of tissue can help you tell them apart.",
     quickAnswer:
       "Close and latch the window. On a windy day, hold a strip of tissue beside each seam. If it moves repeatedly at one edge, check the seal there. Try the same spot again after the repair.",
     principle:
       "The glass can feel cold even when every seam is tight.",
     accent: "cobalt",
     quickGuide: {
-      title: "Where is the draft coming from?",
+      title: "Do I need a window draft stopper, an insulation kit or a repair?",
       items: [
-        { label: "Moving sash", detail: "Check that it latches evenly. Replace worn weatherstripping on the moving seal." },
-        { label: "Fixed frame or trim", detail: "Use caulk on small stationary gaps. Leave drainage openings clear." },
-        { label: "Cold glass", detail: "If the tissue stays still at the seams, an insulating shade or seasonal film may help." },
+        { label: "Air along the bottom", detail: "A removable draft stopper on the sill can help for tonight. If the draft disappears when you latch the window, skip the purchase." },
+        { label: "Air at a moving edge", detail: "Check that the sash closes squarely. If the seal is worn, match the weatherstripping. A stopper on the sill leaves a side leak untouched." },
+        { label: "Air around fixed trim", detail: "Check for a small, dry gap where the trim meets the wall. Use compatible caulk there. Keep moving tracks and drainage slots clear." },
+        { label: "Cold glass with still tissue at the seams", detail: "An indoor window insulation kit can trap a layer of air over the glass. Skip film on windows you need to open for ventilation or escape." },
       ],
       next: { label: "Find the right seal and estimate the length ↓", href: "#draft-selector" },
     },
@@ -114,12 +115,25 @@ export const resources: TroubleshootingResource[] = [
         ],
       },
       {
-        kicker: "Do not confuse conduction with leakage",
-        title: "Cold glass can feel drafty even when the window is sealed",
+        kicker: "Seasonal insulation",
+        title: "How to insulate drafty windows when the seams are tight",
         paragraphs: [
-          "Air cools and falls beside a cold pane. If the seams pass the tissue test, an insulating shade or interior film kit may help. Shrink film stretches across the frame to create a pocket of air next to the glass. Keep windows needed for ventilation or emergency escape fully usable.",
-          "Condensation between panes, rotten framing, failed hardware, recurring water intrusion, or a sash that cannot close squarely are different problems. Those conditions can justify repair by a window specialist or eventual replacement even when simple air sealing is not the answer.",
+          "Air can cool against the glass and sink toward the sill. If the tissue stays still at the edges but you feel cold air falling in front of the pane, try an insulating shade you already own first.",
+          "An indoor shrink film kit stretches across the frame. Measure the full area between the tape lines, including the trim you plan to cover. Check the tape instructions against your finish before buying. A five-window label assumes standard sizes.",
+          "Use film only where the window can stay closed for the season. If the sash will not latch, the wood is soft or water keeps getting in, have the window inspected before covering it.",
         ],
+        affiliateRecommendation: {
+          guide: "windows",
+          productName: "3M Indoor Window Insulator Kit, five-window pack",
+          amazonAsin: "B00002NCJI",
+          affiliateTag: "trustedhome-picks-20",
+          href: "https://www.amazon.com/dp/B00002NCJI/ref=nosim?tag=trustedhome-picks-20",
+          beforeLink: "One option is the",
+          afterLink: "(film and mounting tape).",
+          label: "Check it out on Amazon",
+          linkId: "windows-3m-film",
+          placementId: "windows-seasonal-insulation",
+        },
       },
       {
         kicker: "Know when the project is bigger",
@@ -141,12 +155,13 @@ export const resources: TroubleshootingResource[] = [
           "Seasonal interior film can reduce air movement and improve comfort, but it is better treated as a secondary measure. If a serviceable joint is leaking, repair the actual leak first.",
       },
       {
-        question: "When is replacement more reasonable than sealing?",
+        question: "Can I use a window draft stopper instead of replacing the window?",
         answer:
-          "Replacement becomes more reasonable when the frame or sash is structurally damaged, badly warped, repeatedly leaking water, unable to operate safely, or no longer repairable with available parts.",
+          "A stopper can give temporary relief at the sill. A worn seal alone rarely calls for a whole new window. If the frame is rotten, the sash is badly warped or the window will not open and close safely, ask a window specialist whether it can be repaired.",
       },
     ],
     sources: [
+      { label: "3M indoor window film kit specifications", url: "https://www.3m.com/3M/en_US/p/d/v000359932/" },
       { label: "ENERGY STAR window tests and film kits", url: "https://www.energystar.gov/saveathome/seal_insulate/plastic-over-windows" },
       { label: "Maryland Energy Administration guide to weatherstripping types", url: "https://energy.maryland.gov/residential/pages/technicalassistance/weatherstripping.aspx" },
       { label: "Pacific Northwest National Laboratory guide to sealing rough openings", url: "https://basc.pnnl.gov/diy-guides/air-seal-and-insulate-window-rough-openings" },
@@ -168,8 +183,8 @@ export const resources: TroubleshootingResource[] = [
   },
   {
     slug: "fix-noisy-bathroom-exhaust-fan",
-    reviewedDate: "2026-12-12",
-    reviewedDateLabel: "December 12, 2026",
+    reviewedDate: "2026-12-15",
+    reviewedDateLabel: "December 15, 2026",
     title: "Why is my bathroom exhaust fan so loud?",
     metaTitle: "How to Fix a Noisy Bathroom Fan | Rattling or Squealing",
     metaDescription:
@@ -185,17 +200,17 @@ export const resources: TroubleshootingResource[] = [
       title: "Find your bathroom fan noise",
       items: [
         { label: "Rattle or vibration", detail: "A loose grille, dust buildup, or an unbalanced blower wheel can make the fan rattle.", href: "#check-grille-and-blower" },
-        { label: "Squeal or grinding", detail: "Rule out debris and rubbing first; persistent noise can point to worn bearings.", href: "#match-the-sound" },
+        { label: "Squeaky bathroom fan", detail: "A squeak that slows as the fan coasts to a stop suggests a moving part. Check for rubbing or debris before suspecting worn bearings.", href: "#match-the-sound" },
         { label: "Hum without spinning", detail: "Switch it off. A jammed blower or a failing motor may be preventing it from starting.", href: "#match-the-sound" },
         { label: "Roar or whistle", detail: "Check the damper and duct for restricted airflow.", href: "#inspect-the-air-path" },
       ],
-      next: { label: "Repair the motor or replace the whole fan?", href: "/bathroom-exhaust-fan-repair-or-replace" },
+      next: { label: "Still squealing after cleaning? Check motor fit before replacing the whole fan.", href: "/bathroom-exhaust-fan-repair-or-replace#fan-fit" },
     },
     steps: [
       {
         title: "Turn off power before opening the fan",
         detail:
-          "Turn the fan circuit off at the breaker before removing the grille or touching the motor, blower wheel, wiring, or internal connectors. Confirm the fan cannot start before continuing.",
+          "Turn the fan circuit off at the breaker before removing the grille or touching the motor, blower wheel, wiring, or internal connectors. If you cannot verify the power is off, leave the cover in place and call a professional.",
       },
       {
         id: "check-grille-and-blower",
@@ -484,8 +499,8 @@ export const resources: TroubleshootingResource[] = [
   },
   {
     slug: "bathroom-exhaust-fan-repair-or-replace",
-    reviewedDate: "2026-12-12",
-    reviewedDateLabel: "December 12, 2026",
+    reviewedDate: "2026-12-15",
+    reviewedDateLabel: "December 15, 2026",
     title: "Bathroom Exhaust Fan: Repair the Motor or Replace the Whole Fan?",
     metaTitle: "Replace the Bathroom Fan Motor or the Whole Fan?",
     metaDescription:
@@ -493,9 +508,9 @@ export const resources: TroubleshootingResource[] = [
     eyebrow: "Repair versus replacement",
     dek: "A motor kit can save you a ceiling repair. Check the model suffix and the metal housing dimensions before you order.",
     quickAnswer:
-      "Repair or replace the motor assembly when the housing is solid, the duct system is adequate, the fan is properly sized, and a compatible replacement assembly is available. Replace the whole fan when the housing is damaged or corroded, the original fan is undersized or inherently too loud, the duct connection needs redesign, or replacement parts are unavailable. If airflow is poor because the duct or exterior damper is restricted, fix that first because a new motor may not solve the system problem.",
+      "Consider a motor kit if the housing is sound, the fan moved enough air before the problem began and the manufacturer lists a match. Consider a whole fan if the housing is corroded, the fan was always too small or no matching parts are available. Check for a restricted duct or stuck damper before buying either.",
     principle:
-      "Define the failed component before deciding the repair boundary. The motor, blower, housing, and duct are separate parts of one ventilation system.",
+      "A motor kit keeps the existing housing and duct. Check both before you order.",
     accent: "lime",
     steps: [
       {
@@ -529,7 +544,7 @@ export const resources: TroubleshootingResource[] = [
         kicker: "A real fit check",
         title: "Will a Broan-NuTone motor kit fit my housing?",
         paragraphs: [
-          "For example, Broan-NuTone lists fan models 678-G and 679-E for its S97015162 upgrade. It specifies an 8 × 8¼ × 5¾ inch housing. Both the model and the housing must match. The kit does not include a cover.",
+          "Imagine two fans with the same grille. One label reads 678-G and the other is too faded to read past 678. Only the first gives you enough information to find that model on the S97015162 list. You still need to confirm the housing size and finish. The kit does not include a cover.",
           "If all you know is that the old fan says 678, pause before ordering. Check the suffix with the manufacturer. If the label or housing is inaccessible, have the installer confirm the match before you pay for parts.",
         ],
       },
@@ -574,6 +589,7 @@ export const resources: TroubleshootingResource[] = [
         label: "Broan-NuTone model and suffix identification",
         url: "https://broan-nutone.com/en-us/home/customer-service/locate-model-numbers",
       },
+      { label: "Broan-NuTone S97015162 instructions and housing finish exclusions (PDF)", url: "https://broan-nutone.com/getmedia/cee72037-eba0-4568-8e99-75938f234178/Installation-Guide-S97015162-EN-FR.pdf?ext=.pdf" },
       { label: "Broan-NuTone S97015162 housing and compatibility list", url: "https://broan-nutone.com/en-us/accessory/s97015162" },
       { label: "Home Ventilating Institute guide to sones", url: "https://www.hvi.org/resources/publications/low-sone-fans/" },
       {

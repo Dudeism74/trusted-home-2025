@@ -1,6 +1,8 @@
 import type { TroubleshootingResource } from "./resources";
 
 export const ovenIgniterResource: TroubleshootingResource = {
+  reviewedDate: "2026-12-15",
+  reviewedDateLabel: "December 15, 2026",
   slug: "whirlpool-oven-igniter-glows-but-wont-heat",
   title: "Whirlpool Oven Igniter Glows but Won't Heat: A Hands-On Repair",
   metaTitle: "Whirlpool Oven Igniter Glows but Won't Heat: The Fix",

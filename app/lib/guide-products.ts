@@ -1,5 +1,9 @@
 // The editors choose exact models. Never let a request or search result pick a substitute.
 export const guideProducts = {
+  windows: {
+    tag: "trustedhome-picks-20",
+    models: { film: "B00002NCJI" },
+  },
   earbuds: {
     tag: "thesleepguide0b-20",
     models: { sleepA30Special: "B0FYFRW3BX" },
