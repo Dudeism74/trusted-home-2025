@@ -165,6 +165,44 @@ export function createCatalog({
           warn("partial-batch", 0);
         }
       }
+      // One read-only model check for the editorial team. Never display a search result.
+      if (selection.tag === "thebenchtools-20" && !offers.B00002X2GQ &&
+          clock() >= backoffUntil && clock() - started < 4100) {
+        try {
+          const wait = nextCall - clock();
+          if (wait > 0) await pause(wait);
+          nextCall = clock() + 1100;
+          const response = await post("https://creatorsapi.amazon/catalog/v1/searchItems", {
+            marketplace, partnerTag: selection.tag, keywords: "Stanley PowerLock 33-425 25 foot",
+            resources: ["itemInfo.title", "itemInfo.byLineInfo", "itemInfo.manufactureInfo", "itemInfo.externalIds", "images.primary.large"],
+          }, token);
+          if (response.ok) {
+            const candidates = (await response.json())?.searchResult?.items;
+            const ids = [];
+            for (const row of Array.isArray(candidates) ? candidates : []) {
+              const info = row?.itemInfo;
+              const title = String(info?.title?.displayValue ?? "");
+              const model = String(info?.manufactureInfo?.model?.displayValue ?? "");
+              const part = String(info?.manufactureInfo?.itemPartNumber?.displayValue ?? "");
+              const brand = String(info?.byLineInfo?.brand?.displayValue ?? "");
+              const upc = info?.externalIds?.upCs?.displayValues ?? info?.externalIds?.upcs?.displayValues;
+              if (!/^[A-Z0-9]{10}$/.test(row?.asin)) continue;
+              const flags = [
+                /stanley/i.test(brand || title) && "brand",
+                /33-?425(?![a-z0-9])/i.test(title) && "title",
+                /^33-?425$/i.test(model) && "model",
+                /^33-?425$/i.test(part) && "part",
+                Array.isArray(upc) && upc.includes("076174334258") && "upc",
+                /25/.test(title) && "25",
+                /(?:pack of [2-9]|[2-9][ -]?pack|bundle|lot of)/i.test(title) && "bundle",
+                row?.images?.primary?.large?.url && "image",
+              ].filter(Boolean);
+              ids.push(row.asin + ":" + flags.join("."));
+            }
+            warn("model-check-33425-" + ids.join(","), response.status);
+          } else unavailable("model-check", response.status);
+        } catch { warn("model-check", 0); }
+      }
       const complete = requested.every(asin => offers[asin]);
       if (!complete && clock() - started >= 5000) warn("incomplete-catalog", 200);
       return { offers, expires: started + (complete ? 6 * hour : 10 * 60_000) };
