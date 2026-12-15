@@ -63,7 +63,7 @@ function fixture(overrides = {}) {
     assert.equal(url, "https://creatorsapi.amazon/catalog/v1/getItems");
     assert.equal(init.headers.Authorization, "Bearer unit-test-token");
     assert.equal(init.headers["x-marketplace"], "www.amazon.com");
-    assert.deepEqual(body.resources, ["images.primary.large"]);
+    assert.deepEqual(body.resources, ["images.primary.large", "images.primary.medium"]);
     if (overrides.respond) return overrides.respond(body);
     return Response.json({ itemsResult: {
       items: body.itemIds.map(id => item(id, body.partnerTag)).reverse(),
@@ -143,6 +143,37 @@ test("a partial batch still displays the matching model", async () => {
   const entry = await get(vacuums);
   assert.deepEqual(Object.keys(entry.offers), [vacuums.models.zing]);
   assert.ok(entry.expires <= 600_000);
+});
+
+test("one missing workbench photo is recovered without replacing eight valid links", async () => {
+  const { workbench } = guideProducts;
+  const { tape } = workbench.models;
+  const { get, calls, delays } = fixture({ respond: ({ itemIds, partnerTag }) => {
+    const rows = itemIds.filter(id => id !== tape).map(id => item(id, partnerTag));
+    if (itemIds.length === 1) {
+      const record = item(tape, partnerTag);
+      record.images.primary = { medium: record.images.primary.large };
+      rows.push(record);
+    }
+    return Response.json({ itemsResult: { items: rows } });
+  } });
+  const result = await get(workbench);
+  assert.equal(Object.keys(result.offers).length, 9);
+  assert.equal(calls.length, 3);
+  assert.deepEqual(calls[2].body.itemIds, [tape]);
+  assert.equal(calls[2].body.partnerTag, workbench.tag);
+  assert.ok(delays[0] >= 1000);
+  assert.equal(result.offers[tape].href, item(tape, workbench.tag).detailPageURL);
+});
+
+test("a limited partial request keeps good items and respects the cooldown", async () => {
+  const { get, calls } = fixture({ respond: ({ itemIds }) => itemIds.length > 1
+    ? Response.json({ itemsResult: { items: [item(cordless.models.drill, cordless.tag)] } })
+    : new Response(null, { status: 429 }) });
+  const first = await get(cordless);
+  assert.deepEqual(Object.keys(first.offers), [cordless.models.drill]);
+  assert.deepEqual((await get(vacuums)).offers, {});
+  assert.equal(calls.length, 3);
 });
 
 test("offline, non-JSON, denied and unconfigured requests safely fall back", async () => {

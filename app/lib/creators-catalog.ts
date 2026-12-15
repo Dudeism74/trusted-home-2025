@@ -7,7 +7,7 @@ const hour = 3600_000;
 type Item = {
   asin?: string;
   detailPageURL?: string;
-  images?: { primary?: { large?: { url?: string } } };
+  images?: { primary?: { large?: { url?: string }; medium?: { url?: string } } };
 };
 
 // Keep the complete partner URL returned by Amazon. Drop partial and mismatched records.
@@ -16,7 +16,8 @@ export function selectOffers(selection: Selection, items: Item[]): Offers {
   const expected = new Set<string>(Object.values(selection.models));
   for (const item of items) {
     const asin = item?.asin;
-    const image = item?.images?.primary?.large?.url;
+    const primary = item?.images?.primary;
+    const image = primary?.large?.url || primary?.medium?.url;
     const href = item?.detailPageURL;
     if (!asin || !expected.has(asin) || typeof image !== "string" || typeof href !== "string") continue;
     try {
@@ -89,6 +90,7 @@ export function createCatalog({
     const id = process.env.AMAZON_CREATORS_CREDENTIAL_ID;
     const secret = process.env.AMAZON_CREATORS_CREDENTIAL_SECRET;
     if (!id || !secret) return { offers: {}, expires: clock() + 60_000 };
+    const started = clock();
     let stage = "token";
     try {
       // North America, Creators API credentials v3.1.
@@ -106,24 +108,47 @@ export function createCatalog({
         access = { token: credentials.access_token, expires: clock() + (lifetime - 60) * 1000 };
       }
       stage = "getItems";
-      const wait = nextCall - clock();
-      if (wait > 0) await pause(wait);
-      nextCall = clock() + 1100;
-      const response = await post("https://creatorsapi.amazon/catalog/v1/getItems", {
-        itemIds: Object.values(selection.models),
-        itemIdType: "ASIN",
-        marketplace,
-        partnerTag: selection.tag,
-        resources: ["images.primary.large"],
-      }, access.token);
+      const token = access.token;
+      const requested = Object.values(selection.models) as string[];
+      async function getItems(itemIds: string[]) {
+        const wait = nextCall - clock();
+        if (wait > 0) await pause(wait);
+        nextCall = clock() + 1100;
+        return post("https://creatorsapi.amazon/catalog/v1/getItems", {
+          itemIds,
+          itemIdType: "ASIN",
+          marketplace,
+          partnerTag: selection.tag,
+          resources: ["images.primary.large", "images.primary.medium"],
+        }, token);
+      }
+      const response = await getItems(requested);
       if (!response.ok) return unavailable(stage, response.status);
       const items = (await response.json())?.itemsResult?.items;
       const offers = selectOffers(selection, Array.isArray(items) ? items : []);
-      const count = Object.keys(offers).length;
-      if (!count) return unavailable("no-matching-images", 200);
+      if (!Object.keys(offers).length) return unavailable("no-matching-images", 200);
       throttles = 0;
-      const complete = count === Object.keys(selection.models).length;
-      return { offers, expires: clock() + (complete ? 6 * hour : 10 * 60_000) };
+
+      // A successful batch can omit an item. Ask once for just the missing IDs,
+      // respecting the same rate limit. Never discard or replace a good record.
+      const missing = requested.filter(asin => !offers[asin]);
+      if (missing.length && clock() - started < 5000) {
+        try {
+          const extra = await getItems(missing);
+          if (extra.ok) {
+            const records = (await extra.json())?.itemsResult?.items;
+            const found = selectOffers(selection, Array.isArray(records) ? records : []);
+            for (const asin of missing) if (found[asin]) offers[asin] = found[asin];
+          } else {
+            unavailable("partial-batch", extra.status);
+          }
+        } catch {
+          warn("partial-batch", 0);
+        }
+      }
+      const complete = requested.every(asin => offers[asin]);
+      if (!complete) warn("incomplete-catalog", 200);
+      return { offers, expires: started + (complete ? 6 * hour : 10 * 60_000) };
     } catch {
       return unavailable(stage, 0);
     }
