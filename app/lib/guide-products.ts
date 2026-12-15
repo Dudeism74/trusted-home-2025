@@ -53,7 +53,7 @@ export const guideProducts = {
   workbench: {
     tag: "thebenchtools-20",
     models: {
-      tape: "B00002X2GQ",
+      tape: "B00FFA7TGS",
       square: "B00002255O",
       drill: "B00ET5VMTU",
       tableSaw: "B0842QDW95",

@@ -82,7 +82,7 @@ for (const path of [cameraPath, "/workbench-tools"]) {
     const asins = path === cameraPath
       ? ["B0C48DZJ6Y", "B07K74GWX5", "B0CLJCZLJN", "B0CLJCZLJN", "B0CLJCZLJN",
           "B0C48DZJ6Y", "B07K74GWX5", "B0CLJCZLJN", "B0CLJCZLJN"]
-      : ["B00002X2GQ", "B00002255O", "B00ET5VMTU", "B0842QDW95", "B0FBPB1MJ8",
+      : ["B00FFA7TGS", "B00002255O", "B00ET5VMTU", "B0842QDW95", "B0FBPB1MJ8",
           "B09486BBLJ", "B07BY8BZ3K", "B0CYN6KGVQ", "B00005RHPD"];
     const anchors = [...html.matchAll(/<a\b([^>]*?)href="(https:\/\/(?:link\.amazon|www\.amazon\.com)\/[^"]+)"([^>]*)>([^<]*)<\/a>/g)];
     assert.equal(anchors.length, 9);
