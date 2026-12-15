@@ -55,7 +55,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       path: "/guides/outdoor-security-cameras-without-subscription",
       priority: 0.85,
       changeFrequency: "monthly" as const,
-      lastModified: new Date("2026-12-12T12:00:00Z"),
+      lastModified: new Date("2026-12-15T12:00:00Z"),
     },
     {
       path: "",
