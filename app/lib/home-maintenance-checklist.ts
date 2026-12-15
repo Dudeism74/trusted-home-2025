@@ -1,10 +1,13 @@
 export const HOME_MAINTENANCE_SLUG = "home-maintenance-checklist";
 export const HOME_MAINTENANCE_PUBLISHED_DATE = "2026-09-01";
-export const HOME_MAINTENANCE_UPDATED_DATE = "2026-12-14";
+export const HOME_MAINTENANCE_UPDATED_DATE = "2026-12-15";
 export const HOME_MAINTENANCE_PUBLISHED_DATE_LABEL = "September 1, 2026";
 export const HOME_MAINTENANCE_AFFILIATE_TAG = "themonthly-20";
 
+type OptionalTool = "hygrometer" | "appliance thermometer" | "water alarm" | "vent cleaning kit";
+
 export type MaintenanceTask = {
+  tool?: OptionalTool;
   title: string;
   detail: string;
   scope: "Every home" | "If equipped" | "Climate dependent";
@@ -19,6 +22,7 @@ export type MonthlyMaintenancePlan = {
 };
 
 export type MaintenanceProductRecommendation = {
+  tool: OptionalTool;
   task: string;
   productName: string;
   amazonAsin: string;
@@ -36,6 +40,7 @@ export const homeMaintenanceProductRecommendations: MaintenanceProductRecommenda
     task: "Measure indoor humidity",
     productName:
       "ThermoPro TP50 indoor hygrometer (now TempPro TempAir CORE TP50)",
+    tool: "hygrometer",
     amazonAsin: "B01H1R0K68",
     amazonUrl: "https://www.amazon.com/dp/B01H1R0K68/ref=nosim?tag=themonthly-20",
     reason:
@@ -50,6 +55,7 @@ export const homeMaintenanceProductRecommendations: MaintenanceProductRecommenda
   {
     task: "Verify refrigerator or freezer temperature",
     productName: "CDN FG80 refrigerator/freezer thermometer",
+    tool: "appliance thermometer",
     amazonAsin: "B000095RC8",
     amazonUrl: "https://www.amazon.com/dp/B000095RC8/ref=nosim?tag=themonthly-20",
     reason:
@@ -64,6 +70,7 @@ export const homeMaintenanceProductRecommendations: MaintenanceProductRecommenda
   {
     task: "Add an early warning near leak risks",
     productName: "Basement Watchdog BWD-HWA water alarm",
+    tool: "water alarm",
     amazonAsin: "B000JOK11K",
     amazonUrl: "https://www.amazon.com/dp/B000JOK11K/ref=nosim?tag=themonthly-20",
     reason:
@@ -78,6 +85,7 @@ export const homeMaintenanceProductRecommendations: MaintenanceProductRecommenda
   {
     task: "Clean an accessible dryer-vent route",
     productName: "Gardus LintEater Pro RLE208 dryer-vent cleaning kit",
+    tool: "vent cleaning kit",
     amazonAsin: "B06XTP3XD2",
     amazonUrl: "https://www.amazon.com/dp/B06XTP3XD2/ref=nosim?tag=themonthly-20",
     reason:
@@ -120,14 +128,14 @@ export const recurringMaintenanceTasks: MaintenanceTask[] = [
   {
     title: "Test GFCI receptacles with their test and reset buttons",
     detail:
-      "Follow the device manufacturer's monthly test procedure. Stop using and replace a GFCI that will not trip and reset correctly; do not bypass the protection.",
+      "Follow the device manufacturer's monthly test procedure. If it fails to trip or reset correctly, stop using the outlet and contact a qualified electrician.",
     scope: "If equipped",
     href: "/breaker-keeps-tripping",
   },
   {
     title: "Test the garage-door auto-reverse feature",
     detail:
-      "Use the opener manufacturer's monthly reversal test. Adjust it exactly as instructed or call qualified service if the door does not reverse correctly.",
+      "Use the opener manufacturer's monthly reversal test. If the door fails the test, stop using the opener and call for qualified service.",
     scope: "If equipped",
   },
 ];
@@ -180,6 +188,7 @@ export const monthlyMaintenancePlans: MonthlyMaintenancePlan[] = [
         href: "/fix-noisy-bathroom-exhaust-fan",
       },
       {
+        tool: "hygrometer",
         title: "Measure indoor humidity where condensation appears",
         detail:
           "Use a hygrometer instead of guessing. Persistent condensation calls for source control, ventilation, or dehumidification rather than paint alone.",
@@ -187,6 +196,7 @@ export const monthlyMaintenancePlans: MonthlyMaintenancePlan[] = [
         href: "/prevent-bathroom-mold-growth-steps",
       },
       {
+        tool: "water alarm",
         title: "Inspect under-sink plumbing and toilet bases",
         detail:
           "Look for active drips, swollen cabinet material, staining, or a toilet that refills between uses.",
@@ -303,6 +313,7 @@ export const monthlyMaintenancePlans: MonthlyMaintenancePlan[] = [
       "Use the start of summer to clear lint and separate heat sources from stored materials.",
     tasks: [
       {
+        tool: "vent cleaning kit",
         title: "Clean and inspect the dryer exhaust path",
         detail:
           "USFA recommends cleaning dryer vent ductwork every year. Confirm the exhaust terminates outdoors and stop using the dryer if the duct is crushed, disconnected, or damaged.",
@@ -330,6 +341,7 @@ export const monthlyMaintenancePlans: MonthlyMaintenancePlan[] = [
       "Mid-summer loads make temperature and airflow problems easier to measure accurately.",
     tasks: [
       {
+        tool: "appliance thermometer",
         title: "Verify refrigerator and freezer temperatures",
         detail:
           "Use appliance thermometers and check them at least weekly. Keep the refrigerator at 40°F or below and the freezer at 0°F or below.",
@@ -490,9 +502,24 @@ export const monthlyMaintenancePlans: MonthlyMaintenancePlan[] = [
 
 export const homeMaintenanceFaq = [
   {
+    question: "Where can I get a free home maintenance checklist by month as a PDF?",
+    answer:
+      "Choose Download free PDF at the top of this page. January through June fit on the first page and July through December on the second. Both pages include a monthly tracker and room for repair notes. No email or account is required.",
+  },
+  {
+    question: "What belongs on a spring home maintenance checklist?",
+    answer:
+      "Start with drainage. Check accessible downspouts and drains, test the sump pump according to its manual if you have one, and look for new ceiling stains after rain. Book cooling service ahead of hot weather. Check outdoor faucets for leaks when freezing weather has passed.",
+  },
+  {
+    question: "How do I turn this into an annual home maintenance schedule?",
+    answer:
+      "Put recurring checks on the same day each month. Add service dates from your equipment manuals, then move the seasonal tasks to match your weather. In December, review unresolved repairs and carry their dates and locations into next year’s log.",
+  },
+  {
     question: "What home maintenance should be done every month?",
     answer:
-      "Test smoke and carbon monoxide alarms, inspect the HVAC filter during heavy-use seasons, and scan for active leaks or moisture. Clean the dryer lint filter before every load rather than waiting for a monthly reminder.",
+      "Test smoke and carbon monoxide alarms, look for leaks and check the HVAC filter during heavy use. Follow the monthly test procedure for GFCI outlets and garage door reversal if equipped. Clean the dryer lint filter before every load.",
   },
   {
     question: "Does every task apply to every home?",
@@ -512,11 +539,26 @@ export const homeMaintenanceFaq = [
   {
     question: "How do I print the monthly home maintenance checklist?",
     answer:
-      "Use the Print or save as PDF button near the top of the page. The print layout removes site navigation and produces an ungated checklist with boxes for each task.",
+      "For a two-page tracker, open the free PDF and print both pages. For all task details, use Print or save as PDF at the top of the guide.",
   },
 ];
 
 export const homeMaintenanceSources = [
+  {
+    label: "UGI Utilities: Gas leak response",
+    url: "https://www.ugi.com/natural-gas-safety/leak-detection/",
+    supports: "Leaving the area immediately and calling for help from a safe location.",
+  },
+  {
+    label: "American Red Cross: Carbon monoxide poisoning",
+    url: "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/carbon-monoxide-poisoning.html",
+    supports: "Getting everyone outside and calling 911 if a carbon monoxide alarm sounds.",
+  },
+  {
+    label: "Electrical Safety Foundation International: GFCI outlets",
+    url: "https://www.esfi.org/how-to-use-gfcis/",
+    supports: "Testing ground fault circuit interrupters monthly.",
+  },
   {
     label: "U.S. Fire Administration: Smoke alarms",
     url: "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/smoke-alarms/",
@@ -549,8 +591,8 @@ export const homeMaintenanceSources = [
     supports: "Bathroom and kitchen exhaust, outdoor dryer venting, and leak control.",
   },
   {
-    label: "Ready.gov: Flood preparation",
-    url: "https://www.ready.gov/floods",
+    label: "American Red Cross: Preparing for flooding",
+    url: "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/hurricane.html",
     supports: "Clearing drains and gutters and considering sump-pump backup.",
   },
   {

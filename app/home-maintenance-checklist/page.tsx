@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { pageMetadata } from "../lib/page-metadata";
-import { AffiliateButton } from "../components/affiliate-button";
+import { GuideOffer } from "../components/guide-offer";
 import { JsonLd } from "../components/json-ld";
 import { NewsletterForm } from "../components/newsletter-form";
 import { SiteFooter } from "../components/site-footer";
@@ -26,9 +26,11 @@ const ARTICLE_URL = `${SITE_URL}/${HOME_MAINTENANCE_SLUG}`;
 const HERO_IMAGE_PATH = "/maintenance/home-maintenance-checklist-hero-2026.webp";
 const SOCIAL_IMAGE_PATH = "/maintenance/home-maintenance-checklist-social-2026.webp";
 const IMAGE_URL = SITE_URL + SOCIAL_IMAGE_PATH;
-const META_TITLE = "Home Maintenance Checklist by Month (Printable)";
+const toolId = (name: string) => "tool-" + name.replace(/ /g, "-");
+const PDF_PATH = "/maintenance/home-maintenance-checklist-by-month.pdf";
+const META_TITLE = "Home Maintenance Checklist by Month (Free Printable PDF)";
 const META_DESCRIPTION =
-  "Use this practical month-by-month home maintenance checklist for safety, HVAC, moisture, appliances, plumbing, and seasonal prep. Print it or save a free PDF.";
+  "Download a free two-page home maintenance checklist by month. Track monthly checks, 40 seasonal tasks and repairs from January to December. No email required.";
 
 export const metadata = pageMetadata({
   path: `/${HOME_MAINTENANCE_SLUG}`,
@@ -49,7 +51,8 @@ export default function HomeMaintenanceChecklistPage() {
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: "Home Maintenance Checklist by Month: What to Check and When",
+    headline: "Home maintenance checklist by month",
+    encoding: { "@type": "MediaObject", contentUrl: SITE_URL + PDF_PATH, encodingFormat: "application/pdf" },
     description: META_DESCRIPTION,
     image: IMAGE_URL,
     datePublished: HOME_MAINTENANCE_PUBLISHED_DATE,
@@ -61,7 +64,7 @@ export default function HomeMaintenanceChecklistPage() {
       "@type": "Person",
       name: "Jim",
       url: `${SITE_URL}/about`,
-      jobTitle: "Electromechanical and industrial maintenance professional",
+      jobTitle: "Industrial maintenance mechanic",
     },
     publisher: {
       "@type": "Organization",
@@ -138,25 +141,27 @@ export default function HomeMaintenanceChecklistPage() {
 
           <header className={styles.hero}>
             <div className={styles.heroCopy}>
-              <p className={styles.eyebrow}>Free printable planning guide</p>
-              <h1>Home maintenance checklist by month: what to check and when</h1>
+              <p className={styles.eyebrow}>Free printable PDF · No email required</p>
+              <h1>Home maintenance checklist by month</h1>
               <p className={styles.dek}>
-                Spread safety checks, moisture control, HVAC care, appliance upkeep,
-                and seasonal preparation across the year. Keep the tasks that fit
-                your home, climate, and equipment.
+                Start with this month. Check the basics, then use the calendar for
+                40 seasonal tasks. The two-page PDF has boxes for each month and
+                space to record repairs.
               </p>
               <div className={styles.meta}>
                 <span>By <Link href="/about">Jim</Link></span>
                 <span>Published {HOME_MAINTENANCE_PUBLISHED_DATE_LABEL}</span>
+                <span>Updated <time dateTime={HOME_MAINTENANCE_UPDATED_DATE}>December 15, 2026</time></span>
                 <span>Source-backed and ungated</span>
               </div>
               <div className={styles.heroActions}>
-                <PrintChecklistButton className={styles.printButton} />
-                <a href="#january" className={styles.jumpLink}>
-                  Start with January
+                <a href={PDF_PATH} download className={styles.printButton} data-the-action="download_pdf">
+                  Download free PDF
                 </a>
+                <PrintChecklistButton className={styles.jumpLink} />
+                <a href="#months" className={styles.jumpLink}>Jump to a month</a>
                 <p className={styles.pdfHint}>
-                  Want a copy on your computer? Open the print dialog above.
+                  For the full instructions, choose Print or save as PDF.
                   In Chrome, choose <strong>Save as PDF</strong> under
                   {" "}<strong>Destination</strong>, then select <strong>Save</strong>.
                 </p>
@@ -174,23 +179,45 @@ export default function HomeMaintenanceChecklistPage() {
                 unoptimized
               />
               <figcaption>
-                Use the schedule as a planning cadence. Equipment manuals, local
-                code, lease terms, and qualified safety guidance take priority.
+                Keep the filter size, last service date and next appointment
+                together. Check your equipment manual for service intervals.
               </figcaption>
             </figure>
           </header>
         </div>
 
         <div className={styles.shell}>
+          <nav id="months" className={styles.monthNav} aria-label="Jump to a month">
+            <p>Jump to a month</p>
+            <div>
+              {monthlyMaintenancePlans.map((plan) => (
+                <a key={plan.month} href={`#${plan.month.toLowerCase()}`} aria-label={plan.month}>
+                  {plan.month.slice(0, 3)}
+                </a>
+              ))}
+            </div>
+          </nav>
+
           <section className={styles.quickAnswer} aria-labelledby="quick-answer-title">
             <p className={styles.quickLabel}>The quick answer</p>
             <div>
               <h2 id="quick-answer-title">What maintenance should you do every month?</h2>
               <p>
-                Test smoke and carbon monoxide alarms, inspect the HVAC filter
-                during heavy-use seasons, and scan for active water or moisture
-                problems. Clean the dryer lint filter before every load. Then use
-                the month-by-month plan below for seasonal work.
+                Test smoke and carbon monoxide alarms. Look for leaks under sinks
+                and around supply hoses. During heavy use, check the HVAC filter.
+                If you have GFCI outlets or an automatic garage door, follow the
+                manufacturer’s monthly test instructions. Clean the dryer lint
+                filter before every load.
+              </p>
+              <p>
+                <strong>What changed since last month?</strong> A check mark alone
+                won’t tell you whether a problem came back. Try a note like
+                “April 6, kitchen sink. Cabinet floor damp after the dishwasher ran.
+                Plumber repaired the drain connection April 7. Dry on April 8.”
+              </p>
+              <p>
+                <a href="#affiliate-kit-title">See the four optional tools</a> for
+                humidity, appliance temperature, leak alerts and dryer vents.
               </p>
               <p>
                 When the weather turns cold, <Link href="/stop-drafts-from-windows-without-replacement">check for window drafts before choosing a fix</Link>.
@@ -202,11 +229,11 @@ export default function HomeMaintenanceChecklistPage() {
             <header className={styles.sectionHeading}>
               <div>
                 <p className={styles.eyebrow}>Keep these on repeat</p>
-                <h2 id="recurring-title">The short recurring list</h2>
+                <h2 id="recurring-title">Monthly checks and dryer care</h2>
               </div>
               <p>
-                These checks catch safety, airflow, fire, and water problems before
-                the calendar-specific work begins.
+                Check off tasks as you go. The page doesn’t save your progress.
+                Use the printable copy to keep a record across months.
               </p>
             </header>
             <div className={styles.recurringGrid}>
@@ -227,11 +254,64 @@ export default function HomeMaintenanceChecklistPage() {
             </div>
           </section>
 
-          <section className={styles.affiliateKit} aria-labelledby="affiliate-kit-title">
+          <section className={styles.calendar} aria-labelledby="calendar-title">
+            <header className={styles.sectionHeading}>
+              <div>
+                <p className={styles.eyebrow}>Twelve manageable checkpoints</p>
+                <h2 id="calendar-title">The month-by-month home maintenance checklist</h2>
+              </div>
+              <p>
+                Move cooling service ahead of your first hot spell and freeze
+                protection ahead of your first frost. Address leaks and failed
+                safety checks as soon as you find them.
+              </p>
+            </header>
+
+            <div className={styles.monthGrid}>
+              {monthlyMaintenancePlans.map((plan, index) => (
+                <section
+                  className={styles.monthCard}
+                  id={plan.month.toLowerCase()}
+                  key={plan.month}
+                >
+                  <header>
+                    <span>{String(index + 1).padStart(2, "0")}</span>
+                    <div>
+                      <h3><span>{plan.month} </span>{plan.focus}</h3>
+                    </div>
+                  </header>
+                  <p className={styles.monthSummary}>{plan.summary}</p>
+                  <ul>
+                    {plan.tasks.map((task) => (
+                      <li key={task.title}>
+                        <input
+                          type="checkbox"
+                          aria-label={`Mark ${task.title} complete for ${plan.month}`}
+                        />
+                        <div>
+                          <span className={styles.scope}>{task.scope}</span>
+                          <h4>{task.title}</h4>
+                          <p>{task.detail}</p>
+                          {task.href ? (
+                            <Link href={task.href}>Use the diagnostic guide</Link>
+                          ) : null}
+                          {task.tool ? (
+                            <div><a href={`#${toolId(task.tool)}`}>See the optional {task.tool}</a></div>
+                          ) : null}
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+            </div>
+          </section>
+
+          <section data-product-comparison className={styles.affiliateKit} aria-labelledby="affiliate-kit-title">
             <header className={styles.sectionHeading}>
               <div>
                 <p className={styles.eyebrow}>Optional maintenance kit</p>
-                <h2 id="affiliate-kit-title">Four exact products for four defined jobs</h2>
+                <h2 id="affiliate-kit-title">Which tools can help with these checks?</h2>
               </div>
               <div className={styles.affiliateIntro}>
                 <p>
@@ -249,7 +329,7 @@ export default function HomeMaintenanceChecklistPage() {
 
             <div className={styles.affiliateGrid}>
               {homeMaintenanceProductRecommendations.map((item) => (
-                <article className={styles.affiliateCard} key={item.amazonAsin}>
+                <article id={toolId(item.tool)} className={styles.affiliateCard} key={item.amazonAsin}>
                   <p className={styles.productTask}>{item.task}</p>
                   <h3>{item.productName}</h3>
                   <p className={styles.productReason}>{item.reason}</p>
@@ -257,7 +337,8 @@ export default function HomeMaintenanceChecklistPage() {
                     <strong>Check before buying:</strong> {item.fitWarning}
                   </p>
                   <div className={styles.productActions}>
-                    <AffiliateButton
+                    <GuideOffer
+                      guide="checklist"
                       href={item.amazonUrl}
                       productName={item.productName}
                       amazonAsin={item.amazonAsin}
@@ -266,7 +347,7 @@ export default function HomeMaintenanceChecklistPage() {
                       className={styles.productLink}
                     >
                       View exact product on Amazon (paid link)
-                    </AffiliateButton>
+                    </GuideOffer>
                     <a
                       href={item.manufacturerSource.url}
                       target="_blank"
@@ -291,78 +372,17 @@ export default function HomeMaintenanceChecklistPage() {
             </aside>
           </section>
 
-          <nav className={styles.monthNav} aria-label="Jump to a month">
-            <p>Jump to a month</p>
-            <div>
-              {monthlyMaintenancePlans.map((plan) => (
-                <a key={plan.month} href={`#${plan.month.toLowerCase()}`}>
-                  {plan.month.slice(0, 3)}
-                </a>
-              ))}
-            </div>
-          </nav>
-
-          <section className={styles.calendar} aria-labelledby="calendar-title">
-            <header className={styles.sectionHeading}>
-              <div>
-                <p className={styles.eyebrow}>Twelve manageable checkpoints</p>
-                <h2 id="calendar-title">The month-by-month home maintenance checklist</h2>
-              </div>
-              <p>
-                The month is a reminder, not a universal deadline. Move climate and
-                equipment tasks to the point in the year that fits your home.
-              </p>
-            </header>
-
-            <div className={styles.monthGrid}>
-              {monthlyMaintenancePlans.map((plan, index) => (
-                <section
-                  className={styles.monthCard}
-                  id={plan.month.toLowerCase()}
-                  key={plan.month}
-                >
-                  <header>
-                    <span>{String(index + 1).padStart(2, "0")}</span>
-                    <div>
-                      <p>{plan.month}</p>
-                      <h3>{plan.focus}</h3>
-                    </div>
-                  </header>
-                  <p className={styles.monthSummary}>{plan.summary}</p>
-                  <ul>
-                    {plan.tasks.map((task) => (
-                      <li key={task.title}>
-                        <input
-                          type="checkbox"
-                          aria-label={`Mark ${task.title} complete for ${plan.month}`}
-                        />
-                        <div>
-                          <span className={styles.scope}>{task.scope}</span>
-                          <h4>{task.title}</h4>
-                          <p>{task.detail}</p>
-                          {task.href ? (
-                            <Link href={task.href}>Use the diagnostic guide</Link>
-                          ) : null}
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              ))}
-            </div>
-          </section>
-
           <section className={styles.boundaries} aria-labelledby="boundaries-title">
             <div>
-              <p className={styles.eyebrow}>Know the service boundary</p>
-              <h2 id="boundaries-title">A checklist should prevent guessing, not encourage it.</h2>
+              <p className={styles.eyebrow}>Safety</p>
+              <h2 id="boundaries-title">When should you call a professional?</h2>
             </div>
             <div>
               <p>
-                Stop and use qualified service for gas leaks or combustion concerns,
-                arcing or hot electrical components, structural movement, roof work
-                without safe access, refrigerant systems, persistent active water
-                entry, or any task outside your training and equipment.
+                If you suspect a gas leak or a carbon monoxide alarm sounds, get
+                outside and call 911 from a safe location. Leave electrical faults,
+                structural movement, unsafe roof access and refrigerant work to
+                qualified professionals.
               </p>
               <p>
                 If a protective device trips, a safety alarm sounds, or a leak
@@ -396,10 +416,9 @@ export default function HomeMaintenanceChecklistPage() {
             </header>
             <div>
               <p>
-                The monthly grouping is Trusted Home Essentials editorial planning.
-                The underlying maintenance and safety claims come from the primary
-                sources below. The sources do not claim that every task belongs in
-                the exact month assigned here.
+                Jim grouped these tasks by month to spread out the work. The
+                sources below explain what to check. Follow your equipment
+                manual, local code and lease for your home.
               </p>
               <ol>
                 {homeMaintenanceSources.map((source) => (

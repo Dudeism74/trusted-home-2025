@@ -44,6 +44,7 @@ test("Vercel rejects a spoofed Sites identity header for moderation", async () =
 
 test("guide offers retain tagged fallback links without API credentials", async () => {
   for (const [path, guide, tag, expected] of [
+    ["/home-maintenance-checklist", "checklist", "themonthly-20", ["B01H1R0K68", "B000095RC8", "B000JOK11K", "B06XTP3XD2"]],
     ["/essential-cordless-power-tools-diyers", "cordless", "thecordless-20", ["B00ET5VMTU", "B00IJ0ALYS"]],
     ["/guides/best-vacuum-for-long-hair", "vacuums", "thelonghair-20", ["B089TQGC8T", "B09FJF627G", "B075PL2GDD"]],
   ]) {

@@ -257,6 +257,15 @@ test("a product photo and its button each queue one event with the same article 
   }
 });
 
+test("a direct checklist PDF click is separate from the print dialog", () => {
+  const page = visit("/home-maintenance-checklist");
+  page.fire("click", {
+    tool: { dataset: { theTool: "home-maintenance-checklist" } },
+    control: { dataset: { theAction: "download_pdf" } },
+  });
+  assert.deepEqual(page.calls("event").map(e => e[1]), ["checklist_pdf_click"]);
+});
+
 test("the checklist retains its historical print event alongside tool_print", () => {
   const page = visit("/home-maintenance-checklist");
   page.fire("click", {

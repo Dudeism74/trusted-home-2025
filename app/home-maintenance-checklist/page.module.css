@@ -121,6 +121,13 @@
 }
 
 .jumpLink {
+  background: transparent;
+  border: 0;
+  padding: 10px 0;
+  cursor: pointer;
+  color: var(--cobalt);
+  text-decoration: underline;
+  text-underline-offset: 4px;
   font-size: 0.82rem;
   font-weight: 750;
 }
@@ -394,9 +401,7 @@
   justify-content: space-between;
   margin: 0 0 clamp(64px, 9vw, 118px);
   padding: 20px 24px;
-  position: sticky;
-  top: 74px;
-  z-index: 2;
+  scroll-margin-top: 100px;
 }
 
 .monthNav p {
@@ -467,7 +472,8 @@
   padding: 22px 24px;
 }
 
-.monthCard > header p {
+.monthCard > header h3 span {
+  display: block;
   color: var(--lime);
   font-size: 0.68rem;
   font-weight: 820;
@@ -596,6 +602,10 @@
 
 .newsletter {
   margin-top: 0;
+}
+
+.affiliateCard, .affiliateKit h2 {
+  scroll-margin-top: 100px;
 }
 
 @media (max-width: 1120px) {
@@ -800,7 +810,7 @@
     padding: 7px 8px;
   }
 
-  .monthCard > header p {
+  .monthCard > header h3 span {
     color: black;
     font-size: 6.5pt;
     margin-bottom: 2px;

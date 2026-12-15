@@ -8,7 +8,7 @@ const headers = { "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex
 export async function GET(request: Request, context: { params: Promise<{ guide: string }> }) {
   const { guide } = await context.params;
   // No user-supplied ASINs, tags or query variants.
-  if ((guide !== "cordless" && guide !== "vacuums") || new URL(request.url).search) {
+  if ((guide !== "cordless" && guide !== "vacuums" && guide !== "checklist") || new URL(request.url).search) {
     return Response.json({}, { status: 404, headers });
   }
   const { offers, expires } = await getOffers(guideProducts[guide]);

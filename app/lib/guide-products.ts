@@ -1,5 +1,9 @@
 // The editors choose exact models. Never let a request or search result pick a substitute.
 export const guideProducts = {
+  checklist: {
+    tag: "themonthly-20",
+    models: { humidity: "B01H1R0K68", temperature: "B000095RC8", alarm: "B000JOK11K", dryer: "B06XTP3XD2" },
+  },
   cordless: {
     tag: "thecordless-20",
     models: { drill: "B00ET5VMTU", combo: "B00IJ0ALYS" },

@@ -3,6 +3,25 @@ import test from "node:test";
 import { createCatalog, selectOffers } from "../app/lib/creators-catalog.ts";
 import { guideProducts } from "../app/lib/guide-products.ts";
 
+import {
+  homeMaintenanceProductRecommendations as products,
+  HOME_MAINTENANCE_AFFILIATE_TAG as checklistTag,
+  monthlyMaintenancePlans,
+} from "../app/lib/home-maintenance-checklist.ts";
+
+test("checklist offers agree with every editorial model, fallback URL and tracking ID", async () => {
+  const { checklist } = guideProducts;
+  assert.equal(checklist.tag, checklistTag);
+  const tools = monthlyMaintenancePlans.flatMap(m => m.tasks.map(t => t.tool)).filter(Boolean);
+  assert.deepEqual(tools.sort(), products.map(p => p.tool).sort());
+  assert.deepEqual(Object.values(checklist.models), products.map(p => p.amazonAsin));
+  const { offers } = await fixture().get(checklist);
+  for (const { amazonAsin: id, amazonUrl } of products) {
+    assert.equal(amazonUrl, "https://www.amazon.com/dp/" + id + "/ref=nosim?tag=" + checklistTag);
+    assert.equal(offers[id].href, item(id, checklistTag).detailPageURL);
+  }
+});
+
 const { cordless, vacuums } = guideProducts;
 const tokenPath = "https://api.amazon.com/auth/o2/token";
 process.env.AMAZON_CREATORS_CREDENTIAL_ID = "unit-test-client";

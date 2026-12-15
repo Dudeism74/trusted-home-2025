@@ -91,6 +91,7 @@
   const used = new Set();
   const actions = new Map([
     ["print", "tool_print"],
+    ["download_pdf", "checklist_pdf_click"],
     ["share", "tool_share"],
     ["copy_link", "tool_copy_link"],
   ]);
