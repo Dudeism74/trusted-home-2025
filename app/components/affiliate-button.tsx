@@ -8,6 +8,7 @@ type AffiliateButtonProps = {
   placementId?: string;
   children?: React.ReactNode;
   media?: React.ReactNode;
+  inline?: boolean;
   className?: string;
 };
 
@@ -20,16 +21,17 @@ export function AffiliateButton({
   linkId,
   placementId,
   media,
+  inline = false,
   children = "Check current Amazon listing",
   className = "",
 }: AffiliateButtonProps) {
   return (
     <a
-      className={`button button-dark ${className}`.trim()}
+      className={inline ? className : `button button-dark ${className}`.trim()}
       href={href}
       rel="sponsored nofollow noopener"
       target="_blank"
-      aria-label={`${children} for ${productName}`}
+      aria-label={inline ? undefined : `${children} for ${productName}`}
       data-product-name={productName}
       data-amazon-asin={amazonAsin}
       data-affiliate-tag={affiliateTag}

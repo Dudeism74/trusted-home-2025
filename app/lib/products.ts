@@ -4,6 +4,7 @@ export const REVIEWED_DATE = "2026-07-30";
 export const REVIEWED_DATE_LABEL = "July 30, 2026";
 
 export type ProductGuide = {
+  guide: import("./guide-products").Guide;
   slug: string;
   name: string;
   shortName: string;
@@ -40,6 +41,7 @@ export type ProductGuide = {
 export const products: ProductGuide[] = [
   {
     slug: "solo-stove-pi-prime",
+    guide: "solo",
     name: "Solo Stove Pi Prime",
     shortName: "Pi Prime",
     category: "Outdoor cooking",
@@ -138,6 +140,7 @@ export const products: ProductGuide[] = [
   },
   {
     slug: "kroozie-xl",
+    guide: "kroozie",
     name: "Kroozie XL 2.0",
     shortName: "Kroozie XL",
     category: "Ride accessories",
@@ -239,6 +242,7 @@ export const products: ProductGuide[] = [
   },
   {
     slug: "dreame-pm20",
+    guide: "pm20",
     publishedDate: "2026-08-27",
     reviewedDate: "2026-12-12",
     reviewedDateLabel: "December 12, 2026",
@@ -367,6 +371,7 @@ export const products: ProductGuide[] = [
   },
   {
     slug: "dreame-a3-awd-pro",
+    guide: "mower",
     name: "Dreame A3 AWD Pro 3500",
     shortName: "A3 AWD Pro 3500",
     category: "Lawn care",
@@ -465,6 +470,7 @@ export const products: ProductGuide[] = [
   },
   {
     slug: "labigo-portable-carpet-cleaner",
+    guide: "labigo",
     name: "LABIGO Portable Carpet Cleaner",
     shortName: "LABIGO Carpet Cleaner",
     category: "Spot and upholstery cleaning",
@@ -576,6 +582,7 @@ export const products: ProductGuide[] = [
   },
   {
     slug: "shark-wandvac-wv201",
+    guide: "wandvac",
     name: "Shark WANDVAC WV201",
     shortName: "WANDVAC WV201",
     category: "Quick cleanup",
@@ -674,6 +681,7 @@ export const products: ProductGuide[] = [
   },
   {
     slug: "cosori-twinfry-9qt",
+    guide: "cosori",
     name: "Cosori TWINFRY 9 Qt",
     shortName: "TWINFRY 9 Qt",
     category: "Kitchen cooking",

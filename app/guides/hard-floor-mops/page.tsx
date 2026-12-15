@@ -1,6 +1,6 @@
 import { pageMetadata } from "../../lib/page-metadata";
 import Link from "next/link";
-import { AffiliateButton } from "../../components/affiliate-button";
+import { GuideOffer } from "../../components/guide-offer";
 import { JsonLd } from "../../components/json-ld";
 import { SiteFooter } from "../../components/site-footer";
 import { SiteHeader } from "../../components/site-header";
@@ -94,7 +94,8 @@ function Product({ item, index }: { item: typeof cleaner; index: number }) {
         <p>{item.tradeoff}</p>
         <a href={item.source}>{item.brand} product details</a>
       </div>
-      <AffiliateButton
+      <GuideOffer
+        guide="floors"
         href={"https://www.amazon.com/dp/" + item.asin + "/ref=nosim?tag=" + tag}
         productName={item.name}
         amazonAsin={item.asin}
@@ -102,7 +103,7 @@ function Product({ item, index }: { item: typeof cleaner; index: number }) {
         linkId={"floor-" + item.id}
       >
         View on Amazon (paid link)
-      </AffiliateButton>
+      </GuideOffer>
     </section>
   );
 }

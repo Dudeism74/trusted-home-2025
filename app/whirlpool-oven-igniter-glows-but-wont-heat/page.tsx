@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { pageMetadata } from "../lib/page-metadata";
 import type { ReactNode } from "react";
-import { AffiliateButton } from "../components/affiliate-button";
+import { GuideOffer } from "../components/guide-offer";
 import { CommentSection } from "../components/comment-section";
 import { JsonLd } from "../components/json-ld";
 import { NewsletterForm } from "../components/newsletter-form";
@@ -293,7 +293,8 @@ export default function WhirlpoolOvenIgniterRepairPage() {
                       Similar-looking Whirlpool ranges can use different parts.
                     </p>
                   </div>
-                  <AffiliateButton
+                  <GuideOffer
+                    guide="oven"
                     href={IGNITER_URL}
                     productName="Whirlpool W11590294 OEM Oven Igniter"
                     amazonAsin="B0DYNRLK4G"
@@ -302,7 +303,7 @@ export default function WhirlpoolOvenIgniterRepairPage() {
                     className={styles.buyButton}
                   >
                     Check the OEM igniter
-                  </AffiliateButton>
+                  </GuideOffer>
                 </div>
 
                 <RepairFigure
@@ -389,23 +390,23 @@ export default function WhirlpoolOvenIgniterRepairPage() {
                 </p>
                 <p>
                   The pair used during this repair came from a local appliance-parts
-                  counter. Properly sized
-                  <a
-                    className={styles.textAffiliate}
-                    href={CERAMIC_CONNECTOR_URL}
-                    target="_blank"
-                    rel="sponsored nofollow noopener"
-                    data-product-name="High-temperature ceramic wire nuts"
-                    data-amazon-asin="B0GCG7LXDY"
-                    data-affiliate-tag="theovenfix-20"
-                    data-placement-id="whirlpool-ceramic-connectors"
-                  >
-                    {" "}high-temperature ceramic wire nuts like these
-                  </a>{" "}
+                  counter. Properly sized high-temperature ceramic wire nuts
                   are also available online. Confirm the stated temperature rating and
                   wire-gauge range before ordering. Do not substitute ordinary plastic
                   wire nuts, electrical tape, or general-purpose connectors.
                 </p>
+                <div style={{ maxWidth: "24rem", marginBottom: "1.5rem" }}>
+                  <GuideOffer
+                    guide="oven"
+                    href={CERAMIC_CONNECTOR_URL}
+                    productName="High-temperature ceramic wire nuts"
+                    amazonAsin="B0GCG7LXDY"
+                    affiliateTag="theovenfix-20"
+                    placementId="whirlpool-ceramic-connectors"
+                  >
+                    Check it out on Amazon (paid link)
+                  </GuideOffer>
+                </div>
                 <div className={styles.note}>
                   <strong>Important connector note</strong>
                   <p>

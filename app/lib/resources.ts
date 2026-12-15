@@ -315,6 +315,7 @@ export const resources: TroubleshootingResource[] = [
           beforeLink: "If you need a meter for these checks, the",
           label: "TempPro TP50 Classic hygrometer on Amazon",
           productName: "TempPro TP50 Classic hygrometer",
+          guide: "bathroom",
           amazonAsin: "B01H1R0K68",
           affiliateTag: "thebathmold-20",
           placementId: "bathroom-humidity-meter",

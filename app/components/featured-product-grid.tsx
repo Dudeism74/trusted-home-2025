@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ProductGuide } from "../lib/products";
-import { AffiliateButton } from "./affiliate-button";
+import { GuideOffer } from "./guide-offer";
 
 export function FeaturedProductGrid({
   products,
@@ -65,7 +65,8 @@ export function FeaturedProductGrid({
               >
                 Read the complete guide
               </Link>
-              <AffiliateButton
+              <GuideOffer
+                guide={product.guide}
                 href={product.amazonUrl}
                 productName={product.name}
                 amazonAsin={product.amazonAsin}

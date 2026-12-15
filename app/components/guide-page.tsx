@@ -7,7 +7,7 @@ import {
   SITE_NAME,
   SITE_URL,
 } from "../lib/products";
-import { AffiliateButton } from "./affiliate-button";
+import { GuideOffer } from "./guide-offer";
 import { CommentSection } from "./comment-section";
 import { JsonLd } from "./json-ld";
 import { NewsletterForm } from "./newsletter-form";
@@ -83,7 +83,8 @@ export function GuidePage({ product }: { product: ProductGuide }) {
 
   const listing = (
     <>
-      <AffiliateButton
+      <GuideOffer
+        guide={product.guide}
         href={product.amazonUrl}
         productName={product.name}
         amazonAsin={product.amazonAsin}
@@ -274,7 +275,8 @@ export function GuidePage({ product }: { product: ProductGuide }) {
                 </li>
               ))}
             </ol>
-            <AffiliateButton
+            <GuideOffer
+              guide={product.guide}
               href={product.amazonUrl}
               productName={product.name}
               amazonAsin={product.amazonAsin}
@@ -282,10 +284,11 @@ export function GuidePage({ product }: { product: ProductGuide }) {
               campaignId={product.campaignId}
               linkId={product.linkId}
               placementId={isPm20 ? "pm20-checklist" : product.slug + "-checklist"}
+              showPhoto={false}
               className="checklist-button"
             >
               Check the current listing
-            </AffiliateButton>
+            </GuideOffer>
           </section>
 
           <section className="faq-section" aria-labelledby="faq-title">
@@ -352,19 +355,20 @@ export function GuidePage({ product }: { product: ProductGuide }) {
                   </>
                 ) : null}
                 <li>
-                  <a
+                  <GuideOffer
+                    guide={product.guide}
+                    inline
+                    showPhoto={false}
                     href={product.amazonUrl}
-                    target="_blank"
-                    rel="sponsored nofollow noopener"
-                    data-product-name={product.name}
-                    data-amazon-asin={product.amazonAsin}
-                    data-affiliate-tag={product.affiliateTag}
-                    data-campaign-id={product.campaignId}
-                    data-link-id={product.linkId}
-                    data-placement-id={isPm20 ? "pm20-sources" : product.slug + "-sources"}
+                    productName={product.name}
+                    amazonAsin={product.amazonAsin}
+                    affiliateTag={product.affiliateTag}
+                    campaignId={product.campaignId}
+                    linkId={product.linkId}
+                    placementId={isPm20 ? "pm20-sources" : product.slug + "-sources"}
                   >
                     Current Amazon listing for {product.name}
-                  </a>
+                  </GuideOffer>
                 </li>
                 <li>
                   <Link href="/editorial-policy">

@@ -36,6 +36,7 @@ export default function Home() {
   const homeTag = "thefrontpage06-20";
   const pm20 = {
     ...guide,
+    guide: "home" as const,
     affiliateTag: homeTag,
     amazonUrl: `https://www.amazon.com/dp/${guide.amazonAsin}/ref=nosim?tag=${homeTag}`,
     linkId: undefined,

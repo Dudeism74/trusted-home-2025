@@ -1,0 +1,43 @@
+.the-offer-workbench, .button.the-offer-cameras {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  gap: 1rem;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+
+.the-offer-workbench img, .the-offer-cameras img {
+  display: block;
+  flex: none;
+  object-fit: contain;
+  background: white;
+  padding: .6rem;
+  border-radius: 4px;
+}
+
+.the-offer-workbench img {
+  width: clamp(76px, 16vw, 118px);
+  height: clamp(76px, 16vw, 118px);
+  border: 1px solid var(--line);
+}
+
+.button.the-offer-cameras {
+  width: min(100%, 21rem);
+  flex-direction: column;
+  text-align: center;
+  padding: 0 0 1rem;
+  border: 1px solid var(--blue);
+  overflow: hidden;
+}
+
+.the-offer-cameras img {
+  width: 100%;
+  height: clamp(160px, 21vw, 220px);
+  border-radius: 0;
+  padding: 1rem;
+}
+
+@media print {
+  .the-offer-workbench img, .button.the-offer-cameras { display: none; }
+}

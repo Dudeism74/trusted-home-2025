@@ -130,13 +130,13 @@ export function createCatalog({
   }
 
   return function getOffers(selection: Selection): Promise<CacheEntry> {
-    const key = selection.tag;
+    const key = [selection.tag, ...Object.values(selection.models)].join(":");
     const cached = cache.get(key);
     if (cached && cached.expires > clock()) return Promise.resolve(cached);
     cache.delete(key);
     const running = pending.get(key);
     if (running) return running;
-    // Serialize the two batches so simultaneous guide visits share one token and rate limit.
+    // Serialize catalog batches so simultaneous guide visits share one token and rate limit.
     const job = queue.then(() => refresh(selection)).then(entry => {
       cache.set(key, entry);
       return entry;

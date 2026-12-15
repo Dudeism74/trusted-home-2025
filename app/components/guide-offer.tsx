@@ -20,28 +20,42 @@ function requestGuide(guide: Guide) {
   return job;
 }
 
-type Props = ComponentProps<typeof AffiliateButton> & { guide: Guide };
+type Props = ComponentProps<typeof AffiliateButton> & { guide: Guide; showPhoto?: boolean };
 
 // A plain tagged anchor works before hydration, without JavaScript and on any API failure.
-export function GuideOffer({ guide, className = "", ...props }: Props) {
+export function GuideOffer(props: Props) {
+  // Navigating to another guide can reuse the component at this position.
+  return <OfferLink key={props.guide + ":" + props.amazonAsin + ":" + props.affiliateTag} {...props} />;
+}
+
+function OfferLink({ guide, showPhoto = true, className = "", ...props }: Props) {
   const [item, setItem] = useState<Offer>();
   const [loaded, setLoaded] = useState(false);
-  const { amazonAsin } = props;
+  const { amazonAsin, affiliateTag } = props;
   useEffect(() => {
     let current = true;
     requestGuide(guide).then(offers => {
-      if (current) setItem(offers?.[amazonAsin]);
+      if (!current) return;
+      const offer = offers?.[amazonAsin];
+      if (offer && new URL(offer.href).searchParams.get("tag") === affiliateTag) {
+        setItem(offer);
+      }
+    }).catch(() => {
+      // Keep the server-rendered link on an incomplete response.
     });
     return () => { current = false; };
-  }, [guide, amazonAsin]);
+  }, [guide, amazonAsin, affiliateTag]);
 
-  const ready = item && loaded;
+  // Campaign links carry Amazon-issued attribution fields absent from GetItems.
+  // Use the API photo with the original campaign URL. Never splice or retag either URL.
+  const ready = item && (!showPhoto || loaded);
+  const href = item && ready && !props.campaignId ? item.href : props.href;
   return (
     <AffiliateButton
       {...props}
-      href={ready ? item.href : props.href}
-      className={ready ? className + " " + styles.withPhoto : className}
-      media={item && (
+      href={href}
+      className={showPhoto && ready ? className + " " + styles.withPhoto : className}
+      media={showPhoto && item && (
         <span className={styles.frame} hidden={!ready}>
           {/* Amazon serves the original image directly, without optimization or a local copy. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}

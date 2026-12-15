@@ -36,7 +36,9 @@ function ContextualRecommendation({
     return (
       <div data-product-comparison>
         {disclosure}
-        {recommendation.beforeLink && <p>{recommendation.beforeLink}</p>}
+        {(recommendation.beforeLink || recommendation.afterLink) && (
+          <p>{recommendation.beforeLink} {productName} {recommendation.afterLink}</p>
+        )}
         <div style={{ maxWidth: "26rem" }}>
           <GuideOffer
             guide={guide}
@@ -50,7 +52,6 @@ function ContextualRecommendation({
             {recommendation.label}
           </GuideOffer>
         </div>
-        {recommendation.afterLink && <p>{recommendation.afterLink}</p>}
       </div>
     );
   }
