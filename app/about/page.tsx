@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { pageMetadata } from "../lib/page-metadata";
+import { JsonLd } from "../components/json-ld";
+import { SITE_URL, SITE_NAME } from "../lib/products";
 import { InfoPage } from "../components/info-page";
 
 export const metadata = pageMetadata({
@@ -16,8 +18,21 @@ export default function AboutPage() {
       title="About Trusted Home Essentials"
       intro="Practical troubleshooting and buying guidance built around a maintenance mindset: identify the symptom, isolate the cause, and replace only what the evidence points to."
     >
-      <section>
-        <h2>Hi, I am Jim.</h2>
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        name: "About " + SITE_NAME,
+        url: SITE_URL + "/about",
+        mainEntity: {
+          "@type": "Person",
+          "@id": SITE_URL + "/about#jim",
+          name: "Jim",
+          url: SITE_URL + "/about",
+          jobTitle: "Industrial maintenance technician",
+        },
+      }} />
+      <section id="jim">
+        <h2>Jim, industrial maintenance technician and site editor</h2>
         <p>
           I work in electromechanical and industrial maintenance. That work trains
           you to treat symptoms as clues instead of jumping directly to
@@ -25,6 +40,12 @@ export default function AboutPage() {
           the simple failure modes first, verify the operating condition, and then
           decide what actually needs service. Trusted Home Essentials applies that
           same troubleshooting mindset to ordinary homeowner problems.
+        </p>
+        <p>
+          For examples of how I apply that process at home, see the{" "}
+          <Link href="/whirlpool-oven-igniter-glows-but-wont-heat">photographed Whirlpool oven diagnosis</Link>
+          {" "}and the{" "}
+          <Link href="/pre-service-home-hvac-water-heater-inspection">pre-service home equipment inspection</Link>.
         </p>
         <p>
           I also publish{" "}

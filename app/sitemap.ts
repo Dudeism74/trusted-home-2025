@@ -42,7 +42,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       path: "/guides/hard-floor-mops",
       priority: 0.8,
       changeFrequency: "monthly" as const,
-      lastModified: FLOOR_GUIDES_UPDATED_AT,
+      lastModified: new Date("2026-12-16T12:00:00Z"),
     },
     {
       path: "/guides/sleep-earbuds-snoring",

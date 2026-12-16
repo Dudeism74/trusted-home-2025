@@ -318,3 +318,35 @@
     max-width: none;
   }
 }
+
+.comparison {
+  margin: 1.75rem 0;
+}
+
+.comparisonScroll {
+  overflow-x: auto;
+}
+
+.comparisonScroll:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.comparison table {
+  width: 100%;
+  min-width: 36rem;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.comparison caption {
+  text-align: left;
+  padding: 0 0 .65rem;
+}
+
+.comparison th,
+.comparison td {
+  padding: .65rem;
+  border-bottom: 1px solid currentColor;
+  vertical-align: top;
+}

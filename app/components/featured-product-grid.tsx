@@ -63,7 +63,7 @@ export function FeaturedProductGrid({
                 className="button button-primary"
                 href={`/guides/${product.slug}`}
               >
-                Read the complete guide
+                Read the {product.name} guide
               </Link>
               <GuideOffer
                 guide={product.guide}

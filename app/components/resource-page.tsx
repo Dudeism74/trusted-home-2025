@@ -179,6 +179,7 @@ export function ResourcePage({
     isAccessibleForFree: true,
     author: {
       "@type": "Person",
+      "@id": SITE_URL + "/about#jim",
       name: "Jim",
       url: `${SITE_URL}/about`,
     },
@@ -235,7 +236,7 @@ export function ResourcePage({
               <h1>{resource.title}</h1>
               <p className="guide-dek">{resource.dek}</p>
               <div className="review-meta">
-                <span>By Jim</span>
+                <span>By <Link href="/about#jim">Jim</Link></span>
                 <span>Reviewed {reviewedDateLabel}</span>
                 <span>Maintenance led troubleshooting</span>
               </div>

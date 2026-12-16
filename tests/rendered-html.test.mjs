@@ -358,7 +358,7 @@ test("generic synthesized troubleshooting pages are held from search indexing", 
   assert.equal(response.status, 200);
   assert.match(
     html,
-    /<meta(?=[^>]*\\bname=["']robots["'])(?=[^>]*\\bcontent=["'][^"']*noindex[^"']*["'])[^>]*>/i,
+    /<meta(?=[^>]*\bname=["']robots["'])(?=[^>]*\bcontent=["'][^"']*noindex[^"']*["'])[^>]*>/i,
   );
 });
 
@@ -521,4 +521,32 @@ test("contact page exposes a direct editorial and privacy contact", async () => 
   assert.equal(response.status, 200);
   assert.match(html, /mailto:trustedessentialsgpt@gmail\.com/);
   assert.match(html, /Privacy requests/);
+});
+
+test("mop guide renders an accessible comparison before product details", async () => {
+  const response = await render("/guides/hard-floor-mops");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  const table = html.match(/<table\b[^>]*>[\s\S]*?<\/table>/)?.[0];
+  assert.ok(table, "expected a rendered comparison table");
+  assert.match(table, /<caption>Four mops and one cleaner refill/);
+  assert.equal((table.match(/<th scope="col">/g) ?? []).length, 4);
+  assert.equal((table.match(/<th scope="row">/g) ?? []).length, 5);
+  assert.doesNotMatch(table, /amazon\.com|link\.amazon/);
+});
+
+test("diagnostic sequence and author profile have semantic markup", async () => {
+  const method = await render("/diagnostic-method");
+  assert.equal(method.status, 200);
+  const html = await method.text();
+  const steps = html.match(/<ol\b[^>]*aria-label="Diagnostic steps"[^>]*>([\s\S]*?)<\/ol>/)?.[1];
+  assert.ok(steps, "expected a rendered ordered list");
+  assert.equal((steps.match(/<li>/g) ?? []).length, 8);
+
+  const about = await render("/about");
+  assert.equal(about.status, 200);
+  const aboutHtml = await about.text();
+  assert.match(aboutHtml, /"@type":"ProfilePage"/);
+  assert.match(aboutHtml, /"@id":"https:\/\/www\.trustedhomeessentials\.com\/about#jim"/);
+  assert.match(aboutHtml, /id="jim"/);
 });

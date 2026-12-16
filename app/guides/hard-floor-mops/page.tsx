@@ -19,12 +19,14 @@ export const metadata = pageMetadata({
   title,
   description,
   published: "2026-12-11",
-  modified: "2026-12-12",
+  modified: "2026-12-16",
 });
 
 const mops = [
   {
     id: "bona",
+    pad: "Washable dusting and cleaning pads",
+    limitation: "Separate spray bottle needed",
     asin: "B00DVHIF06",
     name: "Bona Premium Microfiber Floor Mop",
     brand: "Bona",
@@ -36,6 +38,8 @@ const mops = [
   },
   {
     id: "mexerris",
+    pad: "Washable microfiber pads",
+    limitation: "Scrubbing is manual",
     asin: "B07V4R1YS9",
     name: "MEXERRIS Microfiber Flat Mop",
     brand: "MEXERRIS",
@@ -47,6 +51,8 @@ const mops = [
   },
   {
     id: "spinwave",
+    pad: "Powered rotating pads",
+    limitation: "Does not collect dirty water in a tank",
     asin: "B08J4739TQ",
     name: "BISSELL SpinWave Hard Floor Expert",
     brand: "BISSELL",
@@ -58,6 +64,8 @@ const mops = [
   },
   {
     id: "powermop",
+    pad: "Disposable pads",
+    limitation: "Replacement pads and solution add ongoing costs",
     asin: "B0C1DWC251",
     name: "Swiffer PowerMop Multi-Surface Kit",
     brand: "Swiffer",
@@ -71,6 +79,8 @@ const mops = [
 
 const cleaner = {
   id: "black-diamond",
+  pad: "None (cleaner only)",
+  limitation: "Check floor and equipment compatibility",
   asin: "B0056IV0AA",
   name: "Black Diamond Stoneworks Wood & Laminate Floor Cleaner",
   brand: "Black Diamond",
@@ -122,7 +132,7 @@ export default function HardFloorMops() {
         author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
         publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
         datePublished: "2026-12-11",
-        dateModified: "2026-12-12",
+        dateModified: "2026-12-16",
       }} />
       <article className={styles.guide} data-product-comparison="">
         <header className={styles.hero} id="start">
@@ -136,7 +146,7 @@ export default function HardFloorMops() {
             </p>
             <a className={styles.howLink} href="#no-bucket">How to use it without a bucket ↓</a>
             <p className={styles.type}>
-              By <Link href="/about">{SITE_NAME}</Link> · Updated <time dateTime="2026-12-12">December 12, 2026</time>
+              By <Link href="/about">{SITE_NAME}</Link> · Updated <time dateTime="2026-12-16">December 16, 2026</time>
               <br />We compared manufacturer instructions and floor care guidance.
               We haven’t tested these mops side by side.
             </p>
@@ -164,6 +174,32 @@ export default function HardFloorMops() {
           a suction-only head.
         </p>
 
+        <section className={styles.comparison} aria-labelledby="mop-comparison-title">
+          <h2 id="mop-comparison-title">Compare the floor-care picks</h2>
+          <div className={styles.comparisonScroll} tabIndex={0} role="region" aria-label="Scrollable floor-care comparison">
+            <table>
+              <caption>Four mops and one cleaner refill, based on manufacturer guidance.</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Model</th>
+                  <th scope="col">Pad type</th>
+                  <th scope="col">Best for</th>
+                  <th scope="col">Limitation</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[...mops, cleaner].map((item) => (
+                  <tr key={item.id}>
+                    <th scope="row"><a href={"#" + item.id}>{item.name}</a></th>
+                    <td>{item.pad}</td>
+                    <td>{item.job}</td>
+                    <td>{item.limitation}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
         <Product item={mops[0]} index={1} />
         <section className={styles.routine} id="no-bucket" aria-labelledby="routine-title">
           <p className={styles.label}>Using the manual Bona</p>

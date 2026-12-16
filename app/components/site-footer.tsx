@@ -5,7 +5,7 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div>
         <Link className="brand footer-brand" href="/">
-          <span className="brand-mark">THE</span>
+          <span className="brand-mark" aria-hidden="true">THE</span>
           <span>Trusted Home Essentials</span>
         </Link>
         <p className="footer-summary">

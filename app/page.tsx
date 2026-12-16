@@ -177,7 +177,7 @@ export default function Home() {
                 <p className="product-answer">{resource.dek}</p>
                 <div className="card-actions">
                   <Link className="button button-primary" href={`/${resource.slug}`}>
-                    Open diagnostic guide
+                    {resource.title}
                   </Link>
                 </div>
               </div>

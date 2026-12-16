@@ -10,7 +10,7 @@ export const homeSystemsInspectionResource: TroubleshootingResource = {
     "A hands-on pre-service inspection of a 2022 Bryant AC, 2023 Crown boiler, and 2017 Bradford White water heater, with original photos, findings, and service questions.",
   eyebrow: "Original field inspection",
   dek:
-    "I photographed the accessible parts of three working home systems before their next service visit, recorded what looked normal, found one real maintenance item, and stopped where professional service made more sense.",
+    "I photographed the accessible parts of three working home systems before the annual service planned for October 2026, recorded what looked normal, found one real maintenance item, and stopped where professional service made more sense.",
   quickAnswer:
     "A useful homeowner inspection does not require opening a gas burner, attaching refrigerant gauges, or crawling into a difficult attic. On this house, the accessible checks documented a mostly clean Bryant condenser, one localized gap in the suction-line insulation, a dry and visually clean Crown hydronic boiler installation, and a 2017 Bradford White water heater whose top fittings showed age but no obvious fresh moisture during a paper-towel check.",
   principle:
@@ -40,7 +40,7 @@ export const homeSystemsInspectionResource: TroubleshootingResource = {
     {
       title: "Stop where the service boundary is clear",
       detail:
-        "The AC and boiler already have professional annual service scheduled. I did not open burner compartments, adjust the boiler feed regulator, operate relief valves for the sake of an article, connect refrigerant gauges, or crawl into a difficult attic just to create content.",
+        "Professional annual service was planned for the AC and boiler when I inspected them. I did not open burner compartments, adjust the boiler feed regulator, operate relief valves for the sake of an article, connect refrigerant gauges, or crawl into a difficult attic just to create content.",
     },
   ],
   sections: [
@@ -49,7 +49,7 @@ export const homeSystemsInspectionResource: TroubleshootingResource = {
       title: "The AC inspection found one small but real maintenance item",
       paragraphs: [
         "The outdoor unit is a Bryant 126BNA024-A. Its data plate shows an April 2022 manufacture date and R-410A refrigerant. The condenser coil was generally open when photographed, with light debris and cobwebbing concentrated near the lower sections rather than a heavy blanket over the fins.",
-        "The useful finding was at the larger insulated refrigerant line near the condenser. A short section of the black foam had opened enough to expose the line beneath it. Farther toward the house, the insulation showed normal outdoor weathering but remained substantially intact. Because the system is already scheduled for annual service, I recorded the damaged area for the technician instead of removing panels or duplicating the professional cleaning.",
+        "The useful finding was at the larger insulated refrigerant line near the condenser. A short section of the black foam had opened enough to expose the line beneath it. Farther toward the house, the insulation showed normal outdoor weathering but remained substantially intact. I recorded the damaged area for professional service instead of removing panels or duplicating the professional cleaning.",
         "The indoor air handler is in a difficult attic location. Routine filter access is much easier: a 14 by 24 by 1 filter sits in a hinged return-air grille inside the house. That is a good example of a maintenance plan that respects the actual house instead of assuming every component is convenient to reach.",
       ],
     },
@@ -59,7 +59,7 @@ export const homeSystemsInspectionResource: TroubleshootingResource = {
       paragraphs: [
         "The Crown boiler service tag records a new-boiler installation on October 27, 2023. The equipment label identifies model AWR070BNT3SU1, and the front EnergyGuide label shows an 84 AFUE rating. From the outside, the visible copper and black-iron piping looked clean for its age, with no obvious active seepage or heavy corrosion in the areas photographed.",
         "The inspection identified the Taco 007-F5 circulator that moves boiler water through the hydronic loop, the gray Zilmet Cal-Pro expansion tank, the 30 PSI safety relief valve and its open-ended copper discharge tube, the automatic vent damper, and the Watts boiler-feed/backflow assembly. Those components are far more useful to explain from a real installation than from a generic diagram.",
-        "One item remains unresolved: I could not find a readable boiler temperature/pressure gauge from the accessible angles. Crown documentation for the AWR family includes a combination temperature/pressure gauge, so the correct next step is not to assume the installation is wrong. I am simply asking the service technician to show me where the operating pressure and temperature are read on this installation.",
+        "One item remains unresolved: I could not find a readable boiler temperature/pressure gauge from the accessible angles. Crown documentation for the AWR family includes a combination temperature/pressure gauge, so the correct next step is not to assume the installation is wrong. I noted a question for the technician: where are operating pressure and temperature read on this installation?",
       ],
     },
     {
@@ -85,7 +85,7 @@ export const homeSystemsInspectionResource: TroubleshootingResource = {
       title: "A maintenance article is more useful when it records the limits too",
       paragraphs: [
         "Nothing in this inspection proves refrigerant charge, combustion quality, flue draft, boiler operating pressure, or the internal condition of a water-heater tank. Those require the proper access, instruments, procedures, and in some cases professional training. The useful homeowner work was identifying equipment, documenting accessible condition, finding visible changes, and knowing what to hand off.",
-        "These photos now create a baseline. If corrosion, insulation damage, seepage, noise, or other visible conditions change later, there is a dated reference showing what the same equipment looked like in September 2026. I will update this article after the scheduled service with the technician's findings rather than rewriting today's observations as if they were already confirmed.",
+        "These photos now create a baseline. If corrosion, insulation damage, seepage, noise, or other visible conditions change later, there is a dated reference showing what the same equipment looked like in September 2026. No post-service findings were available to verify what was checked, repaired, or changed.",
       ],
     },
   ],
@@ -93,7 +93,7 @@ export const homeSystemsInspectionResource: TroubleshootingResource = {
     {
       question: "Do I need to open my AC condenser to inspect it?",
       answer:
-        "Not for the checks documented here. I photographed the exterior coil, line insulation, service connections, electrical whip, and surrounding area without removing a panel. The system already has professional service scheduled.",
+        "Not for the checks documented here. I photographed the exterior coil, line insulation, service connections, electrical whip, and surrounding area without removing a panel. Internal checks are for qualified service.",
     },
     {
       question: "Is discolored copper around a water heater automatically a leak?",
@@ -103,7 +103,7 @@ export const homeSystemsInspectionResource: TroubleshootingResource = {
     {
       question: "Should I operate a boiler relief valve just to test it myself?",
       answer:
-        "This article does not recommend operating safety valves merely for documentation. The boiler already has scheduled professional service, so the relief valve and related safety checks are being left to that visit.",
+        "This article does not recommend operating safety valves merely for documentation. I left the relief valve and related safety checks to qualified service.",
     },
     {
       question: "Why not flush the 2017 water heater now?",

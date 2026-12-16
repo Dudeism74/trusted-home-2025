@@ -1375,6 +1375,21 @@ dd {
   line-height: 1.05;
 }
 
+.diagnostic-steps {
+  list-style: decimal;
+  margin: 24px 0 0;
+  padding-inline-start: 1.75rem;
+}
+
+.diagnostic-steps li {
+  border-bottom: 1px solid var(--line);
+  padding: 24px 0;
+}
+
+.diagnostic-steps h3 {
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
+}
+
 .info-content p {
   color: var(--muted);
   font-family: Georgia, "Times New Roman", serif;

@@ -63,26 +63,27 @@ export default function DiagnosticMethodPage() {
           </p>
         </section>
 
-        <section>
-          <h2>1. Write the symptom before naming the cause</h2>
-          <p>
+        <h2>Eight steps for troubleshooting</h2>
+        <ol className="diagnostic-steps" aria-label="Diagnostic steps" role="list">
+          <li>
+            <h3>Write the symptom before naming the cause</h3>
+            <p>
             Start with an observation that another person could verify. “The oven
             does not work” is too broad. “The bake igniter glows orange, but the
             bake burner does not light reliably” is useful. “The bathroom fan is
             noisy” is broad. “The fan rattles only at full speed and the sound
             changes when the grille is held” is useful.
-          </p>
-          <p>
+            </p>
+            <p>
             Include what still works. A machine that has power, responds to
             controls, and completes part of its sequence has already ruled out some
             failure paths. Preserving that evidence keeps the diagnosis from
             restarting at zero.
-          </p>
-        </section>
-
-        <section>
-          <h2>2. Define the safety boundary before testing</h2>
-          <p>
+            </p>
+          </li>
+          <li>
+            <h3>Define the safety boundary before testing</h3>
+            <p>
             Home troubleshooting can involve electricity, fuel gas, moving parts,
             hot surfaces, stored water, pressure, refrigerant, and structural
             damage. Decide what can be inspected safely before opening anything.
@@ -90,110 +91,105 @@ export default function DiagnosticMethodPage() {
             fuel-gas system, disturbing refrigerant, defeating a safety device, or
             working beyond the training and equipment available, that is the point
             to stop and use qualified service.
-          </p>
-          <p>
+            </p>
+            <p>
             A diagnostic method is not permission to take every system apart. A
             good diagnosis also identifies the point where the safest next test
             belongs to someone with the right tools and qualifications.
-          </p>
-        </section>
-
-        <section>
-          <h2>3. Divide the system into functions</h2>
-          <p>
+            </p>
+          </li>
+          <li>
+            <h3>Divide the system into functions</h3>
+            <p>
             I usually separate a problem into a few functional blocks rather than a
             long list of parts. What supplies the system? What tells it what to do?
             What moves, heats, cools, pumps, seals, or switches? What path carries
             air, water, heat, or mechanical force? What safety device can interrupt
             the sequence?
-          </p>
-          <p>
+            </p>
+            <p>
             This makes the troubleshooting tree smaller. A dryer that tumbles but
             never heats tells you the motor path can operate while the heating path
             still needs investigation. A bathroom fan that spins freely by hand
             with the power off but produces a loud airflow whistle points in a
             different direction than a blower wheel that rubs the housing.
-          </p>
-        </section>
-
-        <section>
-          <h2>4. Check the low-risk evidence first</h2>
-          <p>
+            </p>
+          </li>
+          <li>
+            <h3>Check the low-risk evidence first</h3>
+            <p>
             Before removing a component, look for the evidence that can be gathered
             without changing the system. Confirm settings. Read the model label.
             Look for loose hardware, blocked airflow, damaged hoses, debris,
             obvious leakage, disconnected plugs, a tripped protective device, or a
             pattern that changes with load or temperature.
-          </p>
-          <p>
+            </p>
+            <p>
             This is not about always choosing the easiest repair first. It is about
             protecting the original evidence. Cleaning, moving, tightening, or
             replacing several things at once can erase the clue that would have
             identified the actual cause.
-          </p>
-        </section>
-
-        <section>
-          <h2>5. Choose a test that separates causes</h2>
-          <p>
+            </p>
+          </li>
+          <li>
+            <h3>Choose a test that separates causes</h3>
+            <p>
             The next check should answer a question, not just create activity. If
             two possible causes would produce the same symptom, look for a test
             where they would produce different results. That is a discriminating
             test.
-          </p>
-          <p>
+            </p>
+            <p>
             For a window that feels cold, a simple airflow check can separate
             actual outdoor-air leakage from the natural downward movement of room
             air cooled by cold glass. For a washer that will not drain, proving
             that the house standpipe can accept water separates a plumbing problem
             from a machine problem before a drain pump is condemned.
-          </p>
-        </section>
-
-        <section>
-          <h2>6. Change one thing at a time</h2>
-          <p>
+            </p>
+          </li>
+          <li>
+            <h3>Change one thing at a time</h3>
+            <p>
             Once a likely cause has evidence behind it, make the smallest safe
             change that should affect the symptom. Then retest. Replacing several
             parts at once may get a machine running, but it destroys the ability to
             know which change actually solved the problem.
-          </p>
-          <p>
+            </p>
+            <p>
             This matters later. If the symptom returns, a repair record that says
             what changed and what result followed is far more useful than a bag of
             replaced parts.
-          </p>
-        </section>
-
-        <section>
-          <h2>7. Verify the repair under the condition that caused the complaint</h2>
-          <p>
+            </p>
+          </li>
+          <li>
+            <h3>Verify the repair under the condition that caused the complaint</h3>
+            <p>
             “It turned on” is not always a completed repair. Run the system through
             the operating condition that originally failed. Watch for normal
             sequence, sound, temperature, airflow, leakage, vibration, and
             protective-device behavior as appropriate.
-          </p>
-          <p>
+            </p>
+            <p>
             If the original symptom cannot be reproduced and the system completes
             its normal job without a new problem, the repair has stronger evidence
             behind it. If the symptom only improves, keep the diagnosis open.
-          </p>
-        </section>
-
-        <section>
-          <h2>8. Record enough information to make the next repair easier</h2>
-          <p>
+            </p>
+          </li>
+          <li>
+            <h3>Record enough information to make the next repair easier</h3>
+            <p>
             Save the model number, the exact symptom, the checks that mattered,
             the part number if something was replaced, and the final verification
             result. Photos of labels, connectors, routing, and the original
             condition can be more useful than memory months later.
-          </p>
-          <p>
+            </p>
+            <p>
             This site uses that same idea. A firsthand repair should show what was
             observed, what decision was made, what was changed, and whether the
             final operating test passed.
-          </p>
-        </section>
+            </p>
+          </li>
+        </ol>
 
         <section>
           <h2>A real example: the Whirlpool oven repair</h2>

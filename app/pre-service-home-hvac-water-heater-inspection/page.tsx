@@ -154,15 +154,19 @@ export default function PreServiceHomeSystemsInspectionPage() {
             />
           </header>
 
-          <section className={styles.scope} aria-label="Inspection scope">
-            <p className={styles.scopeLabel}>Scope of this article</p>
-            <p>
-              This is a pre-service visual inspection of working equipment, not a
-              substitute for HVAC or gas-appliance service. I stayed with accessible
-              components, documented what I could actually observe, and stopped where
-              refrigerant, combustion, safety controls, or difficult attic access would
-              have turned an inspection into service work.
-            </p>
+          <section className={styles.scope} aria-labelledby="inspection-quick-answer">
+            <h2 id="inspection-quick-answer" className={styles.scopeLabel}>
+              What did the visual inspection find?
+            </h2>
+            <div className={styles.scopeCopy}>
+              <p>{resource.quickAnswer}</p>
+              <p>
+                This is a visual inspection of working equipment, not a substitute
+                for HVAC or gas-appliance service. I stayed with accessible
+                components and left refrigerant, combustion, safety controls,
+                and difficult attic access to qualified service.
+              </p>
+            </div>
           </section>
 
           <div className={styles.layout}>
@@ -204,7 +208,7 @@ export default function PreServiceHomeSystemsInspectionPage() {
                   the condenser. A short section of the black foam had opened enough to
                   expose the line beneath it. Farther toward the house, the insulation
                   showed normal outdoor weathering but remained substantially intact.
-                  Because annual AC service is already scheduled, I documented the
+                  I documented the
                   damaged area for the technician instead of removing panels or
                   duplicating the professional cleaning.
                 </p>
@@ -212,7 +216,7 @@ export default function PreServiceHomeSystemsInspectionPage() {
                 <FieldFigure
                   src="ac-insulation-gap.webp"
                   alt="Localized gap in black refrigerant suction-line insulation near the Bryant condenser"
-                  caption="The localized opening in the suction-line insulation was the clearest maintenance finding from the AC inspection. It is being handed off at the scheduled service visit."
+                  caption="The localized opening in the suction-line insulation was the clearest maintenance finding from the AC inspection. I recorded it for professional service."
                   width={420}
                   height={560}
                 />
@@ -223,7 +227,7 @@ export default function PreServiceHomeSystemsInspectionPage() {
                   easier because the 14 by 24 by 1 filter sits in a hinged return-air
                   grille inside the house. That is an important part of the maintenance
                   plan: use the safe, accessible service points and leave difficult
-                  equipment access to the visit that is already scheduled.
+                  equipment access to qualified service.
                 </p>
               </section>
 
@@ -324,8 +328,7 @@ export default function PreServiceHomeSystemsInspectionPage() {
                     <p>
                       Show me where the system temperature and pressure are read. Verify
                       the safety controls, relief system, feed-water regulator, backflow
-                      protection, burner operation, and venting during the scheduled
-                      service.
+                      protection, burner operation, and venting during professional service.
                     </p>
                   </div>
                   <div>
@@ -340,7 +343,7 @@ export default function PreServiceHomeSystemsInspectionPage() {
                 </div>
 
                 <p>
-                  Until the water heater's maintenance history is clear, I am not turning
+                  Until the water heater&apos;s maintenance history is clear, I am not turning
                   a 2017 tank into a first-time flushing experiment for the sake of
                   content. The same rule applies to the boiler relief valve and feed-water
                   controls: photographing and identifying them is useful, but operating or
@@ -362,9 +365,8 @@ export default function PreServiceHomeSystemsInspectionPage() {
                   What the inspection does provide is a dated baseline. If corrosion,
                   insulation damage, seepage, noise, or other visible conditions change,
                   these original photographs show what the same equipment looked like
-                  before the October 2026 service. I will update this article with the
-                  technician's actual findings rather than writing those findings in
-                  advance.
+                  in September 2026, before the service planned for October. They do
+                  not show what happened after the inspection.
                 </p>
               </section>
 
@@ -411,12 +413,13 @@ export default function PreServiceHomeSystemsInspectionPage() {
 
         <section className={styles.update}>
           <div>
-            <p className={styles.eyebrow}>Next update</p>
-            <h2>This article is designed to get better after the service visit.</h2>
+            <p className={styles.eyebrow}>Follow-up status</p>
+            <h2>Post-service findings are not verified</h2>
             <p>
-              The October service will add the professional findings that today's
-              accessible inspection cannot supply. That follow-up will be dated and
-              separated from the observations recorded here.
+              Service was planned for October 2026. I do not have a service report
+              to verify whether the visit took place, what a technician checked,
+              or whether the damaged line insulation was repaired. The findings
+              above are from the September visual inspection only.
             </p>
           </div>
           <NewsletterForm source="home-systems-pre-service-inspection" />

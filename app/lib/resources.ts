@@ -607,7 +607,7 @@ export const resources: TroubleshootingResource[] = [
     reviewedDate: "2026-12-12",
     reviewedDateLabel: "December 12, 2026",
     title: "What size air purifier do I need for my room?",
-    metaTitle: "Air Purifier Room Size Calculator | CADR to Air Changes",
+    metaTitle: "Air Purifier Size Calculator (CADR)",
     metaDescription:
       "Enter room dimensions and a purifier’s CADR in CFM or m³/h. Estimate equivalent air changes per hour and compare coverage claims for your ceiling height.",
     eyebrow: "Air purifier sizing",
@@ -662,11 +662,11 @@ export const resources: TroubleshootingResource[] = [
         ],
       },
       {
-        kicker: "PM20 worked example",
+        kicker: "Worked example",
         title: "What a 400 m³/h CADR means in ordinary rooms",
         paragraphs: [
-          "Dreame publishes a 400 m³/h CADR for the AirPursue PM20. That converts to about 235 CFM. Using the EPA table's approximate relationship, 235 CFM corresponds to roughly 360 square feet at an 8 foot ceiling. Using an equivalent air change calculation, it is about 5.9 eACH in 300 square feet, 3.5 eACH in 500 square feet, and 1.8 eACH in 1,000 square feet at an 8 foot ceiling.",
-          "Dreame also publishes much larger coverage figures. Those numbers can use different time windows and performance definitions, so they should not be interpreted as the same thing as maintaining a high equivalent air change rate across the entire stated area. For comparison, 235 CFM in 1,690 square feet with a 9 foot ceiling is about 0.93 eACH from the purifier alone.",
+          "A purifier rated at 400 m³/h supplies about 235 CFM. At an 8-foot ceiling height, that works out to about 5.9 equivalent air changes per hour in 300 square feet, 3.5 in 500 square feet, and 1.8 in 1,000 square feet. Use the calculator above to compare any model at your actual ceiling height.",
+          "This is the airflow from the purifier alone at its rated setting, not a guarantee of actual room performance.",
         ],
       },
       {

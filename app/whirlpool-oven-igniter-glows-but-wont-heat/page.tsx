@@ -513,7 +513,7 @@ export default function WhirlpoolOvenIgniterRepairPage() {
                   <article className={styles.relatedCard} key={resource.slug}>
                     <h3>{resource.title}</h3>
                     <p>{resource.dek}</p>
-                    <Link href={`/${resource.slug}`}>Open diagnostic guide</Link>
+                    <Link href={`/${resource.slug}`}>{resource.title}</Link>
                   </article>
                 ))}
               </div>

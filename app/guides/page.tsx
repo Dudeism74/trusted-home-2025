@@ -267,7 +267,7 @@ export default function GuidesIndex() {
                   className="button button-primary"
                   href={`/guides/${product.slug}`}
                 >
-                  Read the complete guide
+                  Read the {product.name} guide
                 </Link>
               </div>
             </article>

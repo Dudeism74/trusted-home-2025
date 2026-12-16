@@ -190,7 +190,7 @@ export default function TroubleshootingPage() {
                         className="button button-primary"
                         href={`/${resource.slug}`}
                       >
-                        Open diagnostic guide
+                        {resource.title}
                       </Link>
                     </div>
                   </div>

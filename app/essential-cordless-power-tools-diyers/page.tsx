@@ -159,7 +159,7 @@ export default function EssentialCordlessPowerToolsPage() {
           <section className={styles.quickAnswer} aria-labelledby="quick-answer">
             <p className={styles.quickLabel}>The quick answer</p>
             <div>
-                <h2 id="quick-answer">What cordless tools should a first-time homeowner buy?</h2>
+              <h2 id="quick-answer">What cordless tool should a homeowner buy first?</h2>
               <p>{cordlessToolsGuide.quickAnswer}</p>
               <p>
                   <strong>For a shelf or a set of blinds,</strong> start with a drill kit and
@@ -496,7 +496,7 @@ export default function EssentialCordlessPowerToolsPage() {
             <div className={styles.relatedGrid}>
               <article>
                 <h3>When a photo was enough</h3>
-                <p>Jim spotted a gap in the insulation on his AC line and photographed it for the scheduled service visit.</p>
+                <p>Jim spotted a gap in the insulation on his AC line and photographed it for professional service.</p>
                 <Link href="/pre-service-home-hvac-water-heater-inspection#ac">See the photo and inspection notes</Link>
               </article>
               <article>

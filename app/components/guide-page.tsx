@@ -30,6 +30,7 @@ export function GuidePage({ product }: { product: ProductGuide }) {
     mainEntityOfPage: articleUrl,
     author: {
       "@type": "Person",
+      "@id": SITE_URL + "/about#jim",
       name: "Jim",
       url: `${SITE_URL}/about`,
     },
@@ -133,7 +134,7 @@ export function GuidePage({ product }: { product: ProductGuide }) {
               <h1>{product.metaTitle.replace(" Guide:", ":")}</h1>
               <p className="guide-dek">{product.dek}</p>
               <div className="review-meta">
-                <span>By Jim</span>
+                <span>By <Link href="/about#jim">Jim</Link></span>
                 <span>Reviewed {reviewedDateLabel}</span>
                 <span>{isPm20 ? "Based on published specifications and calculations" : "Published specification assessment"}</span>
               </div>

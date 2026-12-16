@@ -121,13 +121,17 @@
   color: var(--lime);
 }
 
-.scope p:last-child {
+.scopeCopy p {
   color: #d7dadd;
   font-family: Georgia, "Times New Roman", serif;
   font-size: 1.08rem;
   line-height: 1.72;
   margin: 0;
   max-width: 940px;
+}
+
+.scopeCopy p + p {
+  margin-top: 1rem;
 }
 
 .layout {
