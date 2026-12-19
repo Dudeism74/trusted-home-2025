@@ -55,6 +55,7 @@ type Dependencies = {
   request?: typeof fetch;
   clock?: () => number;
   pause?: (ms: number) => Promise<void>;
+  groupTimeoutMs?: number;
   warn?: (stage: string, status: number) => void;
 };
 
@@ -63,6 +64,7 @@ export function createCatalog({
   request = fetch,
   clock = Date.now,
   pause = ms => new Promise(resolve => setTimeout(resolve, ms)),
+  groupTimeoutMs = 10_000,
   warn = (stage, status) => console.warn("Amazon guide photos unavailable", { stage, status }),
 }: Dependencies = {}) {
   let access: Access | undefined;
@@ -183,7 +185,7 @@ export function createCatalog({
     }
   }
 
-  return function getOffers(selection: Selection): Promise<CacheEntry> {
+  function getOffers(selection: Selection): Promise<CacheEntry> {
     const key = [selection.tag, ...Object.values(selection.models)].join(":");
     const cached = cache.get(key);
     if (cached && cached.expires > clock()) return Promise.resolve(cached);
@@ -198,5 +200,33 @@ export function createCatalog({
     pending.set(key, job);
     queue = job.then(() => {}, () => {});
     return job;
+  }
+
+  return async function getGuideOffers(selection: Selection | Selection[]): Promise<CacheEntry> {
+    if (!Array.isArray(selection)) return getOffers(selection);
+    // Submit one tag at a time so unrelated guides can use the same queue between
+    // batches. Return partial offers before the browser's 12-second request limit.
+    const entries: CacheEntry[] = [];
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const timeout = new Promise<null>(resolve => {
+      timer = setTimeout(() => resolve(null), groupTimeoutMs);
+    });
+    try {
+      for (const group of selection) {
+        const entry = await Promise.race([getOffers(group), timeout]);
+        if (!entry) break;
+        entries.push(entry);
+      }
+    } finally {
+      clearTimeout(timer);
+    }
+    const offers: Offers = {};
+    const now = clock();
+    let expires = entries.length === selection.length ? now + 6 * hour : now + 60_000;
+    for (const entry of entries) {
+      expires = Math.min(expires, entry.expires);
+      if (entry.expires > now) Object.assign(offers, entry.offers);
+    }
+    return { offers, expires };
   };
 }

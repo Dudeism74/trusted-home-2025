@@ -320,13 +320,13 @@ test("calendar actions distinguish downloads from one-time save clicks without e
   assert.equal(qa.calls("event").length, 0);
 });
 
-test("the same suggested item distinguishes planner and calendar return clicks under one dedicated ID", () => {
+test("the calendar uses a product-specific tag across planner and reminder placements", () => {
   const path = "/home-maintenance-calendar";
   const query = "?month=february&tools=humidity.alarm&utm_source=home_calendar"
     + "&utm_medium=referral&utm_campaign=the_personal_planner&utm_content=february#suggested-products";
   const page = visit(path);
-  const dataset = { amazonAsin: "B000JOK11K", affiliateTag: "thecalendar-20", placementId: "calendar-planner-alarm" };
-  const href = "https://www.amazon.com/dp/B000JOK11K/ref=nosim?tag=thecalendar-20";
+  const dataset = { amazonAsin: "B000JOK11K", affiliateTag: "thecalleak-20", placementId: "calendar-planner-alarm" };
+  const href = "https://www.amazon.com/dp/B000JOK11K/ref=nosim?tag=thecalleak-20";
   page.click(href, dataset);
   page.window.location = new URL(path + query, page.window.location);
   const link = { href, dataset: { ...dataset, placementId: "calendar-february-alarm" } };
@@ -338,7 +338,7 @@ test("the same suggested item distinguishes planner and calendar return clicks u
   ]);
   for (const [i, [, name, fields]] of events.entries()) {
     assert.equal(name, "amazon_affiliate_click");
-    assert.equal(fields.affiliate_tag, "thecalendar-20");
+    assert.equal(fields.affiliate_tag, "thecalleak-20");
     assert.equal(fields.amazon_asin, "B000JOK11K");
     assert.equal(fields.link_url, href);
     assert.equal(fields.page_path, path);

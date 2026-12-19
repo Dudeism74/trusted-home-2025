@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import vm from "node:vm";
-import { guideProducts } from "../app/lib/guide-products.ts";
+import { calendarProducts } from "../app/lib/guide-products.ts";
 
 const script = readFileSync(new URL("../public/the-analytics.js", import.meta.url), "utf8");
 const base = "https://example.test/home-maintenance-calendar";
@@ -41,10 +41,10 @@ function planner(path = base) {
     contains: el => el === preview || cards.includes(el),
   };
   const links = {};
-  const cards = Object.entries(guideProducts.calendar.models).map(([key, amazonAsin]) => {
+  const cards = Object.entries(calendarProducts).map(([key, { tag, models: { product: amazonAsin } }]) => {
     const link = links[key] = {
-      href: "https://www.amazon.com/dp/" + amazonAsin + "?tag=thecalendar-20",
-      dataset: { placementId: "calendar-planner-" + key, amazonAsin, affiliateTag: "thecalendar-20" },
+      href: "https://www.amazon.com/dp/" + amazonAsin + "?tag=" + tag,
+      dataset: { placementId: "calendar-planner-" + key, amazonAsin, affiliateTag: tag },
       closest: s => s === "[data-the-tool]" ? root : null,
     };
     return { querySelector: s => s === "a[data-placement-id]" ? link : null };
@@ -92,6 +92,11 @@ test("one plan, each viewed card once, each choice once and all actual outbound 
     }
     assert.equal(rows[2][2].placement_id, "calendar-planner-" + key + "-photo");
     assert.equal(rows[3][2].placement_id, "calendar-planner-" + key);
+    for (const [, , fields] of rows.slice(2)) {
+      assert.equal(fields.amazon_asin, calendarProducts[key].models.product);
+      assert.equal(fields.affiliate_tag, calendarProducts[key].tag);
+      assert.deepEqual(new URL(fields.link_url).searchParams.getAll("tag"), [fields.affiliate_tag]);
+    }
   }
   assert.equal(p.names().length, 21);
   assert.equal(p.names()[0], "calendar_plan_view");

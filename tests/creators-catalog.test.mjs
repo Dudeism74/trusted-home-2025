@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { createCatalog, selectOffers } from "../app/lib/creators-catalog.ts";
-import { guideProducts } from "../app/lib/guide-products.ts";
+import { calendarProducts, guideProducts } from "../app/lib/guide-products.ts";
 
 import {
   homeMaintenanceProductRecommendations as products,
@@ -22,25 +22,21 @@ test("checklist offers agree with every editorial model, fallback URL and tracki
   }
 });
 
-test("calendar requests all five exact models and keeps the complete Amazon URLs with the calendar tag", async () => {
-  const { calendar } = guideProducts;
-  const { get, calls } = fixture();
-  const { offers } = await get(calendar);
-  const ids = Object.values(calendar.models);
-  assert.equal(ids.length, 5);
-  assert.equal(calls.length, 2);
-  assert.equal(calls[1].body.partnerTag, "thecalendar-20");
-  assert.deepEqual(calls[1].body.itemIds, ids);
-  assert.equal(Object.keys(offers).length, ids.length);
-  for (const id of ids) {
-    assert.equal(offers[id].href, item(id, calendar.tag).detailPageURL);
-    assert.deepEqual(selectOffers(calendar, [item(id, "themonthly-20")]), {});
-    const { detailPageURL } = item(id, calendar.tag);
+test("calendar links retain the exact Amazon URL for their own tag even without a usable image", () => {
+  for (const group of Object.values(calendarProducts)) {
+    const id = group.models.product;
+    const { detailPageURL } = item(id, group.tag);
     for (const images of [undefined, { primary: { large: { url: "https://other.invalid/photo" } } }]) {
-      assert.deepEqual(selectOffers(calendar, [{ asin: id, detailPageURL, images }]), {
+      assert.deepEqual(selectOffers(group, [{ asin: id, detailPageURL, images }]), {
         [id]: { href: detailPageURL },
       });
-      assert.deepEqual(selectOffers(calendar, [{ asin: id, detailPageURL: detailPageURL + "&tag=wrong", images }]), {});
+      assert.deepEqual(selectOffers(group, [{ asin: id, detailPageURL: detailPageURL + "&tag=wrong", images }]), {});
+      assert.deepEqual(selectOffers(group, [{ ...item(id, "themonthly-20"), images }]), {});
+      for (const other of Object.values(calendarProducts)) {
+        if (group === other) continue;
+        assert.deepEqual(selectOffers(group, [{ ...item(id, other.tag), images }]), {});
+        assert.deepEqual(selectOffers(group, [{ ...item(other.models.product, group.tag), images }]), {});
+      }
     }
   }
 });
@@ -94,10 +90,63 @@ function fixture(overrides = {}) {
   };
   const get = createCatalog({
     request, clock: () => time, pause: async ms => { delays.push(ms); time += ms; },
+    groupTimeoutMs: overrides.groupTimeoutMs,
     warn: (...args) => warnings.push(args),
   });
   return { get, calls, delays, warnings, advance: ms => { time += ms; } };
 }
+
+test("calendar batches preserve each tagged product URL and share the queue and cache", async () => {
+  const { get, calls, delays } = fixture();
+  const groups = Object.values(calendarProducts);
+  const [result, concurrent] = await Promise.all([get(groups), get(groups)]);
+  assert.deepEqual(result, concurrent);
+  assert.equal(Object.keys(result.offers).length, 5);
+  assert.equal(calls.length, 6);
+  assert.deepEqual(delays, [1100, 1100, 1100, 1100]);
+  for (const [i, { tag, models: { product } }] of groups.entries()) {
+    assert.equal(calls[i + 1].body.partnerTag, tag);
+    assert.deepEqual(calls[i + 1].body.itemIds, [product]);
+    assert.equal(result.offers[product].href, item(product, tag).detailPageURL);
+    assert.equal(result.offers[product].image, item(product, tag).images.primary.large.url);
+  }
+  assert.deepEqual(await get(groups), result);
+  assert.equal(calls.length, 6);
+});
+
+test("a cold calendar can share the rate limit with another guide between tags", async () => {
+  const { get, calls } = fixture();
+  const groups = Object.values(calendarProducts);
+  await Promise.all([get(groups), get(cordless)]);
+  assert.deepEqual(calls.slice(1).map(c => c.body.partnerTag),
+    [groups[0].tag, cordless.tag, ...groups.slice(1).map(g => g.tag)]);
+  for (let i = 2; i < calls.length; i++) assert.ok(calls[i].time - calls[i - 1].time >= 1100);
+});
+
+test("a slow tag returns earlier calendar photos without queuing every remaining tag", async () => {
+  const groups = Object.values(calendarProducts);
+  const { get, calls } = fixture({
+    groupTimeoutMs: 30,
+    respond: ({ itemIds, partnerTag }) => partnerTag === groups[1].tag
+      ? new Promise(() => {})
+      : Response.json({ itemsResult: { items: [item(itemIds[0], partnerTag)] } }),
+  });
+  const result = await get(groups);
+  assert.deepEqual(Object.keys(result.offers), [groups[0].models.product]);
+  assert.equal(calls.length, 3);
+  assert.ok(result.expires <= 62_000);
+});
+
+test("a wrong calendar photo tag cannot change attribution or hide other products", async () => {
+  const { alarm, humidity } = calendarProducts;
+  const { get } = fixture({ respond: ({ itemIds, partnerTag }) => Response.json({
+    itemsResult: { items: [item(itemIds[0], partnerTag === alarm.tag ? humidity.tag : partnerTag)] },
+  }) });
+  const result = await get(Object.values(calendarProducts));
+  assert.equal(result.offers[alarm.models.product], undefined);
+  assert.equal(Object.keys(result.offers).length, 4);
+  assert.equal(result.expires, (await get(alarm)).expires);
+});
 
 test("both article batches share a token, preserve partner URLs and return only photo links", async () => {
   const { get, calls, delays } = fixture();

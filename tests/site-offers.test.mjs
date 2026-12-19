@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import vm from "node:vm";
-import { guideProducts } from "../app/lib/guide-products.ts";
+import { calendarProducts, guideProducts } from "../app/lib/guide-products.ts";
 import { products } from "../app/lib/products.ts";
 import { resources } from "../app/lib/resources.ts";
 import { additionalResources } from "../app/lib/additional-resources.ts";
@@ -40,7 +40,7 @@ test("product guides and repair recommendations match the catalog, including Cre
 });
 
 test("every catalog group fits one request and uses its own tracking tag", () => {
-  const groups = Object.values(guideProducts);
+  const groups = [...Object.values(guideProducts), ...Object.values(calendarProducts)];
   assert.equal(new Set(groups.map(g => g.tag)).size, groups.length);
   for (const group of groups) {
     const ids = Object.values(group.models);
@@ -48,6 +48,17 @@ test("every catalog group fits one request and uses its own tracking tag", () =>
     assert.equal(new Set(ids).size, ids.length);
     for (const id of ids) assert.match(id, /^[A-Z0-9]{10}$/);
   }
+});
+
+test("only the five individual calendar selections can use links without photos", () => {
+  const groups = Object.values(calendarProducts);
+  assert.equal(groups.length, 5);
+  assert.equal(new Set(groups.map(g => g.models.product)).size, 5);
+  for (const group of groups) {
+    assert.deepEqual(Object.keys(group.models), ["product"]);
+    assert.equal(group.allowLinkWithoutPhoto, true);
+  }
+  for (const group of Object.values(guideProducts)) assert.ok(!group.allowLinkWithoutPhoto);
 });
 
 for (const [guide, dir] of [["workbench", "workbench-tools"], ["cameras", "guides/outdoor-security-cameras-without-subscription"]]) {

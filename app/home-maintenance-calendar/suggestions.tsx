@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { GuideOffer } from "../components/guide-offer";
-import { guideProducts } from "../lib/guide-products";
+import { calendarProducts } from "../lib/guide-products";
 import type { ProductKey } from "./plan";
 import s from "./calendar.module.css";
 
@@ -31,7 +31,6 @@ const options: Record<ProductKey, { check: string; product: string; first: strin
     limit: "Use film only on compatible, dry surfaces. Keep escape windows and ventilation openings clear.",
   },
 };
-const { tag, models } = guideProducts.calendar;
 
 export function Suggestions({ keys, month }: { keys: readonly ProductKey[]; month?: string }) {
   return <section className={s.products} id="suggested-products" aria-labelledby="suggestions-title">
@@ -42,7 +41,8 @@ export function Suggestions({ keys, month }: { keys: readonly ProductKey[]; mont
         : <p>No optional products match these checks. You can complete your plan without shopping.</p>}
     </div>
     {keys.map(k => {
-      const item = options[k], asin = models[k];
+      const item = options[k];
+      const { tag, models: { product: asin } } = calendarProducts[k];
       return <article id={"tool-" + k} key={k} className={s.product}>
         <div><h3>{item.check}</h3><p>{item.first}</p><p><strong>{item.product}</strong> · {item.limit}</p></div>
         <GuideOffer guide="calendar" href={"https://www.amazon.com/dp/" + asin + "/ref=nosim?tag=" + tag}

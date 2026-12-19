@@ -1,10 +1,15 @@
 // The editors choose exact models. Never let a request or search result pick a substitute.
+// Amazon accepts one partner tag per batch. Keep calendar attribution per product,
+// including when a reader returns from an event or clicks a product photo.
+export const calendarProducts = {
+  humidity: { tag: "thecalmeter-20", allowLinkWithoutPhoto: true, models: { product: "B01H1R0K68" } },
+  alarm: { tag: "thecalleak-20", allowLinkWithoutPhoto: true, models: { product: "B000JOK11K" } },
+  dryer: { tag: "thecaldryer-20", allowLinkWithoutPhoto: true, models: { product: "B06XTP3XD2" } },
+  temperature: { tag: "thecalfridge-20", allowLinkWithoutPhoto: true, models: { product: "B000095RC8" } },
+  film: { tag: "thecalfilm-20", allowLinkWithoutPhoto: true, models: { product: "B00002NCJI" } },
+} as const;
+
 export const guideProducts = {
-  calendar: {
-    tag: "thecalendar-20",
-    allowLinkWithoutPhoto: true,
-    models: { humidity: "B01H1R0K68", alarm: "B000JOK11K", dryer: "B06XTP3XD2", temperature: "B000095RC8", film: "B00002NCJI" },
-  },
   windows: {
     tag: "thewindowdraft-20",
     models: { film: "B00002NCJI" },
@@ -103,7 +108,8 @@ export const guideProducts = {
   },
 } as const;
 
-export type Guide = keyof typeof guideProducts;
-export type Selection = (typeof guideProducts)[Guide];
+export type Guide = keyof typeof guideProducts | "calendar";
+export type Selection = (typeof guideProducts)[keyof typeof guideProducts]
+  | (typeof calendarProducts)[keyof typeof calendarProducts];
 export type Offer = { image?: string; href: string };
 export type Offers = Record<string, Offer>;
