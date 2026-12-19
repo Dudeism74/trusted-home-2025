@@ -21,6 +21,7 @@ const HOME_MAINTENANCE_UPDATED_AT = new Date(
 );
 const DIAGNOSTIC_METHOD_PUBLISHED_AT = new Date("2026-09-18T12:00:00Z");
 const FLOOR_GUIDES_UPDATED_AT = new Date("2026-12-12T12:00:00Z");
+const CALENDAR_RELEASED_AT = new Date("2026-12-19T12:00:00Z");
 const curatedResources = [
   ...resources,
   homeSystemsInspectionResource,
@@ -60,7 +61,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       path: "",
       priority: 1,
       changeFrequency: "weekly" as const,
-      lastModified: FLOOR_GUIDES_UPDATED_AT,
+      lastModified: CALENDAR_RELEASED_AT,
     },
     {
       path: "/troubleshooting",
@@ -85,6 +86,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.95,
       changeFrequency: "monthly" as const,
       lastModified: HOME_MAINTENANCE_UPDATED_AT,
+    },
+    {
+      path: "/home-maintenance-calendar",
+      priority: 0.95,
+      changeFrequency: "monthly" as const,
+      lastModified: CALENDAR_RELEASED_AT,
     },
     {
       path: "/diagnostic-method",
@@ -120,7 +127,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       path: "/privacy",
       priority: 0.4,
       changeFrequency: "yearly" as const,
-      lastModified: new Date("2026-12-14T12:00:00Z"),
+      lastModified: CALENDAR_RELEASED_AT,
     },
   ];
 

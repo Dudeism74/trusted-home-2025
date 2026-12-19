@@ -288,6 +288,64 @@ test("a direct checklist PDF click is separate from the print dialog", () => {
   assert.deepEqual(page.calls("event").map(e => e[1]), ["checklist_pdf_click"]);
 });
 
+test("calendar actions distinguish downloads from one-time save clicks without exposing the plan", () => {
+  const path = "/home-maintenance-calendar";
+  const page = visit(path);
+  const tool = { dataset: { theTool: "home-maintenance-calendar" } };
+  page.fire("input", { tool, value: "Private description of my rental" });
+  page.fire("change", { tool, value: "2027-03-18" });
+  page.fire("click", { tool, control: { disabled: true, dataset: { theAction: "calendar_download" } } });
+  for (const theAction of ["calendar_download", "calendar_text", "print"]) {
+    page.fire("click", { tool, control: { dataset: { theAction }, value: "private-plan" } });
+  }
+  const link = {
+    dataset: { theAction: "calendar_save" },
+    href: "blob:https://example.test/private-plan",
+    textContent: "Private calendar",
+  };
+  page.fire("click", { tool, link, control: link });
+  const events = page.calls("event");
+  assert.deepEqual(events.map(e => e[1]), [
+    "tool_use", "calendar_download", "calendar_text_download", "tool_print", "calendar_save_click",
+  ]);
+  for (const [, , fields] of events) {
+    assert.deepEqual(Object.keys(fields).sort(), ["page_location", "page_path", "tool_id", "transport_type"]);
+    assert.equal(fields.tool_id, tool.dataset.theTool);
+    assert.equal(fields.page_path, path);
+    assert.equal(fields.page_location, page.window.location.href);
+  }
+  assert.doesNotMatch(JSON.stringify(events), /private|2027-03-18|blob:/i);
+  const qa = visit(path + "?qa=1");
+  qa.fire("click", { tool, link, control: link });
+  assert.equal(qa.calls("event").length, 0);
+});
+
+test("the same suggested item distinguishes planner and calendar return clicks under one dedicated ID", () => {
+  const path = "/home-maintenance-calendar";
+  const query = "?month=february&tools=humidity.alarm&utm_source=home_calendar"
+    + "&utm_medium=referral&utm_campaign=the_personal_planner&utm_content=february#suggested-products";
+  const page = visit(path);
+  const dataset = { amazonAsin: "B000JOK11K", affiliateTag: "thecalendar-20", placementId: "calendar-planner-alarm" };
+  const href = "https://www.amazon.com/dp/B000JOK11K/ref=nosim?tag=thecalendar-20";
+  page.click(href, dataset);
+  page.window.location = new URL(path + query, page.window.location);
+  const link = { href, dataset: { ...dataset, placementId: "calendar-february-alarm" } };
+  page.fire("click", { link, dataset: { amazonPhoto: "true" } });
+  page.fire("click", { link });
+  const events = page.calls("event");
+  assert.deepEqual(events.map(e => e[2].placement_id), [
+    "calendar-planner-alarm", "calendar-february-alarm-photo", "calendar-february-alarm",
+  ]);
+  for (const [i, [, name, fields]] of events.entries()) {
+    assert.equal(name, "amazon_affiliate_click");
+    assert.equal(fields.affiliate_tag, "thecalendar-20");
+    assert.equal(fields.amazon_asin, "B000JOK11K");
+    assert.equal(fields.link_url, href);
+    assert.equal(fields.page_path, path);
+    assert.equal(fields.page_location, "https://example.test" + path + (i ? query : ""));
+  }
+});
+
 test("the checklist retains its historical print event alongside tool_print", () => {
   const page = visit("/home-maintenance-checklist");
   page.fire("click", {

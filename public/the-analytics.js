@@ -92,6 +92,9 @@
   const actions = new Map([
     ["print", "tool_print"],
     ["download_pdf", "checklist_pdf_click"],
+    ["calendar_download", "calendar_download"],
+    ["calendar_save", "calendar_save_click"],
+    ["calendar_text", "calendar_text_download"],
     ["share", "tool_share"],
     ["copy_link", "tool_copy_link"],
   ]);

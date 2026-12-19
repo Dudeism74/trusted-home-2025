@@ -1,0 +1,94 @@
+.assistant {
+  margin-block: 1rem;
+  border: 1px solid #c8d8f3;
+  border-radius: 8px;
+  background: #eff5ff;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  font-size: .94rem;
+  line-height: 1.45;
+}
+
+.assistant > summary {
+  padding: .8rem;
+  font-weight: 720;
+  color: #163eb7;
+  cursor: pointer;
+}
+
+.body {
+  display: grid;
+  gap: .55rem;
+  padding: 0 .8rem .85rem;
+}
+
+.body label, .body strong {
+  display: block;
+  font-weight: 700;
+}
+
+.body p {
+  font-size: .875rem;
+  color: #405169;
+  margin: 0;
+}
+
+.body strong + p, .body p + p {
+  margin-top: .35rem;
+}
+
+.body textarea {
+  width: 100%;
+  min-width: 0;
+  padding: .65rem;
+  resize: vertical;
+  border-radius: 5px;
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid #788596;
+  font-size: 1rem;
+}
+
+.body textarea::placeholder {
+  color: #616d7c;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+}
+
+.body button {
+  flex: auto;
+  border-radius: 5px;
+  background: var(--cobalt);
+  color: white;
+  padding: .65rem;
+  cursor: pointer;
+  font-size: .9rem;
+  font-weight: 680;
+  min-height: 44px;
+}
+
+.actions button + button {
+  border: 1px solid #97acd9;
+  color: #163eb7;
+  background: white;
+}
+
+.body button:disabled {
+  cursor: default;
+  background: #d8e3f3;
+  color: #526179;
+}
+
+.body button:enabled:hover {
+  text-decoration: underline;
+}
+
+@media print {
+  .assistant {
+    display: none;
+  }
+}

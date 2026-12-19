@@ -103,6 +103,7 @@ export default function Home() {
 
         <nav className={styles.finder} aria-label="Find a guide by task">
           <h2>What are you working on?</h2>
+          <Link href="/home-maintenance-calendar">Build your 12-month maintenance calendar</Link>
           <Link href="/stop-drafts-from-windows-without-replacement#draft-selector">Choose a seal for a drafty window</Link>
           <Link href="/essential-cordless-power-tools-diyers">Pick your first cordless tools</Link>
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- This route serves a standalone HTML document. */}

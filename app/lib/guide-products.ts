@@ -1,5 +1,9 @@
 // The editors choose exact models. Never let a request or search result pick a substitute.
 export const guideProducts = {
+  calendar: {
+    tag: "thecalendar-20",
+    models: { humidity: "B01H1R0K68", alarm: "B000JOK11K", dryer: "B06XTP3XD2", temperature: "B000095RC8", film: "B00002NCJI" },
+  },
   windows: {
     tag: "thewindowdraft-20",
     models: { film: "B00002NCJI" },

@@ -144,20 +144,23 @@ export default function HomeMaintenanceChecklistPage() {
               <p className={styles.eyebrow}>Free printable PDF · No email required</p>
               <h1>Home maintenance checklist by month</h1>
               <p className={styles.dek}>
-                Start with this month. Check the basics, then use the calendar for
-                40 seasonal tasks. The two-page PDF has boxes for each month and
-                space to record repairs.
+                Print the two-page checklist with 40 seasonal tasks and room for
+                repair notes. Prefer a digital schedule? Choose tasks for your
+                climate and equipment, then import 12 months into your calendar app.
               </p>
               <div className={styles.meta}>
                 <span>By <Link href="/about">Jim</Link></span>
                 <span>Published {HOME_MAINTENANCE_PUBLISHED_DATE_LABEL}</span>
-                <span>Updated <time dateTime={HOME_MAINTENANCE_UPDATED_DATE}>December 15, 2026</time></span>
+                <span>Updated <time dateTime={HOME_MAINTENANCE_UPDATED_DATE}>December 19, 2026</time></span>
                 <span>Source-backed and ungated</span>
               </div>
               <div className={styles.heroActions}>
                 <a href={PDF_PATH} download className={styles.printButton} data-the-action="download_pdf">
                   Download free PDF
                 </a>
+                <Link className="button button-primary" href="/home-maintenance-calendar">
+                  Build my calendar
+                </Link>
                 <PrintChecklistButton className={styles.jumpLink} />
                 <a href="#months" className={styles.jumpLink}>Jump to a month</a>
                 <p className={styles.pdfHint}>

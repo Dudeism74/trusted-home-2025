@@ -79,6 +79,10 @@ Affiliate disclosure: ${SITE_URL}/affiliate-disclosure
 
 ${homeMaintenanceLine}
 
+### Personalized home maintenance calendar
+${SITE_URL}/home-maintenance-calendar
+Build a free 12-month plan for a U.S. home based on climate, equipment and who handles repairs. Edit tasks and dates, then download an iCalendar (.ics) file. No signup required. Some tasks link back to optional tool recommendations.
+
 ${resourceLines}
 
 ## Product buying guides

@@ -1,11 +1,15 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import test from "node:test";
 
-const googleVerificationToken =
-  "FlYTM9Sap79Z8WW7NmGJ1S3UTSU3h8Z-Km5IcBDWcGw";
-const googleVerificationFile =
-  "google-site-verification: google7d9b156696884744.html";
+// Verify the rendered values against the site's existing source of truth.
+const layout = await readFile(new URL("../app/layout.tsx", import.meta.url), "utf8");
+const googleVerificationToken = layout.match(/\bgoogle:\s*["']([a-zA-Z0-9_-]{30,})["']/)?.[1];
+assert.ok(googleVerificationToken, "Layout needs a Google verification value");
+const verificationFiles = (await readdir(new URL("../public/", import.meta.url)))
+  .filter(name => /^google[a-f0-9]+\.html$/i.test(name));
+assert.equal(verificationFiles.length, 1);
+const googleVerificationFile = "google-site-verification: " + verificationFiles[0];
 const adsensePublisherId = "ca-pub-2173466789348999";
 
 const developmentPreviewMeta =
@@ -77,7 +81,7 @@ test("renders the homepage without obsolete keyword metadata", async () => {
 test("packages the permanent Google Search Console verification file", async () => {
   const contents = await readFile(
     new URL(
-      "../dist/client/google7d9b156696884744.html",
+      "../dist/client/" + verificationFiles[0],
       import.meta.url,
     ),
     "utf8",
@@ -224,7 +228,8 @@ test("sitemap exposes the curated high-value public set", async () => {
   const urls = xml.match(/<url>/g) ?? [];
 
   assert.equal(response.status, 200);
-  assert.equal(urls.length, 24);
+  assert.equal(urls.length, 25);
+  assert.match(xml, /home-maintenance-calendar<\/loc>/);
   for (const path of ["guides/best-vacuum-for-long-hair", "guides/hard-floor-mops",
     "guides/sleep-earbuds-snoring", "air-purifier-cadr-room-size-guide"]) {
     assert.ok(xml.includes("<loc>https://www.trustedhomeessentials.com/" + path + "</loc>"));

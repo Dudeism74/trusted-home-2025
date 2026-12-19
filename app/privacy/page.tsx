@@ -31,6 +31,29 @@ export default function PrivacyPage() {
         </p>
       </section>
       <section>
+        <h2>Your home maintenance calendar</h2>
+        <p>
+          The <Link href="/home-maintenance-calendar">calendar planner</Link>{" "}
+          builds your schedule on your device. On supported browsers, you can
+          use on-device AI to suggest settings from a description. Leave out
+          names, addresses and other private details. We don’t send your
+          description or form answers to analytics.
+        </p>
+        <p>
+          Calendar files include your dates and selected tasks. Links back to
+          this site can include the month and suggested tool categories. When
+          you open one, those details are part of the page address. We count
+          save and download clicks but can’t tell whether you added the events.
+        </p>
+        <p>
+          We do not request access to your calendar account. Your calendar
+          provider can read the dates and tasks you choose to share. If you
+          open a prefilled event, those details may appear in the provider’s
+          address and your browser history. Download a local file instead if
+          you prefer.
+        </p>
+      </section>
+      <section>
         <h2>Security and spam prevention</h2>
         <p>
           A one way technical fingerprint may be created from connection
