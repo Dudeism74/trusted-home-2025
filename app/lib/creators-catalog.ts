@@ -12,7 +12,18 @@ type Item = {
   images?: { primary?: Picture; variants?: Picture[] };
 };
 
-// Keep the complete partner URL returned by Amazon. Drop partial and mismatched records.
+function validPhoto(image: unknown): image is string {
+  if (typeof image !== "string") return false;
+  try {
+    const photo = new URL(image);
+    return photo.protocol === "https:" && !photo.username && !photo.password && !photo.port &&
+      photoHosts.has(photo.hostname) && photo.pathname.startsWith("/images/I/");
+  } catch {
+    return false;
+  }
+}
+
+// Validate the partner URL independently of the optional calendar photo.
 export function selectOffers(selection: Selection, items: Item[]): Offers {
   const offers: Offers = {};
   const expected = new Set<string>(Object.values(selection.models));
@@ -22,16 +33,15 @@ export function selectOffers(selection: Selection, items: Item[]): Offers {
     const image = primary?.large?.url || primary?.medium?.url ||
       primary?.small?.url || item?.images?.variants?.[0]?.large?.url;
     const href = item?.detailPageURL;
-    if (!asin || !expected.has(asin) || typeof image !== "string" || typeof href !== "string") continue;
+    if (!asin || !expected.has(asin) || typeof href !== "string") continue;
     try {
-      const photo = new URL(image);
       const link = new URL(href);
-      if ([photo, link].some(url => url.protocol !== "https:" || url.username || url.password || url.port)) continue;
-      if (!photoHosts.has(photo.hostname) || !photo.pathname.startsWith("/images/I/")) continue;
+      if (link.protocol !== "https:" || link.username || link.password || link.port) continue;
       if (link.hostname !== marketplace && link.hostname !== "amazon.com") continue;
       if (link.searchParams.getAll("tag").length !== 1 || link.searchParams.get("tag") !== selection.tag) continue;
       if (!new RegExp("^/(?:[A-Za-z0-9_-]+/)?(?:dp|gp/product)/" + asin + "(?:/|$)").test(link.pathname)) continue;
-      offers[asin] = { image, href };
+      if (validPhoto(image)) offers[asin] = { image, href };
+      else if ("allowLinkWithoutPhoto" in selection && selection.allowLinkWithoutPhoto) offers[asin] = { href };
     } catch {
       // A bad record cannot take away another product's link.
     }

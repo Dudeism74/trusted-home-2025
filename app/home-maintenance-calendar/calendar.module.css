@@ -73,6 +73,19 @@
   padding: .6rem 0;
 }
 .shell input[type=checkbox] { flex: none; accent-color: var(--cobalt); width: 18px; height: 18px; margin-top: 2px; }
+.permission {
+  display: flex;
+  align-items: flex-start;
+  gap: .6rem;
+  cursor: pointer;
+  margin-top: .8rem;
+  padding-top: 1rem;
+  border-top: 1px solid #d7dee6;
+  color: #415064;
+  font-size: .875rem;
+  line-height: 1.48;
+}
+.permission strong { display: block; color: var(--ink); margin-bottom: .25rem; }
 .schedule { padding-top: .5rem; }
 .schedule .pair { margin-bottom: .85rem; }
 .primary, .jump {

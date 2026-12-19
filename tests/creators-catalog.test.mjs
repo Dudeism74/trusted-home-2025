@@ -22,6 +22,29 @@ test("checklist offers agree with every editorial model, fallback URL and tracki
   }
 });
 
+test("calendar requests all five exact models and keeps the complete Amazon URLs with the calendar tag", async () => {
+  const { calendar } = guideProducts;
+  const { get, calls } = fixture();
+  const { offers } = await get(calendar);
+  const ids = Object.values(calendar.models);
+  assert.equal(ids.length, 5);
+  assert.equal(calls.length, 2);
+  assert.equal(calls[1].body.partnerTag, "thecalendar-20");
+  assert.deepEqual(calls[1].body.itemIds, ids);
+  assert.equal(Object.keys(offers).length, ids.length);
+  for (const id of ids) {
+    assert.equal(offers[id].href, item(id, calendar.tag).detailPageURL);
+    assert.deepEqual(selectOffers(calendar, [item(id, "themonthly-20")]), {});
+    const { detailPageURL } = item(id, calendar.tag);
+    for (const images of [undefined, { primary: { large: { url: "https://other.invalid/photo" } } }]) {
+      assert.deepEqual(selectOffers(calendar, [{ asin: id, detailPageURL, images }]), {
+        [id]: { href: detailPageURL },
+      });
+      assert.deepEqual(selectOffers(calendar, [{ asin: id, detailPageURL: detailPageURL + "&tag=wrong", images }]), {});
+    }
+  }
+});
+
 test("earbuds fetch only the selected Sleep A30 Special and reject substitutions", async () => {
   const { earbuds } = guideProducts;
   const { get, calls } = fixture();

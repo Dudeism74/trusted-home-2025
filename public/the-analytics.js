@@ -48,6 +48,87 @@
     return matches.length > 1 ? base + "-" + (matches.indexOf(link) + 1) : base;
   }
 
+  // Only opt-in, fixed-category values on the current planner can qualify.
+  // Nothing is carried over to other pages or inferred from a reminder URL.
+  const calendarProducts = new Map([
+    ["humidity", "B01H1R0K68"], ["alarm", "B000JOK11K"], ["dryer", "B06XTP3XD2"],
+    ["temperature", "B000095RC8"], ["film", "B00002NCJI"],
+  ]);
+  const calendarKeys = [...calendarProducts.keys()];
+  const plannerHistory = new WeakMap();
+  function calendarFields(root) {
+    if (!root?.isConnected || window.__trustedEssentialsQa ||
+        window.location.pathname !== "/home-maintenance-calendar" ||
+        root.dataset.theTool !== "home-maintenance-calendar") return;
+    const { calendarProfile: profile, calendarState: state, calendarOffers: offers } = root.dataset;
+    if (!/^(house|condo|rent)-(cold|mild|humid)-[01]{16}$/.test(profile) ||
+        !["default", "edited"].includes(state) || !/^p[01]{5}$/.test(offers)) return;
+    return { calendar_profile: profile, calendar_state: state, calendar_offers: offers };
+  }
+
+  function calendarProduct(link, fields) {
+    const product = /^calendar-planner-(humidity|alarm|dryer|temperature|film)$/.exec(link?.dataset.placementId)?.[1];
+    if (product && calendarProducts.get(product) === link.dataset.amazonAsin &&
+        fields.calendar_offers[1 + calendarKeys.indexOf(product)] === "1") return product;
+  }
+
+  // A click also proves an exposure, even if it beat IntersectionObserver.
+  // Record each step once per combination and product for this mounted plan.
+  function calendarSteps(root, fields, product, clicked = false) {
+    let seen = plannerHistory.get(root);
+    if (!seen) plannerHistory.set(root, seen = new Set());
+    function once(name, values) {
+      const key = [name, values.calendar_profile, values.calendar_state, values.calendar_offers, values.calendar_product].join(":");
+      if (seen.has(key)) return;
+      seen.add(key);
+      record(name, values);
+    }
+    once("calendar_plan_view", fields);
+    if (!product) return;
+    const item = { ...fields, calendar_product: product };
+    once("calendar_product_view", item);
+    if (clicked) once("calendar_product_choice", item);
+    return item;
+  }
+
+  window.__theObserveCalendar = (root) => {
+    const initial = calendarFields(root);
+    if (!initial || !window.IntersectionObserver) return;
+    const preview = root.querySelector('section[aria-labelledby="preview"]');
+    const cards = root.querySelectorAll("#suggested-products article");
+    let observer;
+    function update() {
+      observer?.disconnect();
+      observer = undefined;
+      if (document.hidden) return;
+      const current = new window.IntersectionObserver(entries => {
+        const fields = calendarFields(root);
+        if (!fields || observer !== current || document.hidden ||
+            fields.calendar_profile !== initial.calendar_profile ||
+            fields.calendar_state !== initial.calendar_state ||
+            fields.calendar_offers !== initial.calendar_offers) return;
+        for (const entry of entries) {
+          if (!entry.isIntersecting || entry.intersectionRatio < 0.01 || !root.contains(entry.target)) continue;
+          if (entry.target === preview) calendarSteps(root, fields);
+          else {
+            const product = calendarProduct(entry.target.querySelector("a[data-placement-id]"), fields);
+            if (product) calendarSteps(root, fields, product);
+          }
+        }
+      }, { threshold: 0.01 });
+      observer = current;
+      if (preview) current.observe(preview);
+      for (const card of cards) current.observe(card);
+    }
+    update();
+    document.addEventListener("visibilitychange", update);
+    return () => {
+      document.removeEventListener("visibilitychange", update);
+      observer?.disconnect();
+      observer = undefined;
+    };
+  };
+
   function measureAmazonAffiliateClick(link, photo) {
 
     let url;
@@ -83,6 +164,10 @@
       const value = link.dataset[key]?.trim();
       if (value) details[field] = value;
     }
+    const root = link.closest?.("[data-the-tool]");
+    const profile = calendarFields(root);
+    const product = profile && calendarProduct(link, profile);
+    if (product) Object.assign(details, calendarSteps(root, profile, product, true));
     record("amazon_affiliate_click", details);
   }
 
@@ -106,6 +191,7 @@
   }
 
   function measureTool(target, eventType) {
+    if (target.dataset?.theField === "calendar-consent") return;
     const container = target.closest("[data-the-tool]");
     const tool = container?.dataset.theTool;
     if (!tool || !/^[a-z0-9-]{1,64}$/.test(tool)) return;

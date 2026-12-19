@@ -2,6 +2,7 @@
 export const guideProducts = {
   calendar: {
     tag: "thecalendar-20",
+    allowLinkWithoutPhoto: true,
     models: { humidity: "B01H1R0K68", alarm: "B000JOK11K", dryer: "B06XTP3XD2", temperature: "B000095RC8", film: "B00002NCJI" },
   },
   windows: {
@@ -104,5 +105,5 @@ export const guideProducts = {
 
 export type Guide = keyof typeof guideProducts;
 export type Selection = (typeof guideProducts)[Guide];
-export type Offer = { image: string; href: string };
+export type Offer = { image?: string; href: string };
 export type Offers = Record<string, Offer>;

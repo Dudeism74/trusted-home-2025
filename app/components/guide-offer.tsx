@@ -49,20 +49,25 @@ function OfferLink({ guide, showPhoto = true, className = "", ...props }: Props)
   // Campaign links carry Amazon-issued attribution fields absent from GetItems.
   // Use the API photo with the original campaign URL. Never splice or retag either URL.
   const ready = item && (!showPhoto || loaded);
-  const href = item && ready && !props.campaignId ? item.href : props.href;
+  // Calendar readers can use Amazon's verified URL as soon as it arrives,
+  // even on slow connections or when a browser blocks Amazon's image host.
+  const href = item && (guide === "calendar" || ready) && !props.campaignId ? item.href : props.href;
   return (
     <AffiliateButton
       {...props}
       href={href}
       className={showPhoto && ready ? className + " " + styles.withPhoto : className}
-      media={showPhoto && item && (
+      media={showPhoto && item?.image && (
         <span className={styles.frame} hidden={!ready}>
           {/* Amazon serves the original image directly, without optimization or a local copy. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={item.image} alt="" data-amazon-photo="true" width={500} height={500}
             fetchPriority="low" decoding="async"
             onLoad={() => setLoaded(true)}
-            onError={() => { setLoaded(false); setItem(undefined); }} />
+            onError={() => {
+              setLoaded(false);
+              if (guide !== "calendar") setItem(undefined);
+            }} />
         </span>
       )}
     />

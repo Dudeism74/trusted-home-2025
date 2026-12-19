@@ -37,7 +37,16 @@ export default function PrivacyPage() {
           builds your schedule on your device. On supported browsers, you can
           use on-device AI to suggest settings from a description. Leave out
           names, addresses and other private details. We don’t send your
-          description or form answers to analytics.
+          written description or scheduled dates to Google Analytics.
+        </p>
+        <p>
+          If you check the optional box, we share your home type, climate,
+          selected equipment categories and list of recommendations with Google
+          Analytics when you view a plan, see a product or click its Amazon link in the
+          planner. We also indicate whether your home settings differ from the
+          defaults. This helps us understand which suggestions people use.
+          Uncheck the box, reset the planner or reload the page to stop sharing
+          those settings for future views and clicks.
         </p>
         <p>
           Calendar files include your dates and selected tasks. Links back to

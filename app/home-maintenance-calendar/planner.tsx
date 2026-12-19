@@ -2,6 +2,8 @@
 
 import { useState, useSyncExternalStore } from "react";
 import Assistant from "./assistant";
+import { calendarMeasurement } from "./measurement";
+import { useCalendarObserver } from "./observer";
 import { build, defaultProfile, equipment, monthNames, productKeys, routine, type Profile } from "./plan";
 import { Save } from "./save";
 import { Suggestions } from "./suggestions";
@@ -25,12 +27,17 @@ export default function Planner({ initialDate }: { initialDate: string }) {
 
 function Form({ initialDate }: { initialDate?: string }) {
   const [today] = useState(() => initialDate ? new Date(initialDate.slice(0, 19)) : new Date());
-  const [profile, setProfile] = useState(() => defaultProfile(today));
+  const [defaults] = useState(() => defaultProfile(today));
+  const [profile, setProfile] = useState(defaults);
+  const [shareSettings, setShareSettings] = useState(false);
   const [reset, setReset] = useState(0);
   const [open, setOpen] = useState(["0"]);
   const months = build(profile, today);
   const basics = routine(profile);
   const suggestions = productKeys.filter(key => months.some(m => m.chosen.some(t => t.product === key)));
+  const measurement = calendarMeasurement(profile, defaults, suggestions, shareSettings);
+  const offersCode = measurement ? "p" + measurement.offers : undefined;
+  const calendarRef = useCalendarObserver(measurement?.profile, measurement?.state, offersCode);
   const first = months[0], last = months[11];
   const slots = Array.from({ length: 13 }, (_, i) =>
     localDate(new Date(today.getFullYear(), today.getMonth() + i, 1, 12)));
@@ -42,13 +49,16 @@ function Form({ initialDate }: { initialDate?: string }) {
     setProfile(p => ({ ...p, ...values }));
   }
 
-  return <div data-the-tool="home-maintenance-calendar">
+  return <div ref={calendarRef} data-the-tool="home-maintenance-calendar"
+    data-calendar-profile={measurement?.profile} data-calendar-state={measurement?.state}
+    data-calendar-offers={offersCode}>
     <div className={s.grid}>
       <section className={s.controls} aria-labelledby="settings">
         <div className={s.row}>
           <h2 id="settings">About your home</h2>
           <button type="button" className={s.textLink} onClick={() => {
-            setProfile(defaultProfile(today));
+            setShareSettings(false);
+            setProfile(defaults);
             setOpen(["0"]);
             setReset(n => n + 1);
           }}>Reset</button>
@@ -88,6 +98,16 @@ function Form({ initialDate }: { initialDate?: string }) {
             </label>)}
           </div>
         </fieldset>
+        <label className={s.permission}>
+          <input type="checkbox" autoComplete="off" data-the-field="calendar-consent"
+            checked={shareSettings} onChange={e => setShareSettings(e.target.checked)} />
+          <span>
+            <strong>Help improve product suggestions (optional)</strong>
+            Share my home type, climate and equipment choices with Google Analytics
+            to see which plans I review, which products I see and which Amazon links I click.
+            My written description stays on this device.
+          </span>
+        </label>
         <fieldset className={s.schedule}>
           <legend>Choose a monthly date</legend>
           <div className={s.pair}>
