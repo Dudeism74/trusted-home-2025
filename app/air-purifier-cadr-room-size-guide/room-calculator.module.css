@@ -46,7 +46,7 @@
   font-weight: 650;
 }
 
-.calculator input, .calculator select {
+.calculator input[type="number"], .calculator select {
   display: block;
   width: 100%;
   min-width: 0;
@@ -58,6 +58,63 @@
   color: var(--ink);
   background: white;
   border: 1px solid var(--ink);
+}
+
+.mode {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid var(--ink);
+  background: white;
+}
+
+.mode label {
+  cursor: pointer;
+  position: relative;
+}
+
+.mode input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.mode span {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  height: 100%;
+  min-height: 48px;
+  padding: 10px 6px;
+  line-height: 1.25;
+}
+
+.mode input:checked + span {
+  background: var(--ink);
+  color: white;
+}
+
+.mode input:focus-visible + span {
+  outline: 3px solid var(--cobalt);
+  outline-offset: 3px;
+}
+
+@media (forced-colors: active) {
+  .mode input:checked + span {
+    border: 3px solid Highlight;
+  }
+}
+
+.target {
+  display: block;
+  margin-top: 16px;
+}
+
+.metric {
+  margin-bottom: 12px;
+  font-size: 1.4rem;
+  font-weight: 720;
 }
 
 .calculator input[aria-invalid="true"] {

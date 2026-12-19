@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { cfmPerUnit, minimumCadr } from "./airflow";
 import styles from "./room-calculator.module.css";
 
 const dimensions = [
@@ -10,9 +11,9 @@ const dimensions = [
   ["height", "Ceiling height (ft)"],
 ] as const;
 const exampleRoom = { length: "20", width: "15", height: "8" };
-const cfmPerUnit = { "m³/h": 1 / (60 * 0.3048 ** 3), CFM: 1 };
 type Unit = keyof typeof cfmPerUnit;
 const exampleRating = { value: "400", unit: "m³/h" as Unit };
+const exampleTarget = "5";
 
 function positive(value: number) {
   return Number.isFinite(value) && value > 0;
@@ -30,6 +31,8 @@ export function RoomCalculator() {
   const [room, setRoom] = useState(exampleRoom);
   const [rating, setRating] = useState(exampleRating);
   const [unit, setUnit] = useState<Unit>(exampleRating.unit);
+  const [sizing, setSizing] = useState(false);
+  const [target, setTarget] = useState(exampleTarget);
 
   // Keep the last entered rating intact so switching units never compounds rounding.
   const cfm = Number(rating.value) * cfmPerUnit[rating.unit];
@@ -40,19 +43,33 @@ export function RoomCalculator() {
   const area = Number(room.length) * Number(room.width);
   const volume = area * Number(room.height);
   const rate = (cfm * 60) / volume;
+  const required = sizing ? minimumCadr(volume, Number(target)) : null;
   const validFields = dimensions.every(([key]) => positive(Number(room[key])))
-    && positive(Number(rating.value));
-  const validResult = [area, volume, cfm, converted, rate].every(positive);
+    && positive(Number(sizing ? target : rating.value));
+  const validResult = positive(area) && positive(volume) && (sizing
+    ? required !== null
+    : [cfm, converted, rate].every(positive));
 
   return (
     <section className={styles.calculator} id="room-calculator" aria-labelledby="room-title" data-the-tool="room-calculator"
       data-the-result={validFields && validResult ? "ready" : undefined}>
       <div>
         <p className={styles.kicker}>Room calculator</p>
-        <h2 id="room-title">How fast can a purifier clean your room?</h2>
+        <h2 id="room-title">How much clean air does your room need?</h2>
+        <div className={styles.mode} role="radiogroup" aria-label="What do you want to calculate?">
+          <label>
+            <input type="radio" name="room-mode" checked={!sizing} onChange={() => setSizing(false)} />
+            <span>Check a purifier</span>
+          </label>
+          <label>
+            <input type="radio" name="room-mode" checked={sizing} onChange={() => setSizing(true)} />
+            <span>Find required CADR</span>
+          </label>
+        </div>
         <p className={styles.intro}>
-          Enter your room dimensions in feet and the particle CADR on the purifier’s
-          label. Switching units converts the rating for you.
+          {sizing
+            ? "Enter your room dimensions and choose how many equivalent air changes per hour (eACH) you want from the purifier. The starting value of 5 is an example."
+            : "Enter your room dimensions and the particle CADR on the purifier’s label. If you’re still shopping, choose “Find required CADR” above."}
         </p>
         <div className={styles.fields}>
           {dimensions.map(([key, label]) => (
@@ -71,36 +88,49 @@ export function RoomCalculator() {
             </label>
           ))}
         </div>
-        <div className={styles.rating}>
-          <label>
-            Particle CADR
-            <input
-              type="number" data-the-field="calculator"
-              inputMode="decimal"
-              min="0"
-              step="any"
-              required
-              value={displayedRating}
-              aria-invalid={!positive(Number(rating.value))}
-              onChange={(event) => setRating({ value: event.target.value, unit })}
-            />
+        {sizing ? (
+          <label className={styles.target}>
+            Target air changes per hour (eACH)
+            <input type="number" inputMode="decimal" min="0" step="any" required
+              data-the-field="calculator" value={target} aria-invalid={!positive(Number(target))}
+              onChange={(event) => setTarget(event.target.value)} />
           </label>
-          <label>
-            CADR unit
-            <select value={unit} onChange={(event) => setUnit(event.target.value as Unit)}>
-              <option value="m³/h">m³/h</option>
-              <option value="CFM">CFM</option>
-            </select>
-          </label>
-        </div>
+        ) : (
+          <div className={styles.rating}>
+            <label>
+              Particle CADR
+              <input
+                type="number" data-the-field="calculator"
+                inputMode="decimal"
+                min="0"
+                step="any"
+                required
+                value={displayedRating}
+                aria-invalid={!positive(Number(rating.value))}
+                onChange={(event) => setRating({ value: event.target.value, unit })}
+              />
+            </label>
+            <label>
+              CADR unit
+              <select value={unit} onChange={(event) => setUnit(event.target.value as Unit)}>
+                <option value="m³/h">m³/h</option>
+                <option value="CFM">CFM</option>
+              </select>
+            </label>
+          </div>
+        )}
         <button
           type="button"
           data-the-action="reset"
           className={styles.reset}
           onClick={() => {
             setRoom(exampleRoom);
-            setRating(exampleRating);
-            setUnit(exampleRating.unit);
+            if (sizing) {
+              setTarget(exampleTarget);
+            } else {
+              setRating(exampleRating);
+              setUnit(exampleRating.unit);
+            }
           }}
         >
           Reset to example
@@ -110,17 +140,32 @@ export function RoomCalculator() {
         <div role="status" aria-atomic="true">
           {validFields && validResult ? (
             <>
-              <p className={styles.kicker}>Estimated particle filtration</p>
-              <p className={styles.rate}><strong>{rounded(rate, 1)}</strong> eACH</p>
-              <p>Equivalent air changes per hour from the purifier alone.</p>
+              {required ? (
+                <>
+                  <p className={styles.kicker}>Minimum particle CADR</p>
+                  <p className={styles.rate}><strong>{rounded(required.cfm)}</strong> CFM</p>
+                  <p className={styles.metric}>or {rounded(required.metric)} m³/h</p>
+                  <p>Look for at least this rating in the units on the box. Both values are rounded up.</p>
+                </>
+              ) : (
+                <>
+                  <p className={styles.kicker}>Estimated particle filtration</p>
+                  <p className={styles.rate}><strong>{rounded(rate, 1)}</strong> eACH</p>
+                  <p>Equivalent air changes per hour from the purifier alone.</p>
+                </>
+              )}
               <dl className={styles.summary}>
                 <div><dt>Floor area</dt><dd>{rounded(area)} ft²</dd></div>
                 <div><dt>Room volume</dt><dd>{rounded(volume)} ft³</dd></div>
-                <div><dt>Particle CADR</dt><dd>{rounded(cfm)} CFM</dd></div>
+                {sizing
+                  ? <div><dt>Target</dt><dd>{target} eACH</dd></div>
+                  : <div><dt>Particle CADR</dt><dd>{rounded(cfm)} CFM</dd></div>}
               </dl>
               <p className={styles.note}>
-                Multiply the CADR in CFM by 60 and divide by room volume in cubic feet.
-                Lower fan speeds and open doors can change the result.
+                {sizing
+                  ? "For CFM, multiply room volume in cubic feet by your target eACH and divide by 60."
+                  : "Multiply the CADR in CFM by 60 and divide by room volume in cubic feet."}
+                {" "}Lower fan speeds and open doors can change the result.
               </p>
             </>
           ) : (
@@ -131,11 +176,11 @@ export function RoomCalculator() {
             </p>
           )}
         </div>
-        <p className={styles.example}>
+        {!sizing && <p className={styles.example}>
           The example uses the 400 m³/h particle CADR published by Dreame.
           See how the <Link href="/guides/dreame-pm20">AirPursue PM20</Link> compares
           in smaller and larger rooms.
-        </p>
+        </p>}
       </div>
     </section>
   );

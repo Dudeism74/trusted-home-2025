@@ -604,26 +604,27 @@ export const resources: TroubleshootingResource[] = [
   },
   {
     slug: "air-purifier-cadr-room-size-guide",
-    reviewedDate: "2026-12-12",
-    reviewedDateLabel: "December 12, 2026",
+    reviewedDate: "2026-12-19",
+    reviewedDateLabel: "December 19, 2026",
     title: "What size air purifier do I need for my room?",
     metaTitle: "Air Purifier Size Calculator (CADR)",
     metaDescription:
-      "Enter room dimensions and a purifier’s CADR in CFM or m³/h. Estimate equivalent air changes per hour and compare coverage claims for your ceiling height.",
+      "Find the minimum air purifier CADR in CFM or m³/h for your room size, ceiling height and target air changes. Or check a model you already have in mind.",
     eyebrow: "Air purifier sizing",
-    dek: "A purifier that suits a bedroom may struggle in an open living area. Enter your room dimensions and the model’s clean air delivery rate (CADR) to compare.",
+    dek: "Use your room dimensions to find the clean air delivery rate (CADR) to look for when shopping, or check how quickly a particular purifier filters the room.",
     quickAnswer:
       "For a 300-square-foot room with an 8-foot ceiling, EPA’s table lists a minimum particle CADR of 195 CFM. Higher ceilings mean more air to filter. For an open floor plan, count the entire connected area you want the unit to serve.",
     quickGuide: {
       title: "Find the right number on the box",
       items: [
         { label: "Room size", detail: "Measure length, width and ceiling height in feet." },
+        { label: "Shopping for a purifier", detail: "Choose Find required CADR in the calculator to size a unit for your target air changes per hour." },
         { label: "Particle CADR", detail: "Check the units. A rating of 400 m³/h is about 235 CFM." },
       ],
       next: { label: "Try the room size calculator ↓", href: "#room-calculator" },
     },
     principle:
-      "A coverage claim is an outcome under chosen assumptions. CADR is the airflow input that lets you check those assumptions.",
+      "Two rooms with the same floor area may need different purifiers. A higher ceiling adds more air to filter.",
     accent: "sage",
     steps: [
       {
@@ -682,6 +683,11 @@ export const resources: TroubleshootingResource[] = [
         question: "What is CADR?",
         answer:
           "Clean air delivery rate represents how much particle filtered air an air cleaner can deliver. Higher CADR generally supports a larger room or a higher cleaning rate in the same room.",
+      },
+      {
+        question: "How do I find the CADR I need before buying a purifier?",
+        answer:
+          "Multiply the room volume in cubic feet by your target equivalent air changes per hour and divide by 60. For example, a 20 by 15 foot room with an 8 foot ceiling holds 2,400 cubic feet. A target of 5 equivalent air changes per hour calls for 200 CFM, or about 340 m³/h. The target you choose can give a different result from EPA’s floor area table.",
       },
       {
         question: "How do I calculate air changes per hour from CADR?",

@@ -171,7 +171,7 @@ export default function EssentialCordlessPowerToolsPage() {
                   tool lets you keep a drill bit in one and a driver bit in the other.
                   Suppose the bare drill costs $70 and the battery and charger add
                   $40. A $155 kit with those same parts and an impact driver costs
-                  $45 extra. Try your own prices below.
+                  $45 extra. Load the example below or enter your own prices.
               </p>
             </div>
           </section>

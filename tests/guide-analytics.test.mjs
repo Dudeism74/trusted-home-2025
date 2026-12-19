@@ -213,6 +213,7 @@ test("results, edits and print clicks stay distinct on a shared calculator and w
   const tool = { dataset: { theTool: "cordless-kit" } };
   const price = { tool, dataset: { theField: "calculator" }, value: "348.37" };
   const note = { tool, dataset: { theField: "worksheet" }, value: "sensitive notes" };
+  page.fire("click", { tool, control: { dataset: { theAction: "example" } } });
   page.fire("click", { tool, control: { dataset: { theAction: "reset" } } });
   assert.equal(page.calls("event").length, 0);
   page.fire("change", price); // incomplete comparison

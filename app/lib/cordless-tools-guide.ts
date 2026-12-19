@@ -4,8 +4,8 @@ const { tag, models } = guideProducts.cordless;
 export const CORDLESS_TOOLS_SLUG = "essential-cordless-power-tools-diyers";
 export const CORDLESS_TOOLS_PUBLISHED_DATE = "2026-08-30";
 export const CORDLESS_TOOLS_PUBLISHED_DATE_LABEL = "August 30, 2026";
-export const CORDLESS_TOOLS_UPDATED_DATE = "2026-12-14";
-export const CORDLESS_TOOLS_UPDATED_LABEL = "December 14, 2026";
+export const CORDLESS_TOOLS_UPDATED_DATE = "2026-12-19";
+export const CORDLESS_TOOLS_UPDATED_LABEL = "December 19, 2026";
 
 export type CordlessToolCategory = {
   id: string;

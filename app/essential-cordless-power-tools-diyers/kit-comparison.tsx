@@ -20,11 +20,15 @@ function readCents(value: string) {
 }
 
 const kitPrices = ["Drill and impact driver kit", "Drill kit"];
+const examplePrices = ["155", "110"];
 
 export function KitComparison({ children }: { children: ReactNode }) {
   const [twoKits, setTwoKits] = useState(false);
   const [bareEntries, setBareEntries] = useState(["", "", ""]);
   const [kitEntries, setKitEntries] = useState(["", ""]);
+  const [previous, setPrevious] = useState<{ twoKits: boolean; kitEntries: string[] } | null>(null);
+  const exampleLoaded = previous && kitEntries.every((value, i) => value === examplePrices[i]);
+  const showingExample = twoKits && exampleLoaded;
   const prices = twoKits ? kitPrices : barePrices;
   const entries = twoKits ? kitEntries : bareEntries;
   const setEntries = twoKits ? setKitEntries : setBareEntries;
@@ -59,6 +63,23 @@ export function KitComparison({ children }: { children: ReactNode }) {
           </select>
         </label>
         <p>{prompt}</p>
+        <div className={styles.exampleActions}>
+          <button type="button" data-the-action="example" onClick={() => {
+            if (!exampleLoaded) setPrevious({ twoKits, kitEntries });
+            setTwoKits(true);
+            setKitEntries(examplePrices);
+          }}>Load $45 example</button>
+          {previous && (
+            <button type="button" data-the-action="reset" onClick={() => {
+              setTwoKits(previous.twoKits);
+              setKitEntries(previous.kitEntries);
+              setPrevious(null);
+            }}>Restore my prices</button>
+          )}
+        </div>
+        {showingExample && (
+          <p className={styles.exampleNote}>The $110 drill kit includes a $70 drill and $40 for the battery and charger. These are example prices.</p>
+        )}
       </div>
       <div className={styles.prices}>
         {prices.map((label, index) => (
@@ -93,7 +114,7 @@ export function KitComparison({ children }: { children: ReactNode }) {
       </div>
       {children}
       <Worksheet title="Cordless tool buying worksheet" path="/essential-cordless-power-tools-diyers#compare-cost"
-        summary={difference === null ? prompt : verdict}
+        summary={showingExample ? "Example prices. " + verdict : difference === null ? prompt : verdict}
         rows={[
           ...fields.map((f, i): [string, string] => [f, notes[i]]),
           ...entries.map(readCents).map((p, i): [string, string] => [prices[i], p === null ? "" : money(p)]),
@@ -105,6 +126,7 @@ export function KitComparison({ children }: { children: ReactNode }) {
           "Compare the included batteries, charger and accessories.",
           "If the kit adds a second tool, decide whether the next job justifies the difference."]}
         disabled={invalid} reset={() => {
+          setPrevious(null);
           setNotes(["", "", ""]);
           setKitEntries(["", ""]);
           setBareEntries(["", "", ""]);

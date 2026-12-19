@@ -322,6 +322,9 @@ test("seasonal window and bathroom fan guides show the reviewed decision guidanc
   assert.equal(sizingResponse.status, 200);
   const sizingHtml = await sizingResponse.text();
   assert.match(sizingHtml, /id="room-calculator"/);
+  assert.match(sizingHtml, /Check a purifier/);
+  assert.match(sizingHtml, /Find required CADR<\/span>/);
+  assert.match(sizingHtml, /200 CFM, or about 340 m³\/h/);
   assert.match(sizingHtml, /5\.9<\/strong>/);
   assert.match(sizingHtml, /href="\/guides\/dreame-pm20"/);
 
@@ -452,6 +455,7 @@ test("renders the restored cordless power tool guide with visible evidence limit
   assert.match(html, /data-placement-id=["']cordless-drill-kit-calculator["']/);
   assert.match(html, /data-placement-id=["']cordless-starter-kit-calculator["']/);
   assert.match(html, /Drill kit vs\. combo/);
+  assert.match(html, /data-the-action="example"[^>]*>Load \$45 example<\/button>/);
   assert.match(html, /data-the-field="calculator"/);
   assert.match(html, /data-the-field="worksheet"/);
   assert.match(html, /id="compare-cost"[\s\S]*id="kit-choices"[\s\S]*Cordless tool buying worksheet/i);
@@ -489,7 +493,7 @@ test("llms text exposes the restored cordless power tool guide", async () => {
     body,
     /https:\/\/www\.trustedhomeessentials\.com\/essential-cordless-power-tools-diyers/i,
   );
-  assert.match(body, /cordless power tool guide was first reviewed August 30, 2026 and updated December 14, 2026/i);
+  assert.match(body, /cordless power tool guide was first reviewed August 30, 2026 and updated December 19, 2026/i);
   assert.match(
     body,
     /https:\/\/www\.trustedhomeessentials\.com\/home-maintenance-checklist/i,
