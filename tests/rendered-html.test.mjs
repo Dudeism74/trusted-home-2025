@@ -297,7 +297,7 @@ test("seasonal window and bathroom fan guides show the reviewed decision guidanc
   assert.match(windowHtml, /How much weatherstripping/i);
   assert.match(windowHtml, /"dateModified":"2026-12-15"/i);
   assert.match(windowHtml, /window draft stopper, an insulation kit or a repair/i);
-  assertAmazonLinks(windowHtml, "trustedhome-picks-20", ["B00002NCJI"]);
+  assertAmazonLinks(windowHtml, "thewindowdraft-20", ["B00002NCJI"]);
 
   const noise = await render("/fix-noisy-bathroom-exhaust-fan");
   assert.equal(noise.status, 200);
